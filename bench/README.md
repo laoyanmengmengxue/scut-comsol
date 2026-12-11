@@ -1,5 +1,7 @@
 # Experiments
 
+The [local Agent first-build pilot](first-build/README.md) runs both real input paths on the same three tasks. It is separate from the native COMSOL timing and the cross-lab replication protocol below.
+
 ## Main agent comparison
 
 For each model and case, compare a direct COMSOL API workflow with the scut-comsol workflow. Hold the user prompt, model snapshot, reasoning settings, source assets, delivery goal, and budget constant. Use the same correctness checks on the final artifact. Record each trial independently, including timeouts and incomplete deliveries.

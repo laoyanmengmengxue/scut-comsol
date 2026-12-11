@@ -24,4 +24,28 @@ scut-comsol run examples/cylinder.flow --export input
 
 `eval` 执行声明，`inspect` 读取状态和按需字段，`tx` 管理检查点，`export` 交付指定产物。只修改一项时，Agent 可以提交局部更新并获得受影响的阶段。
 
+## 项目案例
+
+圆柱尾流的速度场来自既有的 DFG 2D-1、Re＝20 COMSOL 求解。图下沿保留坐标和速度单位。
+
+<img src="assets/cases/dfg-cylinder-re20.png" alt="DFG Re 等于 20 的圆柱尾流速度场" width="100%" />
+
+| 液滴通道速度场 | 波纹通道网格 |
+|---|---|
+| <img src="assets/cases/droplet-channel-velocity.png" alt="液滴通道 COMSOL 速度图" width="100%" /> | <img src="assets/cases/wavy-channel-mesh.png" alt="波纹流道 COMSOL 三角形网格" width="100%" /> |
+
+可用 [铜板示例](examples/copper_plate.flow) 查看未求解建模的工况和命名选区。图里的历史求解案例与首次建模评测分别记录。 [图源](assets/hero-sources.md)
+
+## 子智能体首次建模实测
+
+每个模型用两个独立子智能体，对同三题从零建模。下表为旧流程 → scut-comsol。
+
+| 模型 | 首次通过（单位等价复核） | 三题总耗时 | 工具通信 token |
+|---|---:|---:|---:|
+| GPT‑6.2 Sol | 2/3 → 2/3 | 67.2 → 69.8 秒 | 4,226 → 4,177 |
+| GPT‑6.2 Astra | 2/3 → 2/3 | 66.3 → 78.1 秒 | 4,130 → 4,161 |
+| GPT‑6.0 Sol | 1/3 → 1/3 | 257.4 → 192.3 秒 | 8,332 → 6,353 |
+
+首次建模只验收到冻结计算输入。逐题用时、严格字段分数及等价单位复核均已留档。 [完整结果](bench/results/agent-first-build.md)
+
 [英文主页](README.md) · [架构](docs/architecture.md) · [MCP 安装](docs/agent-setup.md) · [实验协议](bench/README.md) · [路线图](ROADMAP.md)

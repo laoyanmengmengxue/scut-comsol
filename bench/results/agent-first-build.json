@@ -1,0 +1,448 @@
+{
+  "date": "2026-12-11",
+  "tokenizer": "Qwen3.5-4B",
+  "target": "offline build_only calculation input",
+  "models": {
+    "GPT-6.2 Sol": {
+      "legacy": {
+        "cases": [
+          {
+            "case": "cylinder",
+            "first_submission_s": 16.746,
+            "attempts": [
+              {
+                "status": "failed",
+                "validation_ms": 9.502,
+                "literal_equivalent_pass": false,
+                "initial_submission_tokens": 619,
+                "tool_request_tokens": 687,
+                "receipt_tokens": 355,
+                "failure": "task requirements: declared_Re"
+              },
+              {
+                "status": "failed",
+                "validation_ms": 0.276,
+                "literal_equivalent_pass": false,
+                "retry_submission_tokens": 691,
+                "tool_request_tokens": 691,
+                "receipt_tokens": 30,
+                "failure": "该量没有登记单位维度。"
+              }
+            ]
+          },
+          {
+            "case": "copper",
+            "first_submission_s": 16.596,
+            "attempts": [
+              {
+                "status": "accepted",
+                "validation_ms": 8.632,
+                "literal_equivalent_pass": true,
+                "initial_submission_tokens": 619,
+                "tool_request_tokens": 686,
+                "receipt_tokens": 412,
+                "failure": null
+              }
+            ]
+          },
+          {
+            "case": "duct",
+            "first_submission_s": 27.265,
+            "attempts": [
+              {
+                "status": "accepted",
+                "validation_ms": 13.483,
+                "literal_equivalent_pass": true,
+                "initial_submission_tokens": 920,
+                "tool_request_tokens": 989,
+                "receipt_tokens": 376,
+                "failure": null
+              }
+            ]
+          }
+        ],
+        "complete": true,
+        "first_pass": 2,
+        "after_one_repair": 2,
+        "literal_equivalent_first_pass": 2,
+        "literal_equivalent_after_one_repair": 2,
+        "batch_wall_clock_s": 67.201,
+        "accepted_local_validation_median_ms": 11.058,
+        "first_submissions_tokens": 2158,
+        "all_requests_tokens": 3053,
+        "all_receipts_tokens": 1173
+      },
+      "scut_comsol": {
+        "cases": [
+          {
+            "case": "cylinder",
+            "first_submission_s": 17.613,
+            "attempts": [
+              {
+                "status": "failed",
+                "validation_ms": 0.544,
+                "literal_equivalent_pass": false,
+                "initial_submission_tokens": 745,
+                "tool_request_tokens": 745,
+                "receipt_tokens": 28,
+                "failure": "第 2 行 | model 只接收 case_id、problem_type、request。"
+              },
+              {
+                "status": "failed",
+                "validation_ms": 0.912,
+                "literal_equivalent_pass": false,
+                "retry_submission_tokens": 749,
+                "tool_request_tokens": 749,
+                "receipt_tokens": 29,
+                "failure": "须填写数值。"
+              }
+            ]
+          },
+          {
+            "case": "copper",
+            "first_submission_s": 20.626,
+            "attempts": [
+              {
+                "status": "accepted",
+                "validation_ms": 8.565,
+                "literal_equivalent_pass": true,
+                "initial_submission_tokens": 749,
+                "tool_request_tokens": 764,
+                "receipt_tokens": 351,
+                "failure": null
+              }
+            ]
+          },
+          {
+            "case": "duct",
+            "first_submission_s": 25.247,
+            "attempts": [
+              {
+                "status": "accepted",
+                "validation_ms": 8.366,
+                "literal_equivalent_pass": true,
+                "initial_submission_tokens": 1162,
+                "tool_request_tokens": 1177,
+                "receipt_tokens": 334,
+                "failure": null
+              }
+            ]
+          }
+        ],
+        "complete": true,
+        "first_pass": 2,
+        "after_one_repair": 2,
+        "literal_equivalent_first_pass": 2,
+        "literal_equivalent_after_one_repair": 2,
+        "batch_wall_clock_s": 69.772,
+        "accepted_local_validation_median_ms": 8.465,
+        "first_submissions_tokens": 2656,
+        "all_requests_tokens": 3435,
+        "all_receipts_tokens": 742
+      }
+    },
+    "GPT-6.2 Astra": {
+      "legacy": {
+        "cases": [
+          {
+            "case": "cylinder",
+            "first_submission_s": 21.825,
+            "attempts": [
+              {
+                "status": "failed",
+                "validation_ms": 0.308,
+                "literal_equivalent_pass": false,
+                "initial_submission_tokens": 711,
+                "tool_request_tokens": 711,
+                "receipt_tokens": 32,
+                "failure": "该量没有登记单位维度。"
+              },
+              {
+                "status": "failed",
+                "validation_ms": 0.309,
+                "literal_equivalent_pass": false,
+                "retry_submission_tokens": 685,
+                "tool_request_tokens": 685,
+                "receipt_tokens": 131,
+                "failure": "validation: [{\"code\": \"UNRESOLVED_EXPRESSION\", \"field\": \"engineering.declared_dimensionless.Re\"}, {\"code\": \"PHYSICS_INTERFACE_REQUIRED\", \"field\": \"physics.flow.physics\", \"message\": \"请绑定已登记的物理接口 ID。\"}]"
+              }
+            ]
+          },
+          {
+            "case": "copper",
+            "first_submission_s": 14.365,
+            "attempts": [
+              {
+                "status": "accepted",
+                "validation_ms": 10.287,
+                "literal_equivalent_pass": true,
+                "initial_submission_tokens": 662,
+                "tool_request_tokens": 731,
+                "receipt_tokens": 417,
+                "failure": null
+              }
+            ]
+          },
+          {
+            "case": "duct",
+            "first_submission_s": 25.23,
+            "attempts": [
+              {
+                "status": "accepted",
+                "validation_ms": 10.632,
+                "literal_equivalent_pass": true,
+                "initial_submission_tokens": 979,
+                "tool_request_tokens": 1048,
+                "receipt_tokens": 375,
+                "failure": null
+              }
+            ]
+          }
+        ],
+        "complete": true,
+        "first_pass": 2,
+        "after_one_repair": 2,
+        "literal_equivalent_first_pass": 2,
+        "literal_equivalent_after_one_repair": 2,
+        "batch_wall_clock_s": 66.343,
+        "accepted_local_validation_median_ms": 10.46,
+        "first_submissions_tokens": 2352,
+        "all_requests_tokens": 3175,
+        "all_receipts_tokens": 955
+      },
+      "scut_comsol": {
+        "cases": [
+          {
+            "case": "cylinder",
+            "first_submission_s": 20.454,
+            "attempts": [
+              {
+                "status": "failed",
+                "validation_ms": 0.919,
+                "literal_equivalent_pass": false,
+                "initial_submission_tokens": 723,
+                "tool_request_tokens": 723,
+                "receipt_tokens": 32,
+                "failure": "该量没有登记单位维度。"
+              },
+              {
+                "status": "failed",
+                "validation_ms": 11.718,
+                "literal_equivalent_pass": false,
+                "retry_submission_tokens": 670,
+                "tool_request_tokens": 685,
+                "receipt_tokens": 320,
+                "failure": "task requirements: declared_Re"
+              }
+            ]
+          },
+          {
+            "case": "copper",
+            "first_submission_s": 18.141,
+            "attempts": [
+              {
+                "status": "accepted",
+                "validation_ms": 10.809,
+                "literal_equivalent_pass": true,
+                "initial_submission_tokens": 608,
+                "tool_request_tokens": 623,
+                "receipt_tokens": 348,
+                "failure": null
+              }
+            ]
+          },
+          {
+            "case": "duct",
+            "first_submission_s": 33.836,
+            "attempts": [
+              {
+                "status": "accepted",
+                "validation_ms": 17.157,
+                "literal_equivalent_pass": true,
+                "initial_submission_tokens": 1083,
+                "tool_request_tokens": 1098,
+                "receipt_tokens": 332,
+                "failure": null
+              }
+            ]
+          }
+        ],
+        "complete": true,
+        "first_pass": 2,
+        "after_one_repair": 2,
+        "literal_equivalent_first_pass": 2,
+        "literal_equivalent_after_one_repair": 2,
+        "batch_wall_clock_s": 78.139,
+        "accepted_local_validation_median_ms": 13.983,
+        "first_submissions_tokens": 2414,
+        "all_requests_tokens": 3129,
+        "all_receipts_tokens": 1032
+      }
+    },
+    "GPT-6.0 Sol": {
+      "legacy": {
+        "cases": [
+          {
+            "case": "cylinder",
+            "first_submission_s": 58.215,
+            "attempts": [
+              {
+                "status": "failed",
+                "validation_ms": 0.366,
+                "literal_equivalent_pass": false,
+                "initial_submission_tokens": 1112,
+                "tool_request_tokens": 1112,
+                "receipt_tokens": 33,
+                "failure": "该量没有登记单位维度。"
+              },
+              {
+                "status": "failed",
+                "validation_ms": 0.32,
+                "literal_equivalent_pass": false,
+                "retry_submission_tokens": 1055,
+                "tool_request_tokens": 1055,
+                "receipt_tokens": 33,
+                "failure": "找不到用于核对的边界字段。"
+              }
+            ]
+          },
+          {
+            "case": "copper",
+            "first_submission_s": 51.97,
+            "attempts": [
+              {
+                "status": "failed",
+                "validation_ms": 9.689,
+                "literal_equivalent_pass": false,
+                "initial_submission_tokens": 932,
+                "tool_request_tokens": 1001,
+                "receipt_tokens": 357,
+                "failure": "task requirements: parameter.L, parameter.H, parameter.q_hot, parameter.T_cold, heat_load"
+              },
+              {
+                "status": "failed",
+                "validation_ms": 0.327,
+                "literal_equivalent_pass": false,
+                "retry_submission_tokens": 986,
+                "tool_request_tokens": 986,
+                "receipt_tokens": 117,
+                "failure": "validation: [{\"code\": \"INTEGRATION_NEEDED\", \"field\": \"engineering.heat_load_checks.heat_load\"}]"
+              }
+            ]
+          },
+          {
+            "case": "duct",
+            "first_submission_s": 65.785,
+            "attempts": [
+              {
+                "status": "failed",
+                "validation_ms": 9.469,
+                "literal_equivalent_pass": true,
+                "initial_submission_tokens": 1336,
+                "tool_request_tokens": 1408,
+                "receipt_tokens": 387,
+                "failure": "task requirements: parameter.L, parameter.H, parameter.t, parameter.U, parameter.T_in, parameter.T_wall"
+              },
+              {
+                "status": "failed",
+                "validation_ms": 7.619,
+                "literal_equivalent_pass": true,
+                "retry_submission_tokens": 1396,
+                "tool_request_tokens": 1465,
+                "receipt_tokens": 378,
+                "failure": "task requirements: parameter.L, parameter.H, parameter.t, parameter.U, parameter.T_in, parameter.T_wall"
+              }
+            ]
+          }
+        ],
+        "complete": true,
+        "first_pass": 0,
+        "after_one_repair": 0,
+        "literal_equivalent_first_pass": 1,
+        "literal_equivalent_after_one_repair": 1,
+        "batch_wall_clock_s": 257.378,
+        "accepted_local_validation_median_ms": null,
+        "first_submissions_tokens": 3380,
+        "all_requests_tokens": 7027,
+        "all_receipts_tokens": 1305
+      },
+      "scut_comsol": {
+        "cases": [
+          {
+            "case": "cylinder",
+            "first_submission_s": 40.47,
+            "attempts": [
+              {
+                "status": "failed",
+                "validation_ms": 1.296,
+                "literal_equivalent_pass": false,
+                "initial_submission_tokens": 1170,
+                "tool_request_tokens": 1170,
+                "receipt_tokens": 30,
+                "failure": "该量没有登记单位维度。"
+              },
+              {
+                "status": "failed",
+                "validation_ms": 0.934,
+                "literal_equivalent_pass": false,
+                "retry_submission_tokens": 1211,
+                "tool_request_tokens": 1211,
+                "receipt_tokens": 30,
+                "failure": "该量没有登记单位维度。"
+              }
+            ]
+          },
+          {
+            "case": "copper",
+            "first_submission_s": 32.692,
+            "attempts": [
+              {
+                "status": "failed",
+                "validation_ms": 0.998,
+                "literal_equivalent_pass": false,
+                "initial_submission_tokens": 937,
+                "tool_request_tokens": 937,
+                "receipt_tokens": 45,
+                "failure": "受热区与冻结规格不符。"
+              },
+              {
+                "status": "failed",
+                "validation_ms": 8.701,
+                "literal_equivalent_pass": false,
+                "retry_submission_tokens": 893,
+                "tool_request_tokens": 908,
+                "receipt_tokens": 314,
+                "failure": "task requirements: parameter.L, parameter.H, parameter.q_hot, parameter.T_cold, heat_load"
+              }
+            ]
+          },
+          {
+            "case": "duct",
+            "first_submission_s": 46.955,
+            "attempts": [
+              {
+                "status": "accepted",
+                "validation_ms": 9.424,
+                "literal_equivalent_pass": true,
+                "initial_submission_tokens": 1361,
+                "tool_request_tokens": 1376,
+                "receipt_tokens": 332,
+                "failure": null
+              }
+            ]
+          }
+        ],
+        "complete": true,
+        "first_pass": 1,
+        "after_one_repair": 1,
+        "literal_equivalent_first_pass": 1,
+        "literal_equivalent_after_one_repair": 1,
+        "batch_wall_clock_s": 192.311,
+        "accepted_local_validation_median_ms": 9.424,
+        "first_submissions_tokens": 3468,
+        "all_requests_tokens": 5602,
+        "all_receipts_tokens": 751
+      }
+    }
+  }
+}

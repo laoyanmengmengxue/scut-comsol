@@ -12,3 +12,4 @@ knowledge/
 *.mph
 *.mph.lock
 bench/runs/
+bench/first-build/runs/

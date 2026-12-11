@@ -11,6 +11,8 @@ The image is an original editorial composition that uses a dark instrument-panel
 
 The cylinder export times compare a cold and warm scut-comsol process using one unsolved build fixture. The wake image comes from a separate solved archive case. Tool-definition tokens were counted with the Qwen3.5-4B tokenizer for the two local MCP schemas. The archived droplet-study panels illustrate case shapes. Reproduction requires the original field and archive records in addition to the visual card treatments described here.
 
+The case gallery preserves the original [DFG velocity plot](cases/dfg-cylinder-re20.png), [droplet velocity plot](cases/droplet-channel-velocity.png), and [wavy-channel mesh](cases/wavy-channel-mesh.png). Its solved plots and mesh illustrate archived projects. The independent first-build trials check structured model inputs and have their own result records.
+
 | Source file | SHA-256 |
 |---|---|
 | `velocity_field.npz` | `9672400661e6c4aac211c6c935f62fcfd3299176c32d2346dd2e2a71a5a25c9e` |

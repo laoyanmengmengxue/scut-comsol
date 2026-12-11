@@ -6,7 +6,7 @@
   <img src="assets/readme_hero.png" alt="scut-comsol workflow comparison and a gallery of fluid and thermal simulation cases" width="100%" />
 </p>
 
-[Quickstart](#quickstart) · [MCP](#for-ai-agents) · [Benchmarks](#benchmarks) · [Architecture](docs/architecture.md) · [中文](README.zh-CN.md)
+[Quickstart](#quickstart) · [Case gallery](#case-gallery) · [Benchmarks](#benchmarks) · [MCP](#for-ai-agents) · [中文](README.zh-CN.md)
 
 Sculta shows how a compact modeling language and four tools give an agent a practical workspace. scut-comsol applies that pattern to simulation, with engineering checks before export and a warm worker for native COMSOL builds. [Sculta](https://github.com/wrong-nebula/sculta) · [Gallery sources](assets/hero-sources.md)
 
@@ -41,6 +41,21 @@ scut-comsol run examples/copper_plate.flow --export input
 ```
 
 The last two commands validate engineering inputs and return the path and SHA-256 of the frozen JSON. They run without a COMSOL installation. Additional install options and command flags are in the [setup guide](docs/agent-setup.md).
+
+## Case gallery
+
+### Cylinder wake · solved velocity field
+
+<img src="assets/cases/dfg-cylinder-re20.png" alt="Solved COMSOL velocity magnitude downstream of a DFG cylinder at Reynolds number 20, with coordinates and speed scale" width="100%" />
+
+This archived DFG 2D-1 field shows the low-velocity wake and acceleration around the cylinder. It is a separate solved model from the smaller, unsolved cylinder used for the build timing.
+
+| Droplet transport · solved velocity field | Wavy channel · mesh |
+|---|---|
+| <img src="assets/cases/droplet-channel-velocity.png" alt="Archived COMSOL velocity field in a droplet transport channel with staggered features" width="100%" /> | <img src="assets/cases/wavy-channel-mesh.png" alt="Archived COMSOL triangular mesh across repeating wavy channels" width="100%" /> |
+| Velocity magnitude with the original COMSOL scale. | Native mesh record showing the discretized fluid paths. |
+
+The [copper plate example](examples/copper_plate.flow) provides a corresponding unsolved build case with 4,815 mesh elements and verified boundary selections. [Gallery provenance](assets/hero-sources.md)
 
 ## For AI Agents
 
@@ -84,11 +99,24 @@ The offline compiler runs on Python. The MCP server requires the `mcp` extra. Na
 
 Single runs on one Linux host with COMSOL 6.3 and two worker cores. The cylinder warm measurement created and reopened a fresh `.mph`. Times include the MCP export call, native work, save and readback. [Recorded measurements](bench/results/README.md#native-build)
 
-### 2. Cross-lab results
+### 2. First build with Codex agents
+
+Each model received the same three cases from a blank model. The two independent Agent lanes used the legacy full-case input and scut-comsol respectively. Each cell shows legacy → scut-comsol.
+
+| Model | First pass, equivalent literals | Three-case time | Tool traffic |
+|---|---:|---:|---:|
+| GPT‑6.2 Sol | 2/3 → 2/3 | 67.2 → 69.8 s | 4,226 → 4,177 tokens |
+| GPT‑6.2 Astra | 2/3 → 2/3 | 66.3 → 78.1 s | 4,130 → 4,161 tokens |
+| GPT‑6.0 Sol | 1/3 → 1/3 | 257.4 → 192.3 s | 8,332 → 6,353 tokens |
+
+This local pilot ends at validated input delivery. The result details separate first submission, repair, and local validation, and retain the original strict score alongside the equivalent-literal recheck. [Per-case results](bench/results/agent-first-build.md) · [Task prompts and evaluator](bench/first-build/README.md)
+
+### 3. Cross-lab results
 
 | Lab or environment | Comparison | Coverage | Result |
 |---|---|---|---|
 | Internal Windows workstation | Previous MCP vs scut-comsol | Cylinder setup and two revisions | Same frozen inputs on both routes |
+| Internal local Agent pilot | Previous MCP vs scut-comsol | Six Agent sessions across three models and three cold cases | [Measured first-build results](bench/results/agent-first-build.md) |
 | Internal Linux COMSOL host | Cold vs warm scut-comsol worker | Cylinder flow and copper conduction | Native build and `.mph` readback passed |
 | Independent labs | Direct COMSOL API vs scut-comsol | Matched prompts, model snapshots, budgets and acceptance checks | Pending independent runs |
 
