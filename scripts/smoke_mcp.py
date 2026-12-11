@@ -31,6 +31,12 @@ async def smoke():
             assert hashlib.sha256(payload).hexdigest() == receipt["input_id"]
             denied = await client.call_tool("export", {"target": "mph", "revision": revision})
             assert denied.isError and denied.structuredContent["error"]["code"] == "NATIVE_DISABLED"
+            code = (root / "examples/channel.flow").read_text(encoding="utf-8")
+            fused = await client.call_tool("eval", {"code": code, "revision": revision, "out": "input"})
+            assert not fused.isError, fused
+            data = fused.structuredContent
+            assert 19.92 < data["dimensionless"]["Re"] < 19.93
+            assert hashlib.sha256(Path(data["artifact"]).read_bytes()).hexdigest() == data["input_id"]
             print("scut-comsol MCP offline checks passed")
 
 

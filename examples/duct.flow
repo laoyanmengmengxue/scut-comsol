@@ -1,0 +1,15 @@
+flow 2 duct
+param L=0.1[m] H=0.005[m] t=0.002[m] U=0.02[m/s] T_in=293.15[K] T_wall=313.15[K]
+rect rfluid fluid L H
+rect rsolid solid L t 0 -t
+fluid water fluid 998 0.001002 4180 0.6
+solid copper solid 8960 385 400
+laminar fluid
+heat
+couple two_way
+inlet inl1 inlet fluid.left U
+outlet out1 outlet fluid.right 0
+temp temp_in inlet fluid.left T_in
+temp temp_wall heated_wall solid.bottom T_wall
+mesh 5
+steady

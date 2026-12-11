@@ -1,0 +1,11 @@
+flow 2 cylinder
+param D=10[mm] U=0.002[m/s] rho0=998[kg/m^3] mu0=1.002[mPa*s]
+rect r1 fluid 220[mm] 41[mm]
+hole c1 dif1 fluid cylinder D 20[mm] 20[mm]
+fluid water fluid rho0 mu0
+laminar fluid
+inlet inl1 inlet fluid.left U
+outlet out1 outlet fluid.right 0
+re D
+mesh 5
+steady

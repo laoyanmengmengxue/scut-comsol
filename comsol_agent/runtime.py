@@ -8,6 +8,7 @@ from comsol_workflow import PROBLEM_TYPES, STAGE_DEPENDENCIES, WorkflowService, 
 
 from .language import DIALECT, SECTIONS, apply_program
 from .native import NativeWorker
+from .compact import compile_flow, GUIDE, lines
 
 
 class Runtime:
@@ -21,6 +22,8 @@ class Runtime:
         self.revision = 0
         self.active = {"case": {}}
         self.checkpoints = {}
+        self.sources = {}
+        self.source = None
         self.latest_native = None
 
     def require_revision(self, revision):
@@ -45,12 +48,36 @@ class Runtime:
         self.latest_native = None
         return self.inspect() | {"changed_sections": sorted(changes), "affected_stages": sorted(affected)}
 
-    def evaluate(self, code, revision):
+    def freeze(self, case):
+        assessment = self.workflow.validate(case)
+        if assessment["status"] != "validated":
+            raise WorkflowViolation("REVIEW_REQUIRED", "engineering", "请先补齐工程检查。",
+                                    pending_checks=assessment["engineering_audit"]["pending_checks"])
+        return self.workflow.deliver(assessment["validation_id"])
+
+    def evaluate(self, code, revision, out=None):
         self.require_revision(revision)
-        candidate = apply_program(code, self.active["case"])
+        if out not in (None, "input"):
+            raise ValueError("Use export for explicit native targets")
+        rows = lines(code)
+        source = None
+        if rows and rows[0][1][:2] == ["flow", "2"]:
+            candidate, source = compile_flow(code, self.source)
+        else:
+            if self.source and not any(row[0] == "model" for _, row in rows[1:]):
+                raise ValueError("Use flow 2 edit or submit a complete flow 1 model")
+            candidate = apply_program(code, {} if self.source else self.active["case"])
         if candidate.get("problem_type") not in PROBLEM_TYPES:
             raise ValueError("model.problem_type 须为 flow、heat_transfer 或 conjugate_heat_transfer。")
-        return self.commit(self.workflow.assess_input(candidate))
+        package = self.workflow.assess_input(candidate)
+        if out:
+            receipt = self.freeze(candidate)
+        self.source = source
+        state = self.commit(package)
+        if out:
+            return {key: receipt[key] for key in ("status", "input_id", "artifact")} | {
+                "revision": self.revision, "dimensionless": state["dimensionless"]}
+        return state
 
     def inspect(self, section=None, query=None):
         if section is not None and query is not None:
@@ -63,8 +90,10 @@ class Runtime:
             evidence["matches"] = [{key: match[key] for key in fields if key in match}
                                    for match in evidence["matches"]]
             return evidence
+        if section == "compact":
+            return {"syntax": GUIDE}
         if section == "language":
-            return {"dialect": DIALECT, "header": "flow 1", "sections": list(SECTIONS),
+            return {"dialect": DIALECT, "header": "flow 1", "compact": "spec compact for flow 2", "sections": list(SECTIONS),
                     "statements": ["model <JSON object>", "set <target> <JSON>", "remove <section>"],
                     "targets": ["execution.mode", "parameters[U]", "geometry.features[plate]"],
                     "stages": list(STAGE_DEPENDENCIES)}
@@ -75,7 +104,7 @@ class Runtime:
         state = "empty"
         if self.active["case"]:
             state = "review_required" if audit.get("pending_checks") else "offline_checked"
-        return {"dialect": DIALECT, "revision": self.revision, "status": state, "goal": mode,
+        return {"dialect": "comsol-flow/2" if self.source else DIALECT, "revision": self.revision, "status": state, "goal": mode,
                 "case_id": self.active["case"].get("case_id"), "checkpoint_tags": sorted(self.checkpoints),
                 "stage_order": self.active.get("stage_order", []), "dimensionless": audit.get("dimensionless", {}),
                 "pending_checks": audit.get("pending_checks", []), "native_receipt": self.latest_native}
@@ -88,10 +117,12 @@ class Runtime:
             if tag in self.checkpoints:
                 raise ValueError(f"检查点已存在 | {tag}")
             self.checkpoints[tag] = self.active
+            self.sources[tag] = self.source
             return self.inspect()
         if action == "rollback":
             if tag not in self.checkpoints:
                 raise ValueError(f"检查点不存在 | {tag}")
+            self.source = self.sources[tag]
             return self.commit(self.checkpoints[tag])
         raise ValueError(f"未知事务操作 | {action}")
 
@@ -105,11 +136,7 @@ class Runtime:
         case = self.active["case"]
         if expected_mode and case.get("execution", {}).get("mode") != expected_mode:
             raise ValueError(f"此产物需要 execution.mode={expected_mode}。")
-        assessment = self.workflow.validate(case)
-        if assessment["status"] != "validated":
-            raise WorkflowViolation("REVIEW_REQUIRED", "engineering", "请先补齐工程检查。",
-                                    pending_checks=assessment["engineering_audit"]["pending_checks"])
-        receipt = self.workflow.deliver(assessment["validation_id"]) | {"revision": revision}
+        receipt = self.freeze(case) | {"revision": revision}
         if target == "input":
             return receipt
         folder = self.state_dir / "native" / uuid4().hex

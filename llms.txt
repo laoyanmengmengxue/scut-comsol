@@ -12,6 +12,9 @@
 
 ## Examples and experiments
 
+- [Flow 2 channel](examples/channel.flow)
+- [Flow 2 conjugate heat transfer](examples/duct.flow)
+- [Paired Flow 2 measurements](bench/results/flow2.md)
 - [Cylinder flow](examples/cylinder.flow)
 - [Copper plate conduction](examples/copper_plate.flow)
 - [Evaluation protocol](bench/README.md)

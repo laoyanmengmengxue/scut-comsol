@@ -6,6 +6,22 @@
   <img src="assets/readme_hero.png" alt="scut-comsol 建模对照和流热仿真案例图集" width="100%" />
 </p>
 
+## Flow 2 首次建模
+
+三个模型各用两条独立路径做圆柱绕流、铜板导热和流固共轭传热。每题最多提交三次，验收到冻结计算输入。
+
+| 三题合计 | 首次通过 | 整个会话输出 token | 含缓存的总 token | 耗时 |
+|---|---:|---:|---:|---:|
+| GPT-6.2 Sol | 2 → 3 | 3,302 → 683 | 212,538 → 169,460 | 78.53 → 34.43 秒 |
+| GPT-6.2 Astra | 3 → 3 | 2,203 → 579 | 145,490 → 141,151 | 67.75 → 23.21 秒 |
+| GPT-6 Sol | 1 → 3 | 4,743 → 1,009 | 245,581 → 142,698 | 127.54 → 27.24 秒 |
+
+左侧为原完整 JSON 流程，右侧为 Flow 2。合计输出减少 **77.8%**，总 token 减少 **24.9%**。这三道开发题各运行一轮，未启动 COMSOL。[逐题结果](bench/results/flow2.md) · [提交原文与用量](bench/results/flow2.json)
+
+运行 `scut-comsol spec compact` 查看短指令。将[通道](examples/channel.flow)、[铜板](examples/slab.flow)或[风道](examples/duct.flow)的内容传给 `eval(code, revision=0, out="input")` 即可一次校验并冻结输入。需要实际建模时仍需单独授权原生执行。
+
+## Flow 1 历史回放
+
 | 同一圆柱工况 | 原有 MCP | scut-comsol |
 |---|---:|---:|
 | 工具定义 | 3,919 token | **293 token** |
@@ -36,7 +52,7 @@ scut-comsol run examples/cylinder.flow --export input
 
 可用 [铜板示例](examples/copper_plate.flow) 查看未求解建模的工况和命名选区。图里的历史求解案例与首次建模评测分别记录。 [图源](assets/hero-sources.md)
 
-## 子智能体首次建模实测
+## Flow 1 子智能体首次建模实测
 
 每个模型用两个独立子智能体，对同三题从零建模。下表为旧流程 → scut-comsol。
 

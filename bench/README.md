@@ -1,5 +1,7 @@
 # Experiments
 
+The [Flow 2 paired pilot](results/flow2.md) covers measured model usage and includes a local replay of every submission.
+
 The [local Agent first-build pilot](first-build/README.md) runs both real input paths on the same three tasks. It is separate from the native COMSOL timing and the cross-lab replication protocol below.
 
 ## Main agent comparison

@@ -1,0 +1,9 @@
+flow 2 copper
+param L=0.1[m] H=0.002[m] q_hot=1000[W/m^2] T_cold=300[K]
+block plate copper L L H
+solid copper copper 8960 385 400
+heat
+flux hf1 hot copper.top q_hot 10
+temp temp1 cold copper.bottom T_cold
+mesh 5
+steady

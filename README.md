@@ -10,7 +10,41 @@
 
 Sculta shows how a compact modeling language and four tools give an agent a practical workspace. scut-comsol applies that pattern to simulation, with engineering checks before export and a warm worker for native COMSOL builds. [Sculta](https://github.com/wrong-nebula/sculta) · [Gallery sources](assets/hero-sources.md)
 
-## At a glance
+## First build with Flow 2
+
+**9/9 inputs passed on the first attempt.** Three Codex models built a cylinder channel, a copper slab and a conjugate heat-transfer duct from scratch. Flow 2 expands each physical declaration into the existing COMSOL case schema.
+
+| Internal offline comparison | Full-case JSON | Flow 2 | Change |
+|---|---:|---:|---:|
+| First-pass inputs | 6/9 | **9/9** | +3 |
+| Accepted within three attempts | 8/9 | **9/9** | +1 |
+| Model output, whole sessions | 10,248 | **2,271** | −77.8% |
+| Total tokens, including cached context | 603,609 | **453,309** | −24.9% |
+| Sum of three model timers | 273.82 s | **84.88 s** | −69.0% |
+
+[Results by task and model](bench/results/flow2.md) · [All submissions and usage](bench/results/flow2.json) · [Replay the checks](bench/first-build/replay.py)
+
+Three development cases, one run per model and workflow. The endpoint was a checked calculation input. Native build timings below are from separate Flow 1 runs.
+
+### Cylinder flow in eleven lines
+
+```text
+flow 2 cylinder
+param D=10[mm] U=0.002[m/s] rho0=998[kg/m^3] mu0=1.002[mPa*s]
+rect r1 fluid 220[mm] 41[mm]
+hole c1 dif1 fluid cylinder D 20[mm] 20[mm]
+fluid water fluid rho0 mu0
+laminar fluid
+inlet inl1 inlet fluid.left U
+outlet out1 outlet fluid.right 0
+re D
+mesh 5
+steady
+```
+
+The compiler derives the named selections and Re = 19.92016 from geometry, material and inlet speed. Use `eval(code, revision=0, out="input")` for one-call delivery. [Copper slab](examples/slab.flow) · [Heated duct](examples/duct.flow) · [Language guide](docs/reference/language.md)
+
+## Historical Flow 1 tool replay
 
 | Same cylinder modeling task | Previous full-case MCP | **scut-comsol** | Difference |
 |---|---:|---:|---:|
@@ -35,8 +69,8 @@ From a clone of this repository, with Python 3.11 or newer:
 
 ```bash
 python -m pip install -e .
-scut-comsol spec
-scut-comsol run examples/cylinder.flow --export input
+scut-comsol spec compact
+scut-comsol run examples/channel.flow --export input
 scut-comsol run examples/copper_plate.flow --export input
 ```
 
@@ -74,12 +108,11 @@ Install the MCP extra with `python -m pip install -e '.[mcp]'` and add this conf
 
 Give the agent [AGENTS.md](AGENTS.md) or the [skill](SKILL.md). The machine-readable navigation starts at [llms.txt](llms.txt).
 
-With the cylinder model loaded, this program changes the inlet speed while keeping the declared Reynolds number consistent:
+With the Flow 2 channel example loaded, this program changes the inlet speed while keeping the declared Reynolds number consistent:
 
 ```text
-flow 1
-set parameters[U] {"value":0.004}
-set engineering.declared_dimensionless {"Re":39.840319361277444}
+flow 2 edit
+param U=0.004[m/s]
 ```
 
 Send it to `eval` with the current revision, then inspect the receipt or export the requested target. [Language reference](docs/reference/language.md) · [Tool reference](docs/reference/api.md)
@@ -101,6 +134,8 @@ Single runs on one Linux host with COMSOL 6.3 and two worker cores. The cylinder
 
 ### 2. First build with Codex agents
 
+[Flow 2 results](bench/results/flow2.md) include all six sessions and a breakdown by task. The following table preserves the earlier Flow 1 pilot.
+
 Each model received the same three cases from a blank model. The two independent Agent lanes used the legacy full-case input and scut-comsol respectively. Each cell shows legacy → scut-comsol.
 
 | Model | First pass, equivalent literals | Three-case time | Tool traffic |
@@ -116,6 +151,7 @@ This local pilot ends at validated input delivery. The result details separate f
 | Lab or environment | Comparison | Coverage | Result |
 |---|---|---|---|
 | Internal Windows workstation | Previous MCP vs scut-comsol | Cylinder setup and two revisions | Same frozen inputs on both routes |
+| Internal Flow 2 pilot | Full-case JSON vs Flow 2 | Nine paired offline inputs | [Six sessions and replay](bench/results/flow2.md) |
 | Internal local Agent pilot | Previous MCP vs scut-comsol | Six Agent sessions across three models and three cold cases | [Measured first-build results](bench/results/agent-first-build.md) |
 | Internal Linux COMSOL host | Cold vs warm scut-comsol worker | Cylinder flow and copper conduction | Native build and `.mph` readback passed |
 | Independent labs | Direct COMSOL API vs scut-comsol | Matched prompts, model snapshots, budgets and acceptance checks | Pending independent runs |

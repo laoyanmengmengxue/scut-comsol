@@ -18,8 +18,8 @@ def tool_definitions():
     revision = {"type": "integer", "minimum": 0}
     string = {"type": "string", "minLength": 1}
     return [
-        Tool(name="eval", description="原子执行 flow 1 声明。用 inspect(section=language) 看语法。返回新版本和待复验阶段。",
-             inputSchema=tool_arguments({"code": string, "revision": revision}, ["code", "revision"])),
+        Tool(name="eval", description="flow 2 工程指令或 flow 1，out=input 同步冻结输入。语法见 inspect(section=compact)。",
+             inputSchema=tool_arguments({"code": string, "revision": revision, "out": {"enum":["input"]}}, ["code", "revision"])),
         Tool(name="inspect", description="读取当前工况和阶段。section 查询精确字段，query 检索本地建模知识。",
              inputSchema=tool_arguments({"section": string, "query": string}, [])),
         Tool(name="tx", description="建立或恢复工况检查点。rollback 会生成新的当前版本。",
@@ -37,8 +37,8 @@ async def run_server(runtime):
     from mcp.server.lowlevel import Server
     from mcp.server.stdio import stdio_server
 
-    server = Server("scut-comsol", version="0.1.0",
-                    instructions="先 inspect，按 flow 1 写建模声明，再 export 到用户所需产物。")
+    server = Server("scut-comsol", version="0.2.0",
+                    instructions="inspect(section=compact) 查看工程指令。eval 可直接交付输入，原生模型另用 export。")
     lock = asyncio.Lock()
 
     @server.list_tools()
