@@ -36,7 +36,7 @@ param U=0.004[m/s]
 
 Send this to an active channel revision. The runtime recompiles the source, refreshing selectors and Re. An invalid edit keeps the previous revision. Checkpoints restore both the case and editable program. Use an entire Flow 1 model to switch dialects.
 
-This release covers steady single-fluid laminar flow, solid conduction and their coupling with physics-controlled meshing. Use Flow 1 for transient studies, multiple streams, two-phase interfaces, custom solvers or advanced geometry. Flow 2 only prepares build-only cases. Offline checks cannot confirm native entity counts, convergence or the validity of a physical assumption.
+See [engineering commands](controls.md) for repeated geometry, multiple streams, turbulence, two-phase heat transfer, latent heat storage, mesh controls and transient solvers. Use Flow 1 for configuration outside the compact command set. Flow 2 only prepares build-only cases. Offline checks cannot confirm native entity counts, convergence or the validity of a physical assumption.
 
 # Flow 1 language
 

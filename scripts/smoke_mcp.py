@@ -37,6 +37,13 @@ async def smoke():
             data = fused.structuredContent
             assert 19.92 < data["dimensionless"]["Re"] < 19.93
             assert hashlib.sha256(Path(data["artifact"]).read_bytes()).hexdigest() == data["input_id"]
+            topic = await client.call_tool("inspect", {"section":"streams"})
+            assert "counterflow" in topic.structuredContent["syntax"]
+            code = (root / "examples/microchannels.flow").read_text(encoding="utf-8")
+            delivery = await client.call_tool("eval", {"code":code, "revision":data["revision"], "out":"input"})
+            assert not delivery.isError, delivery
+            state = (await client.call_tool("inspect", {"section":"summary"})).structuredContent
+            assert state["selection_count"] == 35 and len(state["selections"]) == 8
             print("scut-comsol MCP offline checks passed")
 
 

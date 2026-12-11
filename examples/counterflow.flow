@@ -1,0 +1,18 @@
+flow 2 recuperator
+param Uhot=0.04[m/s] Ucold=0.06[m/s] Th=348[K] Tc=293[K]
+block rh hot 60[mm] 20[mm] 4[mm] 0 0 1[mm]
+block plate partition 60[mm] 20[mm] 1[mm]
+block rc cold 60[mm] 20[mm] 4[mm] 0 0 -4[mm]
+fluid hotWater hot 975 0.00038 4193 0.67
+fluid coldWater cold 998 0.001002 4180 0.6
+solid copper partition 8960 385 400
+stream hot left Uhot Th 0
+stream cold right Ucold Tc 0
+counterflow hot cold
+heat
+couple two_way
+mesh 4
+solver segregated 0.001 40
+group momentum comp1_u,comp1_p
+group thermal comp1_T
+steady

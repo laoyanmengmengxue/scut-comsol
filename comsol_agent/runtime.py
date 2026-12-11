@@ -8,6 +8,7 @@ from comsol_workflow import PROBLEM_TYPES, STAGE_DEPENDENCIES, WorkflowService, 
 
 from .language import DIALECT, SECTIONS, apply_program
 from .native import NativeWorker
+from .controls import TOPICS
 from .compact import compile_flow, GUIDE, lines
 
 
@@ -90,6 +91,28 @@ class Runtime:
             evidence["matches"] = [{key: match[key] for key in fields if key in match}
                                    for match in evidence["matches"]]
             return evidence
+        if section == "topics":
+            return {"topics": ["compact", "summary", *TOPICS], "edit":"flow 2 edit\nparam NAME=number[unit]"}
+        if section in TOPICS:
+            return {"syntax": TOPICS[section]}
+        if section == "summary":
+            case = self.active["case"]
+            audit = self.active.get("engineering_audit", {})
+            selections = case.get("geometry", {}).get("named_selections", [])
+            parameters = case.get("parameters", [])
+            return {
+                "revision": self.revision,
+                "case": case.get("case_id"),
+                "parameters": {
+                    r["id"]: r.get("expression", str(r.get("value")) + "[" + str(r.get("unit", "")) + "]")
+                    for r in parameters[:8]
+                },
+                "parameter_count": len(parameters),
+                "selections": [s["id"] for s in selections[:8]],
+                "selection_count": len(selections),
+                "derived": audit.get("dimensionless", {}),
+                "pending": len(audit.get("pending_checks", [])),
+            }
         if section == "compact":
             return {"syntax": GUIDE}
         if section == "language":

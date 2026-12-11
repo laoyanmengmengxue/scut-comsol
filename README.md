@@ -1,30 +1,62 @@
-# scut-comsol
+# scut-comsol 0.2
 
-**A declarative COMSOL workspace for AI agents.** Build the geometry, selections, physics, mesh and study in one `.flow` program. Change a named parameter in one line, then export a checked input or an `.mph` model from the same session.
+**COMSOL modeling for fluid flow and heat transfer, built for AI agents.** Describe a channel, name the ports, specify the physics and choose the mesh. The compiler expands these instructions into a checked calculation input. Native builds and solves require explicit permission.
 
-<p align="center">
-  <img src="assets/readme_hero.png" alt="scut-comsol workflow comparison and a gallery of fluid and thermal simulation cases" width="100%" />
-</p>
+[Quickstart](#quickstart) · [Engineering commands](#engineering-commands) · [MCP](#for-ai-agents) · [Native benchmarks](#benchmarks) · [中文](README.zh-CN.md)
 
-[Quickstart](#quickstart) · [Case gallery](#case-gallery) · [Benchmarks](#benchmarks) · [MCP](#for-ai-agents) · [中文](README.zh-CN.md)
+## Agent performance
 
-Sculta shows how a compact modeling language and four tools give an agent a practical workspace. scut-comsol applies that pattern to simulation, with engineering checks before export and a warm worker for native COMSOL builds. [Sculta](https://github.com/wrong-nebula/sculta) · [Gallery sources](assets/hero-sources.md)
+![Session output tokens for three models using full JSON and scut-comsol](assets/agent-performance.png)
 
-## First build with Flow 2
+Six independent agent sessions ran the same three tasks. Each task started with an empty model and allowed up to three submissions. The full JSON workflow passed **6/9** on the first try and **8/9** after repairs. **scut-comsol passed 9/9 on the first try.** All checks ended at a frozen input. These timings exclude COMSOL startup, meshing and solving.
 
-**9/9 inputs passed on the first attempt.** Three Codex models built a cylinder channel, a copper slab and a conjugate heat-transfer duct from scratch. Flow 2 expands each physical declaration into the existing COMSOL case schema.
+### 1. Model output tokens
 
-| Internal offline comparison | Full-case JSON | Flow 2 | Change |
+| Model | Full JSON | scut-comsol 0.2 | Ratio |
 |---|---:|---:|---:|
-| First-pass inputs | 6/9 | **9/9** | +3 |
-| Accepted within three attempts | 8/9 | **9/9** | +1 |
-| Model output, whole sessions | 10,248 | **2,271** | −77.8% |
-| Total tokens, including cached context | 603,609 | **453,309** | −24.9% |
-| Sum of three model timers | 273.82 s | **84.88 s** | −69.0% |
+| GPT-6.2 Sol | 3,302 | 683 | **4.83×** |
+| GPT-6.2 Astra | 2,203 | 579 | **3.80×** |
+| GPT-6 Sol | 4,743 | 1,009 | **4.70×** |
+| **Total** | **10,248** | **2,271** | **4.51×** |
 
-[Results by task and model](bench/results/flow2.md) · [All submissions and usage](bench/results/flow2.json) · [Replay the checks](bench/first-build/replay.py)
+Session output includes retries. Total tokens including cached context fell from 603,609 to 453,309 (24.9%). Cache hits varied across sessions.
 
-Three development cases, one run per model and workflow. The endpoint was a checked calculation input. Native build timings below are from separate Flow 1 runs.
+### 2. Time to prepare three inputs
+
+| Model | Full JSON | scut-comsol 0.2 | Speedup |
+|---|---:|---:|---:|
+| GPT-6.2 Sol | 78.53 s | 34.43 s | **2.28×** |
+| GPT-6.2 Astra | 67.75 s | 23.21 s | **2.92×** |
+| GPT-6 Sol | 127.54 s | 27.24 s | **4.68×** |
+| **Sum of timers** | **273.82 s** | **84.88 s** | **3.23×** |
+
+### 3. Performance by task · GPT-6.2 Astra
+
+| Task | Full JSON | scut-comsol 0.2 | Task output tokens |
+|---|---:|---:|---:|
+| [Cylinder flow](examples/channel.flow) | 20.38 s | **8.73 s** | 649 → 160 |
+| [Copper slab](examples/slab.flow) | 17.89 s | **6.36 s** | 582 → 131 |
+| [Conjugate heat transfer](examples/duct.flow) | 29.48 s | **8.12 s** | 878 → 201 |
+
+![Archived velocity around a cylinder, pin array, fins, microchannels and counterflow exchanger](assets/case-atlas.png)
+
+The cylinder shows a solved **2D** field on a three-dimensional schematic. The solids below are geometry previews. The archive and the three benchmark prompts are separate. [Figure sources](assets/hero-sources.md) · [All nine pairs](bench/results/flow2.md) · [Every attempt](bench/results/flow2.json)
+
+## Engineering commands
+
+Repeated geometry benefits most. One `channels` line expands into fluid passages, solid ribs, material assignments, velocity and temperature inlets, and pressure outlets. These are **source token counts** for seven additional examples, measured with the same tokenizer on both representations. Each pair produced byte-identical frozen input. No agent timing or native verification was performed for this table.
+
+| Example | Expanded JSON | Commands | Fewer source tokens |
+|---|---:|---:|---:|
+| [Cylinder bank with local size and boundary layers](examples/array.flow) | 3,178 | 144 | 95.5% |
+| [Aluminium heat sink with 9 fins](examples/fins.flow) | 1,310 | 103 | 92.1% |
+| [8 parallel microchannels on a copper base](examples/microchannels.flow) | 6,164 | 156 | 97.5% |
+| [Four-port counterflow with segregated groups](examples/counterflow.flow) | 1,371 | 259 | 81.1% |
+| [Spalart–Allmaras flow with transient BDF](examples/rans.flow) | 863 | 155 | 82.0% |
+| [Two-fluid phase field with heat transfer](examples/phasefield.flow) | 952 | 225 | 76.4% |
+| [Solid–liquid thermal storage and stop condition](examples/pcm.flow) | 682 | 144 | 78.9% |
+
+Use `inspect(section="quick")` for basic syntax, `topics` to find specialized instructions, and `summary` for a bounded state read. On the microchannel example the summary takes 91 tokens. The full geometry reply takes 4,299 and includes all coordinates. [Commands and limits](docs/reference/controls.md) · [Measurements](bench/results/controls.json) · [Reproduce](bench/measure_controls.py)
 
 ### Cylinder flow in eleven lines
 
@@ -44,52 +76,18 @@ steady
 
 The compiler derives the named selections and Re = 19.92016 from geometry, material and inlet speed. Use `eval(code, revision=0, out="input")` for one-call delivery. [Copper slab](examples/slab.flow) · [Heated duct](examples/duct.flow) · [Language guide](docs/reference/language.md)
 
-## Historical Flow 1 tool replay
-
-| Same cylinder modeling task | Previous full-case MCP | **scut-comsol** | Difference |
-|---|---:|---:|---:|
-| MCP tool definitions | 3,919 tokens | **293 tokens** | **92.5% fewer** |
-| First input handoff, including one tool definition set | 5,303 tokens | **1,570 tokens** | **70.4% fewer** |
-| First input handoff, calls and receipts alone | 1,384 tokens | **1,277 tokens** | **7.7% fewer** |
-| Two parameter revisions, including both input handoffs | 2,797 tokens | **1,141 tokens** | **59.2% fewer** |
-
-The two MCP routes produced byte-identical frozen input for the cylinder and both revisions. These counts track tool messages on a controlled replay. [Measurement protocol and data](bench/results/README.md)
-
-## Features
-
-- **Declarative simulation programs.** Define parameters, geometry, named selections, materials, physics, boundary conditions, mesh, studies, and solvers. Update a single named node in an existing case.
-- **Transactional state.** Apply changes atomically, inspect affected stages, and roll back to a named checkpoint. The runtime rejects conflicting revisions and inconsistent declared quantities.
-- **Explicit delivery targets.** Freeze a calculation input offline, build an unsolved `.mph`, or request a solved `.mph` when native execution is enabled. COMSOL supplies its own native modeling and numerical kernel.
-- **Reusable native session.** A dedicated worker uses COMSOL through MPh, builds each case in its own model, and reopens the saved artifact to check its state.
-- **Four MCP tools.** `eval`, `inspect`, `tx`, and `export` share the same runtime as the CLI. Section schema and optional local knowledge retrieval are available on demand.
-
 ## Quickstart
 
 From a clone of this repository, with Python 3.11 or newer:
 
 ```bash
 python -m pip install -e .
-scut-comsol spec compact
+scut-comsol spec quick
 scut-comsol run examples/channel.flow --export input
-scut-comsol run examples/copper_plate.flow --export input
+scut-comsol run examples/counterflow.flow --export input
 ```
 
 The last two commands validate engineering inputs and return the path and SHA-256 of the frozen JSON. They run without a COMSOL installation. Additional install options and command flags are in the [setup guide](docs/agent-setup.md).
-
-## Case gallery
-
-### Cylinder wake · solved velocity field
-
-<img src="assets/cases/dfg-cylinder-re20.png" alt="Solved COMSOL velocity magnitude downstream of a DFG cylinder at Reynolds number 20, with coordinates and speed scale" width="100%" />
-
-This archived DFG 2D-1 field shows the low-velocity wake and acceleration around the cylinder. It is a separate solved model from the smaller, unsolved cylinder used for the build timing.
-
-| Droplet transport · solved velocity field | Wavy channel · mesh |
-|---|---|
-| <img src="assets/cases/droplet-channel-velocity.png" alt="Archived COMSOL velocity field in a droplet transport channel with staggered features" width="100%" /> | <img src="assets/cases/wavy-channel-mesh.png" alt="Archived COMSOL triangular mesh across repeating wavy channels" width="100%" /> |
-| Velocity magnitude with the original COMSOL scale. | Native mesh record showing the discretized fluid paths. |
-
-The [copper plate example](examples/copper_plate.flow) provides a corresponding unsolved build case with 4,815 mesh elements and verified boundary selections. [Gallery provenance](assets/hero-sources.md)
 
 ## For AI Agents
 
@@ -132,19 +130,9 @@ The offline compiler runs on Python. The MCP server requires the `mcp` extra. Na
 
 Single runs on one Linux host with COMSOL 6.3 and two worker cores. The cylinder warm measurement created and reopened a fresh `.mph`. Times include the MCP export call, native work, save and readback. [Recorded measurements](bench/results/README.md#native-build)
 
-### 2. First build with Codex agents
+### 2. Historical runs
 
-[Flow 2 results](bench/results/flow2.md) include all six sessions and a breakdown by task. The following table preserves the earlier Flow 1 pilot.
-
-Each model received the same three cases from a blank model. The two independent Agent lanes used the legacy full-case input and scut-comsol respectively. Each cell shows legacy → scut-comsol.
-
-| Model | First pass, equivalent literals | Three-case time | Tool traffic |
-|---|---:|---:|---:|
-| GPT‑6.2 Sol | 2/3 → 2/3 | 67.2 → 69.8 s | 4,226 → 4,177 tokens |
-| GPT‑6.2 Astra | 2/3 → 2/3 | 66.3 → 78.1 s | 4,130 → 4,161 tokens |
-| GPT‑6.0 Sol | 1/3 → 1/3 | 257.4 → 192.3 s | 8,332 → 6,353 tokens |
-
-This local pilot ends at validated input delivery. The result details separate first submission, repair, and local validation, and retain the original strict score alongside the equivalent-literal recheck. [Per-case results](bench/results/agent-first-build.md) · [Task prompts and evaluator](bench/first-build/README.md)
+The earlier [agent pilot](bench/results/agent-first-build.md) and [MCP traffic replay](bench/results/README.md) used the first-generation language. [Archived case figures](assets/hero-sources.md) include the droplet velocity field and wavy-channel mesh.
 
 ### 3. Cross-lab results
 
@@ -152,7 +140,8 @@ This local pilot ends at validated input delivery. The result details separate f
 |---|---|---|---|
 | Internal Windows workstation | Previous MCP vs scut-comsol | Cylinder setup and two revisions | Same frozen inputs on both routes |
 | Internal Flow 2 pilot | Full-case JSON vs Flow 2 | Nine paired offline inputs | [Six sessions and replay](bench/results/flow2.md) |
-| Internal local Agent pilot | Previous MCP vs scut-comsol | Six Agent sessions across three models and three cold cases | [Measured first-build results](bench/results/agent-first-build.md) |
+| Internal 0.2 agent pilot | Full JSON vs scut-comsol | Three models, three tasks each | [Nine paired trials](bench/results/flow2.md) |
+| Internal legacy agent pilot | Previous MCP vs scut-comsol | Six Agent sessions across three models and three cold cases | [Measured first-build results](bench/results/agent-first-build.md) |
 | Internal Linux COMSOL host | Cold vs warm scut-comsol worker | Cylinder flow and copper conduction | Native build and `.mph` readback passed |
 | Independent labs | Direct COMSOL API vs scut-comsol | Matched prompts, model snapshots, budgets and acceptance checks | Pending independent runs |
 
@@ -160,4 +149,4 @@ The independent-lab protocol reports artifact pass rate, elapsed time and model 
 
 ## Contributing
 
-See the [contributing guide](CONTRIBUTING.md) and [roadmap](ROADMAP.md). The Agent interface draws inspiration from [Sculta](https://github.com/wrong-nebula/sculta). scut-comsol's language, runtime, and COMSOL integration are maintained in this repository. [Attribution and distribution status](NOTICE.md)
+[Contributing guide](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Distribution status](NOTICE.md)

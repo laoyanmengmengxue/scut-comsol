@@ -1,0 +1,71 @@
+{
+  "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "syntax_reply": {
+    "compact": 337,
+    "quick": 103,
+    "topics": 34,
+    "shapes": 89,
+    "streams": 63,
+    "thermal": 88,
+    "grid": 42,
+    "numerics": 79
+  },
+  "cases": [
+    {
+      "example": "array",
+      "json": 3178,
+      "commands": 144,
+      "geometry_reply": 3167,
+      "summary_reply": 77,
+      "sha256": "505faab2b6584d6d7113c917ccd7043fa7eafdbda8211dafa7213299f4604ff2"
+    },
+    {
+      "example": "fins",
+      "json": 1310,
+      "commands": 103,
+      "geometry_reply": 1379,
+      "summary_reply": 66,
+      "sha256": "e3a883a1db5e1ccdd682d89c92be6e42f3fe42ec000405288291df15e475747a"
+    },
+    {
+      "example": "microchannels",
+      "json": 6164,
+      "commands": 156,
+      "geometry_reply": 4299,
+      "summary_reply": 91,
+      "sha256": "033eb06a6bb791d8a2a950f780386809837867215db514fa80cb6f97555fbcde"
+    },
+    {
+      "example": "counterflow",
+      "json": 1371,
+      "commands": 259,
+      "geometry_reply": 985,
+      "summary_reply": 95,
+      "sha256": "bcc85d27b4d7c6e283c0baf92a0e6d97205d6de10a09fa8f6557509fcb2b28e9"
+    },
+    {
+      "example": "rans",
+      "json": 863,
+      "commands": 155,
+      "geometry_reply": 745,
+      "summary_reply": 65,
+      "sha256": "ea8abf07b61b03ec650a004636b33eab40e331304c799c89a3d1160f3f1983b3"
+    },
+    {
+      "example": "phasefield",
+      "json": 952,
+      "commands": 225,
+      "geometry_reply": 726,
+      "summary_reply": 50,
+      "sha256": "e865bc7a9e026e0c931fe4bc9444766d0d1296c5be76c2f8aa312bbc78b23aa5"
+    },
+    {
+      "example": "pcm",
+      "json": 682,
+      "commands": 144,
+      "geometry_reply": 606,
+      "summary_reply": 55,
+      "sha256": "cabef86aed98dc05fdc20369758a0e83889da67562f6bf99db439312518c57c8"
+    }
+  ]
+}

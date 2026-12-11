@@ -1,4 +1,14 @@
-# README hero artwork
+# Agent performance and engineering gallery
+
+[Agent performance](agent-performance.png) plots the full-session output counters in [flow2.json](../bench/results/flow2.json). All six bars start at zero and share a linear scale.
+
+[Case atlas](case-atlas.png) shows a projected slice of the archived DFG Re = 20 case below. Speed is computed from the saved velocity components. The white trajectories follow the velocity field. The projected cylinder and channel depth provide visual orientation only. No spanwise data were inferred.
+
+The four shaded solids show the [5 × 3 array](../examples/array.flow), [nine-fin heat sink](../examples/fins.flow), [eight-channel cooling plate](../examples/microchannels.flow) and [four-port exchanger](../examples/counterflow.flow). They are original geometry illustrations. Pin height, support plate and exploded spacing are illustrative. The colors identify components, not solved temperatures. Mesh checks on these render assets do not verify the native COMSOL models.
+
+## Archived artwork
+
+[Earlier workflow panel](readme_hero.png)
 
 The image is an original editorial composition that uses a dark instrument-panel palette, with neutral surfaces for code and independent accents for each kind of engineering evidence. Its two workflow cards show the same parameter edit at different interfaces. The state and export operations are documented in the [MCP API](../docs/reference/api.md).
 

@@ -1,0 +1,9 @@
+flow 2 finStack
+block b base 40[mm] 30[mm] 3[mm]
+solid alu base 2700 900 205
+fins rib base 9 1[mm] 12[mm] 2.5[mm]
+heat
+flux hf1 bottom base.bottom 10000 12
+temp sink end base.left 300
+mesh 5
+steady

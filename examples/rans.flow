@@ -1,0 +1,14 @@
+flow 2 turbulentChannel
+rect r domain 0.5 0.1
+hole c cut domain obstacle 0.03 0.1 0.05
+fluid air domain 1.204 0.0000181
+rans domain sa
+inlet in1 feed domain.left 20
+outlet out1 drain domain.right 0
+re 0.03
+mesh 3
+size obstacle 0.001
+layers obstacle 10 0.00001 1.2
+transient 0 0.01 1
+bdf 0.001
+solver fully_coupled 0.001 30

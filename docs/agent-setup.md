@@ -4,8 +4,8 @@ Use a dedicated Python 3.11 or newer environment. Run these commands from a clon
 
 ```bash
 python -m pip install -e .
-scut-comsol spec
-scut-comsol spec geometry
+scut-comsol spec quick
+scut-comsol spec topics
 scut-comsol run examples/cylinder.flow --export input
 ```
 

@@ -9,6 +9,6 @@
 ## Next milestones
 
 - Strengthen native acceptance for named-selection geometry, multidomain models, mesh quality, and study bindings.
-- Collect qualified cases for single and opposing streams, conjugate heat transfer, and non-isothermal two-phase flow.
-- Run the [Agent comparison](bench/README.md), inspect failure cases, and publish traceable aggregate results.
+- Validate the [seven offline control examples](docs/reference/controls.md) on a licensed backend. Check native boundary selections, material links, phase ports, mesh quality and segregated variables.
+- Expand the [nine paired trials](bench/results/flow2.md) to independent flow and heat tasks with repeated trials and full native readback.
 - Add choice-aware retrieval and stage-level native reuse after validating the associated dependencies and failure recovery.

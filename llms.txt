@@ -6,6 +6,7 @@
 
 - [Agent guide](AGENTS.md)
 - [CLI and MCP setup](docs/agent-setup.md)
+- [Engineering controls and bounded context](docs/reference/controls.md)
 - [Language reference](docs/reference/language.md)
 - [MCP tools](docs/reference/api.md)
 - [Architecture](docs/architecture.md)

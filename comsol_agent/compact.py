@@ -5,6 +5,8 @@ import re
 
 from comsol_workflow import dimensionless_numbers, quantity_si
 
+from .controls import ARITY, Controls
+
 GUIDE = """flow 2 CASE_ID   (new COMSOL 6.3 build_only input; one command per line)
 param NAME=number[unit] ...   (separate values and units in the compiled case)
 rect FEATURE DOMAIN WIDTH HEIGHT [X Y]
@@ -35,6 +37,7 @@ SI = {
     "temperature": "K",
     "heat_flux": "W/m^2",
     "power": "W",
+    "surface_tension": "N/m",
 }
 BC = {
     "inlet": ("spf", "InletBoundary", "U0in", "velocity"),
@@ -103,12 +106,13 @@ def compile_flow(code, previous=None):
     return model.finish(), "\n".join(source)
 
 
-class Compiler:
+class Compiler(Controls):
     def __init__(self, name, params):
         self.params = params
         self.features, self.selectors, self.materials, self.bcs, self.domains = {}, {}, {}, {}, {}
         self.ops, self.faces, self.holes, self.loads = {}, {}, {}, []
         self.planes = {}
+        self.streams, self.more, self.rib_domains = {}, {}, set()
         self.dim = None
         self.case = {
             "case_id": name,
@@ -133,7 +137,9 @@ class Compiler:
         return expr, number
 
     def add(self, op, args):
-        if op in ("rect", "block"):
+        if op in ARITY:
+            self.control(op, args)
+        elif op in ("rect", "block"):
             n = 2 if op == "rect" else 3
             if len(args) not in (2 + n, 2 + 2 * n) or self.dim not in (None, n):
                 raise ValueError("expected feature, domain, sizes and optional origin of matching dimension")
@@ -274,20 +280,24 @@ class Compiler:
             for other, (_, start, end) in self.domains.items():
                 if domain == other or not start[axis] - eps <= position <= end[axis] + eps:
                     continue
-                if all(min(high[i], end[i]) > max(low[i], start[i]) for i in range(self.dim) if i != axis):
+                if all(
+                    min(high[i], end[i]) > max(low[i], start[i]) + 1e-14 for i in range(self.dim) if i != axis
+                ):
                     raise ValueError(f"{self.faces[selection]} touches {other}, use an exterior face")
 
     def finish(self):
         self.check_faces()
         ops = self.ops
-        flow, heat = ops.get("laminar"), ops.get("heat")
-        if not self.domains or self.domains.keys() != self.materials.keys():
+        heat = ops.get("heat")
+        if not self.domains or self.domains.keys() != self.materials.keys() | self.rib_domains:
             raise ValueError("each domain needs one material")
-        if not (flow or heat) or "steady" not in ops or ops.get("mesh") not in list("123456789"):
-            raise ValueError("require physics, mesh 1..9 and steady")
+        if bool(ops.get("steady")) == ("transient" in self.more) or ops.get("mesh") not in list("123456789"):
+            raise ValueError("require physics, mesh 1..9 and exactly one of steady/transient")
         fluids = [k for k, m in self.materials.items() if "dynamic_viscosity" in m]
-        if fluids != ([flow] if flow else []) or (not flow and "re" in ops):
-            raise ValueError("laminar requires one matching fluid domain")
+        selected = self.flow_domains(fluids)
+        flow = selected[0] if selected else None
+        if not (flow or heat):
+            raise ValueError("a flow or heat formulation is required")
         if heat and any("heat_capacity" not in m for m in self.materials.values()):
             raise ValueError("heat requires Cp and k for all materials")
         if bool(flow and heat) != ("couple" in ops) or ops.get("couple", "two_way") not in (
@@ -301,13 +311,13 @@ class Compiler:
         physics = {"interfaces": interfaces}
         audit = {}
         if flow:
-            interfaces.append({"id": "spf", "type": "LaminarFlow", "selections": [flow]})
+            interfaces.append({"id": "spf", "type": "LaminarFlow", "selections": selected})
             physics["flow"] = {"physics": "spf", "direction_mode": "one_way", "regime": "laminar"}
             inlets = [b for b in self.bcs.values() if b["type"] == "InletBoundary"]
             if not inlets or not any(b["type"] == "Outlet" for b in self.bcs.values()):
                 raise ValueError("laminar requires inlet and outlet")
             if any(
-                self.faces[b["selection"]].split(".")[0] != flow
+                self.faces[b["selection"]].split(".")[0] not in selected
                 for b in self.bcs.values()
                 if b["physics"] == "spf"
             ):
@@ -328,7 +338,7 @@ class Compiler:
             interfaces.append({"id": "ht", "type": "HeatTransferInSolidsAndFluids"})
             physics["heat_transfer"] = {"physics": "ht"}
             if flow:
-                physics["heat_transfer"]["fluid_domains"] = [flow]
+                physics["heat_transfer"]["fluid_domains"] = selected
                 self.case["couplings"] = [
                     {
                         "id": "nitf",
@@ -336,7 +346,7 @@ class Compiler:
                         "mode": ops["couple"],
                         "source_physics": "spf",
                         "target_physics": "ht",
-                        "selections": [flow],
+                        "selections": selected,
                     }
                 ]
             if self.loads:
@@ -362,4 +372,5 @@ class Compiler:
             },
             study={"steps": [{"id": "stat", "type": "stationary"}]},
         )
+        self.apply_controls()
         return self.case

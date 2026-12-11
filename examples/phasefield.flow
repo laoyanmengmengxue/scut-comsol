@@ -1,0 +1,16 @@
+flow 2 twoLiquids
+rect r1 waterPart 0.002 0.001
+rect r2 oilPart 0.004 0.001 0.002 0
+fluid water waterPart 998 0.001002 4180 0.6
+fluid oil oilPart 850 0.025 1900 0.145
+phasefield waterPart oilPart 0.03[N/m] 10[um]
+heat
+couple two_way
+initial 293.15
+inlet in1 feed waterPart.left 0.01
+outlet out1 drain oilPart.right 0
+temp t1 feed waterPart.left 293.15
+temp t2 wall oilPart.bottom 313.15
+mesh 3
+transient 0 0.001 0.1
+bdf 0.0001

@@ -1,0 +1,13 @@
+flow 2 storage
+param Tm=318[K] dT=4[K]
+block b storage 40[mm] 30[mm] 6[mm]
+solid wax storage 850 2100 0.22
+heat
+initial 300
+pcm storage Tm dT 180000
+flux hf1 heater storage.bottom 5000 6
+mesh 4
+transient 0 1 600
+bdf 0.25
+solver fully_coupled 0.0001 30
+stop limit t gt 590[s]
