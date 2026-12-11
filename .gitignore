@@ -13,3 +13,5 @@ knowledge/
 *.mph.lock
 bench/runs/
 bench/first-build/runs/
+node_modules/
+*.tgz

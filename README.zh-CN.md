@@ -1,12 +1,25 @@
 # scut-comsol 0.2
 
-面向 AI Agent 的 COMSOL 流体与传热建模框架。用短指令定义几何、材料、端口、物理场、网格和求解控制。框架展开配置并检查计算输入，原生建模和求解需单独开启。
+**用短指令搭建 COMSOL 流体与传热模型。** Agent 可以离线检查计算输入、修改工况，也可以通过 MCP 在授权后生成原生模型。
 
-[English](README.md) · [指令及适用范围](docs/reference/controls.md) · [完整实验](bench/results/flow2.md)
+[安装](#安装) · [模型表现](#agent-模型表现) · [工程示例](#哪些流热建模任务能减少输入量) · [MCP 配置](docs/agent-setup.md) · [原生建模实测](bench/results/README.md) · [English](README.md)
+
+[![三套拓扑优化铜冷板与对应的流道中面速度场](assets/cold-plates.png)](assets/hero-sources.md)
+
+**拓扑优化冷板** · 每列上方是铜件三维结构，下方是同系列设计的 COMSOL 流道中面速度场。铜件包含加工调整，三组历史仿真共用同一速度色标。[受热面温度对比](assets/plate-temperature.png) · [数据来源与几何差异](assets/hero-sources.md)
+
+## 安装
+
+```bash
+npm install -g git+https://github.com/laoyanmengmengxue/scut-comsol.git
+scut-comsol demo channel
+```
+
+需要 Node.js 20+、Python 3.11+ 和私有仓库的 Git 访问权限。示例会在当前目录的 `.scut-comsol/` 下写入计算输入并返回 SHA-256，全程无需启动 COMSOL。[本地安装、Python 环境与 MCP 配置](docs/agent-setup.md)
 
 ## Agent 模型表现
 
-![三个模型的会话输出 token 对比](assets/agent-performance.png)
+![三个模型的会话输出 token 对比](assets/session-tokens.png)
 
 三个模型、六个独立会话，分别从零构建圆柱绕流、铜板导热和共轭传热风道。每题最多提交三次。原完整 JSON 流程首次通过 **6/9**，修复后通过 **8/9**。scut-comsol **首次通过 9/9**。计时截至冻结计算输入，未包含 COMSOL 原生建模或求解。
 
@@ -38,9 +51,20 @@
 | [三维铜板导热](examples/slab.flow) | 17.89 s | **6.36 s** | 582 → 131 |
 | [流固共轭传热](examples/duct.flow) | 29.48 s | **8.12 s** | 878 → 201 |
 
-![圆柱绕流、柱阵列、翅片、微通道与逆流换热器](assets/case-atlas.png)
+[九组配对实验](bench/results/flow2.md) · [22 次提交与用量](bench/results/flow2.json)
 
-上图将历史二维速度场投影到三维示意图，圆柱高度仅用于展示。下方四幅为几何预览。图中案例与计时任务分别记录。[原始图源](assets/hero-sources.md) · [22 次提交与用量](bench/results/flow2.json)
+## COMSOL 仿真实例
+
+![三套拓扑优化冷板受热面温度对比](assets/plate-temperature.png)
+
+**受热面温度** · 与首图同列对应，色标统一为 330–366 K。白色十字标出对称展开后采样温度最高的位置。
+
+<p align="center">
+  <a href="assets/cases/temperature-slice.png"><img src="assets/cases/temperature-slice.png" alt="COMSOL temperature slice" width="46%"></a>
+  <a href="assets/cases/bridge-displacement.png"><img src="assets/cases/bridge-displacement.png" alt="COMSOL x-displacement at 220 kHz" width="51%"></a>
+</p>
+
+**左图**为三维流道模型的温度切片，**右图**为 220 kHz 下浸液结构的 X 向位移。这两张 COMSOL 原图用于定性展示。以上历史案例均未计入 Agent 计时。[查看原图和数据来源](assets/hero-sources.md)
 
 ## 哪些流热建模任务能减少输入量
 
@@ -58,7 +82,9 @@
 
 微通道示例用一条 `channels` 指令生成八条流道、九条肋、材料和端口。读取状态时，`summary` 返回 91 token 的摘要，完整几何回执为 4,299 token。需要核对坐标和全部选区时仍应查看几何明细。
 
-## 快速开始
+## Python 快速开始
+
+在源码目录下也可直接使用 Python。通过 npm 安装的用户可用 `scut-comsol examples` 列出全部示例，用 `scut-comsol demo counterflow` 生成四端口逆流换热输入。
 
 ```bash
 python -m pip install -e .

@@ -1,4 +1,47 @@
-# Agent performance and engineering gallery
+# COMSOL gallery and data sources
+
+[![Copper cold plates and midplane flow](cold-plates.png)](cold-plates.png)
+
+The three columns follow TO-333, IM-239 and FIM-251 throughout. The upper views are rendered from archived G14 manufacturing meshes with the same camera and lighting. The CAD includes port and clearance details for fabrication. The lower views use the original simulation domains for the corresponding design families. They do not validate those manufacturing changes.
+
+[![Cold-plate surface temperatures](plate-temperature.png)](plate-temperature.png)
+
+The source data are archived samples from three solved 3D COMSOL conjugate heat transfer models. The inlet speed is 0.01 m/s and the base is 0.5 mm thick. The source export recorded the `thermalData` dataset, coordinates verified by interpolation, zero PDE calls and zero model saves. The original half-domains are reflected across y = 0. The sign of the transverse velocity reverses on reflection.
+
+- **Speed** uses the magnitude of all three velocity components at z = 2 mm. Streamlines follow the in-plane components. The white spaces are outside the sampled fluid. The common range is 0–17 mm/s.
+- **Temperature** uses the heated base at z = −0.5 mm. Contours are 5 K apart. The crosses identify the reflected sample maxima. A mesh or parameter study would be needed to interpret small differences between designs.
+
+| Archived design | Peak sampled speed (mm/s) | Peak sampled temperature (K) |
+|---|---:|---:|
+| TO-333 | 16.47 | 364.40 |
+| IM-239 | 15.99 | 364.93 |
+| FIM-251 | 16.36 | 364.94 |
+
+## Native plot exports
+
+[Temperature slice](cases/temperature-slice.png) and [X displacement at 220 kHz](cases/bridge-displacement.png) are unmodified COMSOL plot exports from two separate archived projects. They have no quantitative color legends and should be read as qualitative images.
+
+All project images on the homepage come from prior work. The benchmark measures input generation on a separate set of tasks. The gallery does not establish that the current command language can regenerate these archived studies or perform topology optimization.
+
+<details>
+<summary>Archived file fingerprints</summary>
+
+| Family | Local source basename | SHA-256 |
+|---|---|---|
+| TO-333 | `U001_TO-333_G14.stl` | `fafc749c21dbd544d7ef63fbf0c7c2c77aff53818b243ed1a9f773c0aafa7af0` |
+| TO-333 | `TO_u010_fields.npz` | `9a71354725b32d680b29692269694d04a7cb34de9212995f42cecb82bc6d1b91` |
+| IM-239 | `U001_IM-239_G14.stl` | `0f600777b74a853d4f3d9ccc21196ebe5a49199bbb9e8195bc8ed5f677a25ae9` |
+| IM-239 | `IMTO_u010_fields.npz` | `3756ebca4213fe79594d83b6ac2a28be3e6b5865e00231eb8ba9fa162e200adc` |
+| FIM-251 | `U001_FIM-251_G14.stl` | `37690b15ca9b7f13ea6c5bb133aa141e7874f427555cc358d4ba6d1326421673` |
+| FIM-251 | `FIMTO_u010_fields.npz` | `697218ca2cff3c1270168d5c2251227235321ea319eab45dd1deb3ec4f46c121` |
+| Native plot | `comsol_pg_temperature.png` | `5186421f7798e8527c7551a4cc35156f2434130509cdf8c9f387669130e93155` |
+| Native plot | `wet_solid_displacement_x_220kHz.png` | `11cea8320fdfbdd8dd949abcae653537a7f365d4d6b17b3ff8c8e554ec295191` |
+
+</details>
+
+## Agent performance and previous illustrations
+
+[Session token chart](session-tokens.png) compares the three sessions per workflow using the same 0–4,800 token scale for each model. The percentage is the change in output tokens relative to full JSON, including retries.
 
 [Agent performance](agent-performance.png) plots the full-session output counters in [flow2.json](../bench/results/flow2.json). All six bars start at zero and share a linear scale.
 

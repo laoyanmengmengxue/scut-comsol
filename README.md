@@ -1,12 +1,25 @@
 # scut-comsol 0.2
 
-**COMSOL modeling for fluid flow and heat transfer, built for AI agents.** Describe a channel, name the ports, specify the physics and choose the mesh. The compiler expands these instructions into a checked calculation input. Native builds and solves require explicit permission.
+**Build COMSOL flow and heat transfer models from short, checked commands.** AI agents can prepare inputs offline, revise a parameter or request a native model through MCP.
 
-[Quickstart](#quickstart) · [Engineering commands](#engineering-commands) · [MCP](#for-ai-agents) · [Native benchmarks](#benchmarks) · [中文](README.zh-CN.md)
+[Install](#install) · [Agent performance](#agent-performance) · [Examples](#engineering-commands) · [MCP](#for-ai-agents) · [Native benchmarks](#benchmarks) · [中文](README.zh-CN.md)
+
+[![Three topology-optimized copper cold plates and their corresponding velocity fields](assets/cold-plates.png)](assets/hero-sources.md)
+
+**Topology-optimized cold plates** · Each column pairs a copper part with the channel speed from its design family. The parts include manufacturing changes. The fields come from archived COMSOL solutions. [Temperature maps](assets/plate-temperature.png) · [Sources and geometry differences](assets/hero-sources.md)
+
+## Install
+
+```bash
+npm install -g git+https://github.com/laoyanmengmengxue/scut-comsol.git
+scut-comsol demo channel
+```
+
+Requires Node.js 20+, Python 3.11+ and Git access to this private repository. The demo writes a checked input and its SHA-256 under `.scut-comsol/`. It needs no COMSOL license. [Install from a clone, configure Python or enable MCP](docs/agent-setup.md)
 
 ## Agent performance
 
-![Session output tokens for three models using full JSON and scut-comsol](assets/agent-performance.png)
+![Session output tokens for three models using full JSON and scut-comsol](assets/session-tokens.png)
 
 Six independent agent sessions ran the same three tasks. Each task started with an empty model and allowed up to three submissions. The full JSON workflow passed **6/9** on the first try and **8/9** after repairs. **scut-comsol passed 9/9 on the first try.** All checks ended at a frozen input. These timings exclude COMSOL startup, meshing and solving.
 
@@ -38,9 +51,22 @@ Session output includes retries. Total tokens including cached context fell from
 | [Copper slab](examples/slab.flow) | 17.89 s | **6.36 s** | 582 → 131 |
 | [Conjugate heat transfer](examples/duct.flow) | 29.48 s | **8.12 s** | 878 → 201 |
 
-![Archived velocity around a cylinder, pin array, fins, microchannels and counterflow exchanger](assets/case-atlas.png)
+[All nine pairs](bench/results/flow2.md) · [Every attempt](bench/results/flow2.json)
 
-The cylinder shows a solved **2D** field on a three-dimensional schematic. The solids below are geometry previews. The archive and the three benchmark prompts are separate. [Figure sources](assets/hero-sources.md) · [All nine pairs](bench/results/flow2.md) · [Every attempt](bench/results/flow2.json)
+## COMSOL gallery
+
+![Heated surfaces on the three cold plates in the same order as above](assets/plate-temperature.png)
+
+**Heated surface temperature** · The three plots follow the order above. Each uses a 330–366 K scale. The crosses mark the highest sampled temperatures on the mirrored surfaces.
+
+<p align="center">
+  <a href="assets/cases/temperature-slice.png"><img src="assets/cases/temperature-slice.png" alt="COMSOL temperature slice" width="46%"></a>
+  <a href="assets/cases/bridge-displacement.png"><img src="assets/cases/bridge-displacement.png" alt="COMSOL x-displacement at 220 kHz" width="51%"></a>
+</p>
+
+**Left** · Temperature slice in a three-dimensional channel model. &nbsp; **Right** · X displacement of a submerged structure at 220 kHz.
+
+These archived COMSOL exports illustrate separate projects. They are qualitative views and are excluded from agent timings. [Full-size images and data sources](assets/hero-sources.md)
 
 ## Engineering commands
 
@@ -76,7 +102,7 @@ steady
 
 The compiler derives the named selections and Re = 19.92016 from geometry, material and inlet speed. Use `eval(code, revision=0, out="input")` for one-call delivery. [Copper slab](examples/slab.flow) · [Heated duct](examples/duct.flow) · [Language guide](docs/reference/language.md)
 
-## Quickstart
+## Python quickstart
 
 From a clone of this repository, with Python 3.11 or newer:
 
@@ -91,7 +117,7 @@ The last two commands validate engineering inputs and return the path and SHA-25
 
 ## For AI Agents
 
-Install the MCP extra with `python -m pip install -e '.[mcp]'` and add this configuration using the environment's Python path where needed.
+For npm, install `python -m pip install "mcp>=1.12,<2"` in the selected Python environment and set your stdio command to `scut-comsol-mcp`. For a Python checkout, install the MCP extra with `python -m pip install -e '.[mcp]'` and add this configuration using the environment's Python path where needed.
 
 ```json
 {
@@ -139,7 +165,6 @@ The earlier [agent pilot](bench/results/agent-first-build.md) and [MCP traffic r
 | Lab or environment | Comparison | Coverage | Result |
 |---|---|---|---|
 | Internal Windows workstation | Previous MCP vs scut-comsol | Cylinder setup and two revisions | Same frozen inputs on both routes |
-| Internal Flow 2 pilot | Full-case JSON vs Flow 2 | Nine paired offline inputs | [Six sessions and replay](bench/results/flow2.md) |
 | Internal 0.2 agent pilot | Full JSON vs scut-comsol | Three models, three tasks each | [Nine paired trials](bench/results/flow2.md) |
 | Internal legacy agent pilot | Previous MCP vs scut-comsol | Six Agent sessions across three models and three cold cases | [Measured first-build results](bench/results/agent-first-build.md) |
 | Internal Linux COMSOL host | Cold vs warm scut-comsol worker | Cylinder flow and copper conduction | Native build and `.mph` readback passed |

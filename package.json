@@ -1,0 +1,18 @@
+{
+  "name": "scut-comsol",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Agent CLI and MCP server for COMSOL flow and heat transfer modeling",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": {
+    "scut-comsol": "bin/scut-comsol.mjs",
+    "scut-comsol-mcp": "bin/scut-comsol-mcp.mjs"
+  },
+  "files": [
+    "bin/*.mjs", "bin/launch.py", "comsol_agent/*.py", "scut_comsol.py",
+    "comsol_workflow.py", "pyproject.toml", "examples/*.flow",
+    "AGENTS.md", "SKILL.md", "NOTICE.md", "README.zh-CN.md", "llms.txt", "docs/reference/*.md", "docs/agent-setup.md"
+  ],
+  "license": "UNLICENSED"
+}
