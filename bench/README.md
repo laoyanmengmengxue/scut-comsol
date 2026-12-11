@@ -14,6 +14,14 @@ Separate cold startup, a fresh build in a warm worker, and artifact reuse. Time 
 
 Record tool definitions, requests, responses, model-generated tokens, model-reported usage, and cache state separately. Count serialized messages with the documented tokenizer and configuration. A short trace is meaningful when it yields the required product and passes the same checks.
 
+## Cross-lab replication
+
+Distribute the same case specification, starting assets, run schema and acceptance procedure to each lab. Pin the framework revision and report the COMSOL version, model snapshot, reasoner settings, hardware and cache policy. Each lab runs both workflows under the same deadline and publishes the result by case before aggregation.
+
+The first comparison tracks full model creation, a parameter update that changes a derived quantity, and recovery after a rejected edit. For a `build_only` task, acceptance requires correct geometry and bindings, a readable model, the specified study, and an empty solution. Report passes, rejections, timeouts and incomplete deliveries separately. Keep solved cases in their own track with numerical and physical checks defined before execution.
+
+The [current records](results/README.md) come from the project team. They establish working reference cases and replay costs for future replication.
+
 ## Run records
 
 Use [run.schema.json](run.schema.json) for reproducibility metadata. Preserve the original transcript and validation receipt in an experiment workspace. Report the status of both input validation and native verification. Publish a comparison after recording the underlying runs and reviewing their quality criteria. The software smoke checks in [tests](../tests) exercise the framework without the model comparison or a numerical solve.

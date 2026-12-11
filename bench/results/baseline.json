@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-11",
+  "source": "project internal validation",
+  "tool_replay": {
+    "environment": "Windows, MCP stdio",
+    "tokenizer": "Qwen3.5-4B",
+    "matched_frozen_inputs": 3,
+    "counts": {
+      "tool_definitions": {"previous": 3919, "scut_comsol": 293},
+      "first_handoff_with_definitions": {"previous": 5303, "scut_comsol": 1570},
+      "first_handoff_calls_and_receipts": {"previous": 1384, "scut_comsol": 1277},
+      "two_revisions_with_handoffs": {"previous": 2797, "scut_comsol": 1141}
+    }
+  },
+  "native_build": {
+    "environment": "Linux, COMSOL 6.3, Python 3.11.18",
+    "worker_cores": 2,
+    "samples_per_condition": 1,
+    "target": "unsolved_mph",
+    "wall_clock_ms": {"cylinder_cold": 12949, "cylinder_warm": 1869, "copper_warm": 4388},
+    "cylinder_matched_frozen_input": true,
+    "copper_mesh_elements": 4815,
+    "verified_artifacts": 3
+  },
+  "independent_replications": null
+}

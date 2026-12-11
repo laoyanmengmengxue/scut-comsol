@@ -1,20 +1,25 @@
 # scut-comsol
 
-**An agent-first modeling workflow for COMSOL CFD and heat transfer.** Write a short `.flow` program, inspect what changed, and export a validated simulation input or a COMSOL model.
+**A declarative COMSOL workspace for AI agents.** Build the geometry, selections, physics, mesh and study in one `.flow` program. Change a named parameter in one line, then export a checked input or an `.mph` model from the same session.
 
-[Quickstart](#quickstart) · [MCP setup](docs/agent-setup.md) · [Architecture](docs/architecture.md) · [Examples](examples) · [Experiments](bench) · [Roadmap](ROADMAP.md) · [中文](README.zh-CN.md)
+<p align="center">
+  <img src="assets/readme_hero.png" alt="scut-comsol workflow comparison and a gallery of fluid and thermal simulation cases" width="100%" />
+</p>
 
-```mermaid
-flowchart LR
-    A[Agent or engineer] --> B[Flow program]
-    B --> C[Validation and dependency graph]
-    C --> D[Versioned model state]
-    D --> E[Frozen JSON]
-    D --> F[COMSOL worker]
-    F --> G[MPH and readback]
-    D --> H[Stage receipts]
-    H --> A
-```
+[Quickstart](#quickstart) · [MCP](#for-ai-agents) · [Benchmarks](#benchmarks) · [Architecture](docs/architecture.md) · [中文](README.zh-CN.md)
+
+Sculta shows how a compact modeling language and four tools give an agent a practical workspace. scut-comsol applies that pattern to simulation, with engineering checks before export and a warm worker for native COMSOL builds. [Sculta](https://github.com/wrong-nebula/sculta) · [Gallery sources](assets/hero-sources.md)
+
+## At a glance
+
+| Same cylinder modeling task | Previous full-case MCP | **scut-comsol** | Difference |
+|---|---:|---:|---:|
+| MCP tool definitions | 3,919 tokens | **293 tokens** | **92.5% fewer** |
+| First input handoff, including one tool definition set | 5,303 tokens | **1,570 tokens** | **70.4% fewer** |
+| First input handoff, calls and receipts alone | 1,384 tokens | **1,277 tokens** | **7.7% fewer** |
+| Two parameter revisions, including both input handoffs | 2,797 tokens | **1,141 tokens** | **59.2% fewer** |
+
+The two MCP routes produced byte-identical frozen input for the cylinder and both revisions. These counts track tool messages on a controlled replay. [Measurement protocol and data](bench/results/README.md)
 
 ## Features
 
@@ -68,9 +73,26 @@ Send it to `eval` with the current revision, then inspect the receipt or export 
 
 The offline compiler runs on Python. The MCP server requires the `mcp` extra. Native `.mph` delivery requires a separately installed, licensed COMSOL 6.3 environment and the `native` extra. Optional RAG accepts a compatible local knowledge bundle. [Agent and native setup](docs/agent-setup.md)
 
-## Experiments
+## Benchmarks
 
-The repository includes runnable cylinder and conduction examples, a local software smoke check, and a separate evaluation protocol for comparing agent workflows. Model-comparison results and token benchmarks will be entered after controlled runs. [Experiment protocol](bench/README.md) · [Research tracking](research/README.md)
+### 1. Native COMSOL build and readback
+
+| Case | First build | Warm build | Artifact check |
+|---|---:|---:|---|
+| Cylinder flow, same frozen input | 12.949 s | **1.869 s** | Inlet and outlet bindings, stationary study, empty solution |
+| Copper plate conduction | — | **4.388 s** | Heat-flux and temperature faces, 4,815 mesh elements, empty solution |
+
+Single runs on one Linux host with COMSOL 6.3 and two worker cores. The cylinder warm measurement created and reopened a fresh `.mph`. Times include the MCP export call, native work, save and readback. [Recorded measurements](bench/results/README.md#native-build)
+
+### 2. Cross-lab results
+
+| Lab or environment | Comparison | Coverage | Result |
+|---|---|---|---|
+| Internal Windows workstation | Previous MCP vs scut-comsol | Cylinder setup and two revisions | Same frozen inputs on both routes |
+| Internal Linux COMSOL host | Cold vs warm scut-comsol worker | Cylinder flow and copper conduction | Native build and `.mph` readback passed |
+| Independent labs | Direct COMSOL API vs scut-comsol | Matched prompts, model snapshots, budgets and acceptance checks | Pending independent runs |
+
+The independent-lab protocol reports artifact pass rate, elapsed time and model usage by case and model snapshot. Each lab publishes its environment and auditable run records before its results enter the comparison. [Cross-lab protocol](bench/README.md#cross-lab-replication) · [Run metadata](bench/run.schema.json)
 
 ## Contributing
 
