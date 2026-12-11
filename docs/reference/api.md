@@ -1,0 +1,10 @@
+# MCP tools
+
+The server name is `scut-comsol`. Tools operate on the active case within one stdio session. Read `inspect` first and send the current revision with every modifying or exporting call.
+
+- **`eval(code, revision)`** applies a whole `flow 1` block in one transaction. The receipt includes changed sections, dependency-ordered stages, and pending checks.
+- **`inspect(section?, query?)`** reads the current state without changing the revision. With a section, it returns the section schema and value. With a query, it searches the configured local knowledge bundle.
+- **`tx(action, revision, tag?)`** creates a named checkpoint or rolls back to one. A rollback returns a new revision.
+- **`export(target, revision)`** accepts `input`, `mph`, or `solved_mph`. A native target requires the corresponding server mode and case intent.
+
+An error response includes the current revision and a message. Engineering and workflow errors also include a code and field. Common codes include `REVISION_CONFLICT`, `DIMENSIONLESS_CONFLICT`, `REVIEW_REQUIRED`, `NATIVE_DISABLED`, and `RAG_UNCONFIGURED`.

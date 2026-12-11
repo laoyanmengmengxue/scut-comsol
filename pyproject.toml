@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scut-comsol"
+version = "0.1.0"
+description = "An agent-first modeling workflow and MCP server for COMSOL CFD and heat transfer"
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = ["comsol", "cfd", "heat-transfer", "mcp", "ai-agents"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.12,<2"]
+native = ["MPh>=1.3,<2"]
+rag = ["numpy>=1.26,<3", "onnxruntime>=1.20,<2", "tokenizers>=0.21,<1"]
+
+[project.scripts]
+scut-comsol = "scut_comsol:main"
+
+[tool.setuptools]
+packages = ["comsol_agent"]
+py-modules = ["scut_comsol", "comsol_workflow"]

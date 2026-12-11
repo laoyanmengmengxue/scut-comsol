@@ -1,0 +1,22 @@
+# 100 mm × 100 mm × 2 mm 为独立验收工况的示例尺寸。热面和冷面按坐标选取。
+flow 1
+model {"case_id":"agent-copper-plate","problem_type":"heat_transfer","request":"铜板顶面施加均匀热流，底面固定温度，其余面绝热，建立未求解三维模型。"}
+set execution {"mode":"build_only","comsol_version":"6.3"}
+set parameters[L] {"unit":"m","value":0.1}
+set parameters[H] {"unit":"m","value":0.002}
+set parameters[q_hot] {"unit":"W/m^2","value":1000}
+set parameters[T_cold] {"unit":"K","value":300}
+set geometry {"dimension":3,"length_unit":"m","representation":"primitives"}
+set geometry.features[plate] {"operation":"Block","parameters":{"size":["L","L","H"]}}
+set geometry.named_selections[copper] {"entity_dimension":3,"source_feature":"plate","role":"solid_domain"}
+set geometry.named_selections[hot] {"entity_dimension":2,"role":"heat_flux","criteria":{"type":"Box","properties":{"condition":"inside","zmin":"H-1e-6[m]","zmax":"H+1e-6[m]"}}}
+set geometry.named_selections[cold] {"entity_dimension":2,"role":"temperature","criteria":{"type":"Box","properties":{"condition":"inside","zmin":"-1e-6[m]","zmax":"1e-6[m]"}}}
+set materials[copper] {"name":"Copper","selections":["copper"],"thermal_conductivity":"400[W/(m*K)]","density":"8960[kg/m^3]","heat_capacity":"385[J/(kg*K)]"}
+# 单一固体域使用传热接口的默认固体节点。热面和冷面仍显式绑定。
+set physics.interfaces[ht] {"type":"HeatTransferInSolidsAndFluids"}
+set physics.heat_transfer {"physics":"ht"}
+set conditions.boundaries[hf1] {"type":"HeatFluxBoundary","physics":"ht","selection":"hot","values":{"q0_input":"q_hot"}}
+set conditions.boundaries[temp1] {"type":"TemperatureBoundary","physics":"ht","selection":"cold","values":{"T0":"T_cold"}}
+set engineering {"heat_load_checks":[{"id":"power","boundary":"hf1","selection":"hot","area":"0.01[m^2]","expected_power":"10[W]","uniform_flux":true}]}
+set mesh {"strategy":"physics_controlled","global_size":{"preset":5},"build":true}
+set study.steps[stat] {"type":"stationary","active_physics":["ht"]}

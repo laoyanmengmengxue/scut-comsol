@@ -1,0 +1,50 @@
+{
+  "case_id": "cylinder-2d-regression",
+  "problem_type": "flow",
+  "execution": {"mode": "build_only", "comsol_version": "6.3"},
+  "parameters": [
+    {"id": "D", "value": 10, "unit": "mm"},
+    {"id": "U", "value": 0.002, "unit": "m/s"},
+    {"id": "rho0", "value": 998, "unit": "kg/m^3"},
+    {"id": "mu0", "value": 1.002, "unit": "mPa*s"}
+  ],
+  "engineering": {
+    "quantities": {"length": "D", "velocity": "U", "density": "rho0", "dynamic_viscosity": "mu0"},
+    "declared_dimensionless": {"Re": 19.920159680638722},
+    "assumptions": {"flow_domain": "external", "characteristic_geometry": "cylinder"},
+    "rules_reviewed": ["canonical_scales", "bluff_body", "inlet_outlet"]
+  },
+  "geometry": {
+    "dimension": 2,
+    "length_unit": "m",
+    "features": [
+      {"id": "r1", "operation": "Rectangle", "parameters": {"size": ["22*D", "4.1*D"]}},
+      {"id": "c1", "operation": "Circle", "parameters": {"pos": ["2*D", "2*D"], "r": "D/2"}},
+      {"id": "dif1", "operation": "Difference", "depends_on": ["r1", "c1"],
+       "inputs": ["r1"], "input_selections": {"input2": ["c1"]}}
+    ],
+    "named_selections": [
+      {"id": "fluid", "entity_dimension": 2, "criteria": {"all": true}},
+      {"id": "inlet", "entity_dimension": 1,
+       "criteria": {"type": "Box", "properties": {"condition": "inside", "xmin": "-1e-4*D", "xmax": "1e-4*D", "ymin": "-1e-4*D", "ymax": "4.1001*D"}}},
+      {"id": "outlet", "entity_dimension": 1,
+       "criteria": {"type": "Box", "properties": {"condition": "inside", "xmin": "21.9999*D", "xmax": "22.0001*D", "ymin": "-1e-4*D", "ymax": "4.1001*D"}}},
+      {"id": "cylinder", "entity_dimension": 1,
+       "criteria": {"type": "Box", "properties": {"condition": "inside", "xmin": "1.4999*D", "xmax": "2.5001*D", "ymin": "1.4999*D", "ymax": "2.5001*D"}}}
+    ]
+  },
+  "materials": [{"id": "mat1", "selections": ["fluid"], "density": "rho0", "dynamic_viscosity": "mu0"}],
+  "physics": {
+    "interfaces": [{"id": "spf", "type": "LaminarFlow"}],
+    "flow": {"physics": "spf", "direction_mode": "one_way"}
+  },
+  "conditions": {
+    "boundaries": [
+      {"id": "inl1", "physics": "spf", "type": "InletBoundary", "selection": "inlet",
+       "values": {"BoundaryCondition": "Velocity", "U0in": "U"}},
+      {"id": "out1", "physics": "spf", "type": "Outlet", "selection": "outlet",
+       "values": {"p0": "0[Pa]"}}
+    ]
+  },
+  "study": {"steps": [{"id": "stat", "type": "stationary"}]}
+}

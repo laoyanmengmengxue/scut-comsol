@@ -1,0 +1,17 @@
+# scut-comsol
+
+> Declarative COMSOL modeling for AI agents, with a CLI, MCP tools and explicit artifact delivery targets.
+
+## Integration
+
+- [Agent guide](AGENTS.md)
+- [CLI and MCP setup](docs/agent-setup.md)
+- [Language reference](docs/reference/language.md)
+- [MCP tools](docs/reference/api.md)
+- [Architecture](docs/architecture.md)
+
+## Examples and experiments
+
+- [Cylinder flow](examples/cylinder.flow)
+- [Copper plate conduction](examples/copper_plate.flow)
+- [Evaluation protocol](bench/README.md)

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scut-comsol experiment run",
+  "type": "object",
+  "required": ["case_id", "track", "workflow", "target", "status", "revision"],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "track": {"enum": ["model_creation", "parameter_revision", "failure_repair", "runtime"]},
+    "workflow": {"enum": ["direct_comsol_api", "scut_comsol"]},
+    "target": {"enum": ["input", "mph", "solved_mph"]},
+    "status": {"enum": ["accepted", "rejected", "timeout", "incomplete"]},
+    "revision": {"type": "string", "minLength": 1},
+    "model_snapshot": {"type": "string"},
+    "comsol_version": {"type": "string"},
+    "tokenizer": {"type": "string"},
+    "trace_path": {"type": "string"},
+    "validation_path": {"type": "string"},
+    "artifact_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

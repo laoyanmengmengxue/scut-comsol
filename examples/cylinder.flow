@@ -1,0 +1,22 @@
+# Reference case used by tests/cylinder_2d.json.
+flow 1
+model {"case_id":"cylinder-2d-regression","problem_type":"flow"}
+set execution {"comsol_version":"6.3","mode":"build_only"}
+set parameters[D] {"unit":"mm","value":10}
+set parameters[U] {"unit":"m/s","value":0.002}
+set parameters[rho0] {"unit":"kg/m^3","value":998}
+set parameters[mu0] {"unit":"mPa*s","value":1.002}
+set geometry {"dimension":2,"length_unit":"m"}
+set geometry.features[r1] {"operation":"Rectangle","parameters":{"size":["22*D","4.1*D"]}}
+set geometry.features[c1] {"operation":"Circle","parameters":{"pos":["2*D","2*D"],"r":"D/2"}}
+set geometry.features[dif1] {"operation":"Difference","depends_on":["r1","c1"],"inputs":["r1"],"input_selections":{"input2":["c1"]}}
+set geometry.named_selections[fluid] {"entity_dimension":2,"criteria":{"all":true}}
+set geometry.named_selections[inlet] {"entity_dimension":1,"criteria":{"type":"Box","properties":{"condition":"inside","xmin":"-1e-4*D","xmax":"1e-4*D","ymin":"-1e-4*D","ymax":"4.1001*D"}}}
+set geometry.named_selections[outlet] {"entity_dimension":1,"criteria":{"type":"Box","properties":{"condition":"inside","xmin":"21.9999*D","xmax":"22.0001*D","ymin":"-1e-4*D","ymax":"4.1001*D"}}}
+set geometry.named_selections[cylinder] {"entity_dimension":1,"criteria":{"type":"Box","properties":{"condition":"inside","xmin":"1.4999*D","xmax":"2.5001*D","ymin":"1.4999*D","ymax":"2.5001*D"}}}
+set materials[mat1] {"selections":["fluid"],"density":"rho0","dynamic_viscosity":"mu0"}
+set physics {"flow":{"direction_mode":"one_way","physics":"spf"},"interfaces":[{"id":"spf","type":"LaminarFlow"}]}
+set conditions.boundaries[inl1] {"physics":"spf","selection":"inlet","type":"InletBoundary","values":{"BoundaryCondition":"Velocity","U0in":"U"}}
+set conditions.boundaries[out1] {"physics":"spf","selection":"outlet","type":"Outlet","values":{"p0":"0[Pa]"}}
+set study.steps[stat] {"type":"stationary"}
+set engineering {"assumptions":{"characteristic_geometry":"cylinder","flow_domain":"external"},"declared_dimensionless":{"Re":19.920159680638722},"quantities":{"density":"rho0","dynamic_viscosity":"mu0","length":"D","velocity":"U"},"rules_reviewed":["canonical_scales","bluff_body","inlet_outlet"]}

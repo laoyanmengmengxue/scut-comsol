@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+.scut-comsol/
+.workflow-state/
+.env
+.env.*
+knowledge/
+*.mph
+*.mph.lock
+bench/runs/
