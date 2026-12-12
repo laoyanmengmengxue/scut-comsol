@@ -206,6 +206,16 @@ The independent-lab protocol reports artifact pass rate, elapsed time and model 
 
 ## Gallery
 
+### From a 2D topology to a 3D cold plate
+
+The FIM-251 design has 80 internal copper islands. Watch water split around them at mid-height, then [watch the 26-second rotation](assets/fim-251.mp4) to see the heated underside and the three layers separately.
+
+[![FIM-251 copper islands with moving tracers on the channel midplane](assets/fim-251.gif)](assets/fim-251.mp4)
+
+The geometry follows the original simulation contours. The two planes come from a saved 3D COMSOL study. The run had a 5.44% relative energy residual. [Field locations and limitations](assets/hero-sources.md#fim-251)
+
+### Compare three designs
+
 **Three topology-optimized cold plates** · Compare the part, midplane speed and heated surface by column. All three use a 0.01 m/s inlet. The CAD includes fabrication changes. The fields are from the original COMSOL studies, separate from the framework tests.
 
 ![Cold plate geometry and midplane speed](assets/cold-plates.png)

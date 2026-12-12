@@ -29,6 +29,20 @@ The [cover](overview.png) traces paths through the archived FIM-251 midplane vel
 
 The [example strip](examples.png) renders the same four illustrative meshes as the case atlas below. The array's support and height show placement, and the heat exchanger is exploded to separate its two streams. Colour identifies parts. The [editable examples](../examples) define the actual dimensions and modeling intent.
 
+## FIM-251
+
+[3D tour](fim-251.mp4) · [三维巡览](fim-251.zh-CN.mp4)
+
+The tour uses the simulation geometry from V34F iteration 251, before fabrication changes. The original half-domain contour file has SHA-256 `53909d730361eafb3c38d2baac7b2a5377d869d16f56af69f2489a7a565ad12e`. Reflection about y = 0 yields 80 internal copper islands and 10 wall-connected regions. The 4 mm extrusions sit on a 0.5 mm base. Independent mesh checks gave closed parts, no non-manifold edges, and copper volumes of 1,389.406 mm³ above the 650 mm³ base.
+
+The 26-second camera tour shows the 2D layout, extrusion, midplane flow, heated underside and an exploded comparison. The animated geometry illustrates the construction sequence. The model was solved at its final dimensions. The exploded gaps are only for visibility.
+
+The saved FIM-TO solution at 0.01 m/s supplied two planes. Speed at z = 2 mm includes all three components. White tracers follow the in-plane components at playback speed. The 30 × 30 mm heated surface lies at z = −0.5 mm. The two white marks show the reflected location of the maximum. No volume field was reconstructed between the planes.
+
+The archived report lists a peak of 364.94 K, a 1.548 Pa pressure drop and a 5.44% relative energy residual. Treat these as results of this run only. The archive illustrates the design and is excluded from framework performance and accuracy claims.
+
+三维巡览使用第 251 步原始仿真轮廓，按半板对称关系展开。流道中面的颜色表示三分量速度大小，白点沿面内速度移动。底面两个标记是半板最高温位置及其镜像。分层展示拉开了间距，层间没有补造体场。该工况的能量相对残差为 5.44%，仅用于展示已有设计和求解记录。
+
 ## Cold plates
 
 [![Copper cold plates and midplane flow](cold-plates.png)](cold-plates.png)
