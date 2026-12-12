@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="#quickstart">Start</a> ·
+  <a href="#demo">Demo</a> ·
   <a href="#examples">Examples</a> ·
   <a href="#benchmarks">Tests</a> ·
   <a href="#gallery">Gallery</a> ·
@@ -65,6 +66,14 @@ steady
 ```
 
 </details>
+
+## Demo
+
+**24 seconds · Two cylinder cases.** Follow a v0.1 build through the saved, unsolved MPH and its readback. At 12 seconds, the replay switches to a separate DFG benchmark with a saved mesh and steady velocity field.
+
+[![Cylinder request, native MPH readback, then a separate 5,312-element DFG mesh and steady flow with moving tracers](assets/demo.gif)](assets/demo.mp4)
+
+[MP4](assets/demo.mp4) · [Transcript and source records](assets/hero-sources.md#demo) · [Build input](examples/cylinder.flow)
 
 ### Change one parameter, then undo it
 

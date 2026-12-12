@@ -1,5 +1,28 @@
 # COMSOL gallery and data sources
 
+## Demo
+
+[English MP4](demo.mp4) · [中文 MP4](demo.zh-CN.mp4)
+
+The animation reconstructs two archived runs. The opening request paraphrases the build specification. The illustrations and tool summaries were drawn from model data and receipts. The timeline is edited for readability. It is not a screen recording or an end-to-end timing.
+
+| Time | What the animation shows | Source |
+|---|---|---|
+| 0–6 s | A 220 × 41 mm channel, a 10 mm obstacle and a uniform 0.002 m/s water inlet. Re = 19.92016. | [Flow 1 cylinder program](../examples/cylinder.flow), same executable lines as the original v0.1 fixture |
+| 6–12 s | The warm worker saved and reopened an unsolved MPH in one 1.869 s export. The readback matched laminar flow, inlet 1, outlet 4 and a stationary study. | [Native measurements](../bench/results/README.md#native-build), archived export receipt and independent readback |
+| 12–17 s | A separate DFG Re = 20 model uses a 2.2 × 0.41 m channel, 0.1 m obstacle and a parabolic inlet. The original mesh has 2,811 vertices and 5,312 triangles. | Saved COMSOL mesh, with 8,123 distinct edges |
+| 17–24 s | White tracers follow the saved steady velocity field. The drag and lift coefficients are 5.5189 and 0.01017. The pressure difference is 0.11728 Pa. | [Archived field](cases/dfg-cylinder-re20.png) and matching DFG preflight metrics |
+
+The second case has a different inlet profile, length scale and material. Tracer motion visualizes a steady solution at display speed. It does not represent transient solver steps. Neither case is part of the v0.2 agent timing comparison.
+
+中文版与英文版使用相同数据。开场提问根据建模设置改写，画面按存档和回执重绘。第一例的 1.869 秒是复用会话时一次导出、保存和回读的用时。第二例使用独立模型的网格和速度采样，白点沿稳态速度场移动，播放时间不代表仿真时间。
+
+| Archived artifact | SHA-256 |
+|---|---|
+| Warm cylinder build | `e1d2b66e880e15bab0dc787f8b3982a44eceb569c3c542561c15fd0ce69ea1ad` |
+| Solved DFG model | `421c92eb7669cdc825c10cbc423b1703e4f16ee3f424e443ac1edb2c944728a7` |
+| DFG velocity samples | `9672400661e6c4aac211c6c935f62fcfd3299176c32d2346dd2e2a71a5a25c9e` |
+
 ## README cover and examples
 
 The [cover](overview.png) traces paths through the archived FIM-251 midplane velocity data below. Line colour follows three-component speed. The view is tilted and compressed vertically for the masthead. Use the scaled panels below for comparisons. The three numbers summarize the [nine paired offline trials](../bench/results/flow2.md) against full JSON. The measurements do not include a solver call.

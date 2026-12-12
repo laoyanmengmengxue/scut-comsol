@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="#快速开始">开始</a> ·
+  <a href="#动态演示">演示</a> ·
   <a href="#工程示例">示例</a> ·
   <a href="#实验结果">实验</a> ·
   <a href="#仿真实例">图集</a> ·
@@ -65,6 +66,14 @@ steady
 ```
 
 </details>
+
+## 动态演示
+
+**24 秒，两份圆柱绕流记录。** 前 12 秒回放 v0.1 如何生成未求解的 MPH 并重新打开核对。后 12 秒切换到独立的 DFG 基准案例，展示网格和稳态速度场。
+
+[![圆柱建模需求、原生模型回读，以及独立 DFG 算例的 5,312 个三角形单元和稳态流场示踪](assets/demo.zh-CN.gif)](assets/demo.zh-CN.mp4)
+
+[高清 MP4](assets/demo.zh-CN.mp4) · [解说与数据来源](assets/hero-sources.md#demo) · [建模输入](examples/cylinder.flow)
 
 ### 改一个参数，再撤销
 
