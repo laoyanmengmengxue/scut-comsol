@@ -1,90 +1,54 @@
-# scut-comsol 0.2
+<h1 align="center"><img width="100%" src="assets/overview.png" alt="scut-comsol 0.2 · Flow and heat transfer for AI agents"></h1>
 
-**Build COMSOL flow and heat transfer models from short, checked commands.** AI agents can prepare inputs offline, revise a parameter or request a native model through MCP.
+<p align="center">
+  <a href="#quickstart">Start</a> ·
+  <a href="#examples">Examples</a> ·
+  <a href="#benchmarks">Tests</a> ·
+  <a href="#gallery">Gallery</a> ·
+  <a href="#docs">Docs</a> ·
+  <a href="README.zh-CN.md">中文</a>
+</p>
 
-[Install](#install) · [Agent performance](#agent-performance) · [Examples](#engineering-commands) · [MCP](#for-ai-agents) · [Native benchmarks](#benchmarks) · [中文](README.zh-CN.md)
+**scut-comsol** lets an AI agent prepare a COMSOL input, change one parameter and roll back an entire case. Use the CLI for a file or MCP for a live session. A licensed COMSOL worker can build and reopen the `.mph` on request.
 
-[![Three topology-optimized copper cold plates and their corresponding velocity fields](assets/cold-plates.png)](assets/hero-sources.md)
+The banner reports [nine paired input tasks](#benchmarks) against full JSON. The [cold-plate streamlines](assets/hero-sources.md) come from a separate archived simulation.
 
-**Topology-optimized cold plates** · Each column pairs a copper part with the channel speed from its design family. The parts include manufacturing changes. The fields come from archived COMSOL solutions. [Temperature maps](assets/plate-temperature.png) · [Sources and geometry differences](assets/hero-sources.md)
+## Quickstart
 
-## Install
+With Node.js 20+, Python 3.11+ and Git access to this private repository, try the cylinder case offline.
 
 ```bash
 npm install -g git+https://github.com/laoyanmengmengxue/scut-comsol.git
 scut-comsol demo channel
 ```
 
-Requires Node.js 20+, Python 3.11+ and Git access to this private repository. The demo writes a checked input and its SHA-256 under `.scut-comsol/`. It needs no COMSOL license. [Install from a clone, configure Python or enable MCP](docs/agent-setup.md)
+Look for **`input_ready`** and **Re = 19.92016**. The JSON at `artifact` contains the geometry, material, boundary conditions, mesh and study. Its SHA-256 is the `input_id`.
 
-## Agent performance
+<details>
+<summary><strong>Python installation and MCP configuration</strong></summary>
 
-![Session output tokens for three models using full JSON and scut-comsol](assets/session-tokens.png)
+Run from a clone with Python 3.11+. Point the MCP client to the same interpreter.
 
-Six independent agent sessions ran the same three tasks. Each task started with an empty model and allowed up to three submissions. The full JSON workflow passed **6/9** on the first try and **8/9** after repairs. **scut-comsol passed 9/9 on the first try.** All checks ended at a frozen input. These timings exclude COMSOL startup, meshing and solving.
+```bash
+python -m pip install -e ".[mcp]"
+scut-comsol run examples/channel.flow --export input
+python examples/revise_channel.py
+```
 
-### 1. Model output tokens
+```json
+{
+  "mcpServers": {
+    "scut-comsol": { "command": "python", "args": ["-m", "scut_comsol", "mcp"] }
+  }
+}
+```
 
-| Model | Full JSON | scut-comsol 0.2 | Ratio |
-|---|---:|---:|---:|
-| GPT-6.2 Sol | 3,302 | 683 | **4.83×** |
-| GPT-6.2 Astra | 2,203 | 579 | **3.80×** |
-| GPT-6 Sol | 4,743 | 1,009 | **4.70×** |
-| **Total** | **10,248** | **2,271** | **4.51×** |
+Using npm? Install `python -m pip install "mcp>=1.12,<2"` and set the command to `scut-comsol-mcp` with no arguments. [Windows and virtual environments](docs/agent-setup.md)
 
-Session output includes retries. Total tokens including cached context fell from 603,609 to 453,309 (24.9%). Cache hits varied across sessions.
+</details>
 
-### 2. Time to prepare three inputs
-
-| Model | Full JSON | scut-comsol 0.2 | Speedup |
-|---|---:|---:|---:|
-| GPT-6.2 Sol | 78.53 s | 34.43 s | **2.28×** |
-| GPT-6.2 Astra | 67.75 s | 23.21 s | **2.92×** |
-| GPT-6 Sol | 127.54 s | 27.24 s | **4.68×** |
-| **Sum of timers** | **273.82 s** | **84.88 s** | **3.23×** |
-
-### 3. Performance by task · GPT-6.2 Astra
-
-| Task | Full JSON | scut-comsol 0.2 | Task output tokens |
-|---|---:|---:|---:|
-| [Cylinder flow](examples/channel.flow) | 20.38 s | **8.73 s** | 649 → 160 |
-| [Copper slab](examples/slab.flow) | 17.89 s | **6.36 s** | 582 → 131 |
-| [Conjugate heat transfer](examples/duct.flow) | 29.48 s | **8.12 s** | 878 → 201 |
-
-[All nine pairs](bench/results/flow2.md) · [Every attempt](bench/results/flow2.json)
-
-## COMSOL gallery
-
-![Heated surfaces on the three cold plates in the same order as above](assets/plate-temperature.png)
-
-**Heated surface temperature** · The three plots follow the order above. Each uses a 330–366 K scale. The crosses mark the highest sampled temperatures on the mirrored surfaces.
-
-<p align="center">
-  <a href="assets/cases/temperature-slice.png"><img src="assets/cases/temperature-slice.png" alt="COMSOL temperature slice" width="46%"></a>
-  <a href="assets/cases/bridge-displacement.png"><img src="assets/cases/bridge-displacement.png" alt="COMSOL x-displacement at 220 kHz" width="51%"></a>
-</p>
-
-**Left** · Temperature slice in a three-dimensional channel model. &nbsp; **Right** · X displacement of a submerged structure at 220 kHz.
-
-These archived COMSOL exports illustrate separate projects. They are qualitative views and are excluded from agent timings. [Full-size images and data sources](assets/hero-sources.md)
-
-## Engineering commands
-
-Repeated geometry benefits most. One `channels` line expands into fluid passages, solid ribs, material assignments, velocity and temperature inlets, and pressure outlets. These are **source token counts** for seven additional examples, measured with the same tokenizer on both representations. Each pair produced byte-identical frozen input. No agent timing or native verification was performed for this table.
-
-| Example | Expanded JSON | Commands | Fewer source tokens |
-|---|---:|---:|---:|
-| [Cylinder bank with local size and boundary layers](examples/array.flow) | 3,178 | 144 | 95.5% |
-| [Aluminium heat sink with 9 fins](examples/fins.flow) | 1,310 | 103 | 92.1% |
-| [8 parallel microchannels on a copper base](examples/microchannels.flow) | 6,164 | 156 | 97.5% |
-| [Four-port counterflow with segregated groups](examples/counterflow.flow) | 1,371 | 259 | 81.1% |
-| [Spalart–Allmaras flow with transient BDF](examples/rans.flow) | 863 | 155 | 82.0% |
-| [Two-fluid phase field with heat transfer](examples/phasefield.flow) | 952 | 225 | 76.4% |
-| [Solid–liquid thermal storage and stop condition](examples/pcm.flow) | 682 | 144 | 78.9% |
-
-Use `inspect(section="quick")` for basic syntax, `topics` to find specialized instructions, and `summary` for a bounded state read. On the microchannel example the summary takes 91 tokens. The full geometry reply takes 4,299 and includes all coordinates. [Commands and limits](docs/reference/controls.md) · [Measurements](bench/results/controls.json) · [Reproduce](bench/measure_controls.py)
-
-### Cylinder flow in eleven lines
+<details>
+<summary><strong>View the 11-line cylinder input</strong></summary>
 
 ```text
 flow 2 cylinder
@@ -100,67 +64,124 @@ mesh 5
 steady
 ```
 
-The compiler derives the named selections and Re = 19.92016 from geometry, material and inlet speed. Use `eval(code, revision=0, out="input")` for one-call delivery. [Copper slab](examples/slab.flow) · [Heated duct](examples/duct.flow) · [Language guide](docs/reference/language.md)
+</details>
 
-## Python quickstart
+### Change one parameter, then undo it
 
-From a clone of this repository, with Python 3.11 or newer:
+> Double the inlet speed. Keep the geometry and fluid properties fixed. Then restore my original case.
 
-```bash
-python -m pip install -e .
-scut-comsol spec quick
-scut-comsol run examples/channel.flow --export input
-scut-comsol run examples/counterflow.flow --export input
-```
-
-The last two commands validate engineering inputs and return the path and SHA-256 of the frozen JSON. They run without a COMSOL installation. Additional install options and command flags are in the [setup guide](docs/agent-setup.md).
-
-## For AI Agents
-
-For npm, install `python -m pip install "mcp>=1.12,<2"` in the selected Python environment and set your stdio command to `scut-comsol-mcp`. For a Python checkout, install the MCP extra with `python -m pip install -e '.[mcp]'` and add this configuration using the environment's Python path where needed.
-
-```json
-{
-  "mcpServers": {
-    "scut-comsol": {
-      "command": "python",
-      "args": ["-m", "scut_comsol", "mcp"]
-    }
-  }
-}
-```
-
-Give the agent [AGENTS.md](AGENTS.md) or the [skill](SKILL.md). The machine-readable navigation starts at [llms.txt](llms.txt).
-
-With the Flow 2 channel example loaded, this program changes the inlet speed while keeping the declared Reynolds number consistent:
+In one MCP session, load [channel.flow](examples/channel.flow) and save a checkpoint with `tx`. The agent sends just two lines to `eval` for the change.
 
 ```text
 flow 2 edit
 param U=0.004[m/s]
 ```
 
-Send it to `eval` with the current revision, then inspect the receipt or export the requested target. [Language reference](docs/reference/language.md) · [Tool reference](docs/reference/api.md)
+| Action | Revision | Reynolds number | Input SHA-256 prefix |
+|---|---|---:|---|
+| Start at 0.002 m/s | 1 | 19.92016 | `3934814b3f3d` |
+| Double the speed | 2 | 39.84032 | `19a645af8570` |
+| Reject stale revision 1 | 2 | 39.84032 | `19a645af8570` |
+| Restore the checkpoint | 3 | 19.92016 | `3934814b3f3d` |
 
-## Runtime Requirements
+The [runnable MCP example](examples/revise_channel.py) verifies `REVISION_CONFLICT` and compares the restored input to the original byte for byte. It runs without COMSOL.
 
-The offline compiler runs on Python. The MCP server requires the `mcp` extra. Native `.mph` delivery requires a separately installed, licensed COMSOL 6.3 environment and the `native` extra. Optional RAG accepts a compatible local knowledge bundle. [Agent and native setup](docs/agent-setup.md)
+## Examples
+
+![Geometry illustrations of a pin array, fins, microchannels and counterflow](assets/examples.png)
+
+Run `scut-comsol demo microchannels` to define eight water passages and nine ribs on a copper base. One `channels` command assigns materials and ports. Use `scut-comsol examples` to list all 12 inputs. The illustrations show geometry only.
+
+| What to model | Open an input | Engineering controls |
+|---|---|---|
+| Flow | [Cylinder](examples/channel.flow) · [Array](examples/array.flow) · [RANS](examples/rans.flow) | Named boundaries, local refinement, boundary layers, transient BDF |
+| Solid conduction | [Slab](examples/slab.flow) · [Fins](examples/fins.flow) | Heat load, materials, repeated geometry |
+| Conjugate heat transfer | [Duct](examples/duct.flow) · [Cold plate](examples/microchannels.flow) · [Counterflow](examples/counterflow.flow) | One-way or two-way coupling, four ports, segregated solver |
+| Interfaces and storage | [Phase field](examples/phasefield.flow) · [Phase change](examples/pcm.flow) | Immiscible fluids, latent heat, stop conditions |
+
+<details>
+<summary><strong>Seven inputs compared with expanded JSON</strong></summary>
+
+Repeated geometry benefits most. One `channels` line expands into fluid passages, solid ribs, material assignments, velocity and temperature inlets, and pressure outlets. These are **source token counts** for seven additional examples, measured with the same tokenizer on both representations. Each pair produced byte-identical frozen input. No agent timing or native verification was performed for this table.
+
+| Example | Expanded JSON | Commands | Fewer source tokens |
+|---|---:|---:|---:|
+| [Cylinder bank with local size and boundary layers](examples/array.flow) | 3,178 | 144 | 95.5% |
+| [Aluminium heat sink with 9 fins](examples/fins.flow) | 1,310 | 103 | 92.1% |
+| [8 parallel microchannels on a copper base](examples/microchannels.flow) | 6,164 | 156 | 97.5% |
+| [Four-port counterflow with segregated groups](examples/counterflow.flow) | 1,371 | 259 | 81.1% |
+| [Spalart–Allmaras flow with transient BDF](examples/rans.flow) | 863 | 155 | 82.0% |
+| [Two-fluid phase field with heat transfer](examples/phasefield.flow) | 952 | 225 | 76.4% |
+| [Solid–liquid thermal storage and stop condition](examples/pcm.flow) | 682 | 144 | 78.9% |
+
+Use `inspect(section="quick")` for basic syntax, `topics` to find specialized instructions, and `summary` for a bounded state read. On the microchannel example the summary takes 91 tokens. The full geometry reply takes 4,299 and includes all coordinates. [Commands and limits](docs/reference/controls.md) · [Measurements](bench/results/controls.json) · [Reproduce](bench/measure_controls.py)
+
+</details>
+
+### Choose a delivery target
+
+| Target | Artifact | Environment |
+|---|---|---|
+| `input` | Checked JSON and SHA-256 | Python backend, default |
+| `mph` | Unsolved model and readback receipt | Licensed COMSOL 6.3, MPh and `--native build` |
+| `solved_mph` | Model after a requested solve | Same backend, `--native solve` and case mode `solve` |
+
+Flow 2 creates build-only cases. See [native setup](docs/agent-setup.md#native-comsol-backend) and [model lifecycle](docs/architecture.md) for execution and verification details.
 
 ## Benchmarks
 
-### 1. Native COMSOL build and readback
+### Agent performance
+
+Three models each prepared a cylinder, a copper slab and a heated duct. Six sessions covered nine pairs. **First-pass acceptance rose from 6/9 to 9/9.** With up to three attempts, full JSON reached 8/9. The clock stopped at a checked JSON file.
+
+![Session output tokens for three models using full JSON and scut-comsol](assets/session-tokens.png)
+
+Output fell **77.8%** including retries. Total tokens including cached input fell **24.9%**. Summed task time fell from **273.82 s to 84.88 s**. Cache hits varied and each pair ran once. These results measure input preparation only.
+
+<details>
+<summary><strong>Three detailed tables · tokens, time and per-task results</strong></summary>
+
+### Model output tokens
+
+| Model | Full JSON | scut-comsol 0.2 | Ratio |
+|---|---:|---:|---:|
+| GPT-6.2 Sol | 3,302 | 683 | **4.83×** |
+| GPT-6.2 Astra | 2,203 | 579 | **3.80×** |
+| GPT-6 Sol | 4,743 | 1,009 | **4.70×** |
+| **Total** | **10,248** | **2,271** | **4.51×** |
+
+### Time to prepare three inputs
+
+| Model | Full JSON | scut-comsol 0.2 | Speedup |
+|---|---:|---:|---:|
+| GPT-6.2 Sol | 78.53 s | 34.43 s | **2.28×** |
+| GPT-6.2 Astra | 67.75 s | 23.21 s | **2.92×** |
+| GPT-6 Sol | 127.54 s | 27.24 s | **4.68×** |
+| **Sum of timers** | **273.82 s** | **84.88 s** | **3.23×** |
+
+### Performance by task · GPT-6.2 Astra
+
+| Task | Full JSON | scut-comsol 0.2 | Task output tokens |
+|---|---:|---:|---:|
+| [Cylinder flow](examples/channel.flow) | 20.38 s | **8.73 s** | 649 → 160 |
+| [Copper slab](examples/slab.flow) | 17.89 s | **6.36 s** | 582 → 131 |
+| [Conjugate heat transfer](examples/duct.flow) | 29.48 s | **8.12 s** | 878 → 201 |
+
+[All nine pairs](bench/results/flow2.md) · [Every attempt](bench/results/flow2.json)
+
+</details>
+
+### Native build and readback
 
 | Case | First build | Warm build | Artifact check |
 |---|---:|---:|---|
 | Cylinder flow, same frozen input | 12.949 s | **1.869 s** | Inlet and outlet bindings, stationary study, empty solution |
 | Copper plate conduction | — | **4.388 s** | Heat-flux and temperature faces, 4,815 mesh elements, empty solution |
 
-Single runs on one Linux host with COMSOL 6.3 and two worker cores. The cylinder warm measurement created and reopened a fresh `.mph`. Times include the MCP export call, native work, save and readback. [Recorded measurements](bench/results/README.md#native-build)
+These [earlier v0.1 measurements](bench/results/README.md#native-build) used a two-core COMSOL 6.3 worker on Linux. Each timing covers one export, save and reopen cycle. All three files were unsolved. Independent replication is pending.
 
-### 2. Historical runs
-
-The earlier [agent pilot](bench/results/agent-first-build.md) and [MCP traffic replay](bench/results/README.md) used the first-generation language. [Archived case figures](assets/hero-sources.md) include the droplet velocity field and wavy-channel mesh.
-
-### 3. Cross-lab results
+<details>
+<summary><strong>Cross-lab results and replication protocol</strong></summary>
 
 | Lab or environment | Comparison | Coverage | Result |
 |---|---|---|---|
@@ -172,6 +193,34 @@ The earlier [agent pilot](bench/results/agent-first-build.md) and [MCP traffic r
 
 The independent-lab protocol reports artifact pass rate, elapsed time and model usage by case and model snapshot. Each lab publishes its environment and auditable run records before its results enter the comparison. [Cross-lab protocol](bench/README.md#cross-lab-replication) · [Run metadata](bench/run.schema.json)
 
-## Contributing
+</details>
 
-[Contributing guide](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Distribution status](NOTICE.md)
+## Gallery
+
+**Three topology-optimized cold plates** · Compare the part, midplane speed and heated surface by column. All three use a 0.01 m/s inlet. The CAD includes fabrication changes. The fields are from the original COMSOL studies, separate from the framework tests.
+
+![Cold plate geometry and midplane speed](assets/cold-plates.png)
+
+![Heated surfaces on the three cold plates in the same order as above](assets/plate-temperature.png)
+
+Crosses mark sampled temperature maxima. [Field notes and source fingerprints](assets/hero-sources.md).
+
+<details>
+<summary><strong>More COMSOL exports · temperature slice and submerged structures</strong></summary>
+
+<p align="center">
+  <a href="assets/cases/temperature-slice.png"><img src="assets/cases/temperature-slice.png" alt="COMSOL temperature slice" width="46%"></a>
+  <a href="assets/cases/bridge-displacement.png"><img src="assets/cases/bridge-displacement.png" alt="COMSOL x-displacement at 220 kHz" width="51%"></a>
+</p>
+
+**Left** · Temperature slice in a three-dimensional channel model. &nbsp; **Right** · X displacement of a submerged structure at 220 kHz.
+
+These archived COMSOL exports illustrate separate projects. They are qualitative views and are excluded from agent timings. [Full-size images and data sources](assets/hero-sources.md)
+
+</details>
+
+## Docs
+
+[Installation](docs/agent-setup.md) · [Flow syntax](docs/reference/language.md) · [Engineering controls](docs/reference/controls.md) · [MCP tools](docs/reference/api.md) · [Architecture](docs/architecture.md)
+
+[Agent guide](AGENTS.md) · [Skill](SKILL.md) · [llms.txt](llms.txt) · [Contribute](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Distribution](NOTICE.md)

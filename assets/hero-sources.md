@@ -1,5 +1,13 @@
 # COMSOL gallery and data sources
 
+## README cover and examples
+
+The [cover](overview.png) traces paths through the archived FIM-251 midplane velocity data below. Line colour follows three-component speed. The view is tilted and compressed vertically for the masthead. Use the scaled panels below for comparisons. The three numbers summarize the [nine paired offline trials](../bench/results/flow2.md) against full JSON. The measurements do not include a solver call.
+
+The [example strip](examples.png) renders the same four illustrative meshes as the case atlas below. The array's support and height show placement, and the heat exchanger is exploded to separate its two streams. Colour identifies parts. The [editable examples](../examples) define the actual dimensions and modeling intent.
+
+## Cold plates
+
 [![Copper cold plates and midplane flow](cold-plates.png)](cold-plates.png)
 
 The three columns follow TO-333, IM-239 and FIM-251 throughout. The upper views are rendered from archived G14 manufacturing meshes with the same camera and lighting. The CAD includes port and clearance details for fabrication. The lower views use the original simulation domains for the corresponding design families. They do not validate those manufacturing changes.
