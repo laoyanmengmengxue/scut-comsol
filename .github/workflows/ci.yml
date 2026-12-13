@@ -25,4 +25,5 @@ jobs:
       - run: python examples/revise_channel.py
       - run: python scripts/smoke_npm.py
       - run: python bench/first-build/replay.py
+      - run: python bench/first-build/replay_dsh.py
       - run: scut-comsol run examples/cylinder.flow --export input

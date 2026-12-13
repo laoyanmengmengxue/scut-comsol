@@ -25,7 +25,7 @@ Three models each prepared three flow and heat transfer cases. Counts include re
 
 The **77.8%** reduction in the banner applies to model output. Total usage including cached input fell **24.9%**. Cache hits varied, so the counts alone cannot establish cost savings.
 
-[By model and task](#benchmarks) · [Session records](bench/results/flow2.json) · [Cover artwork](assets/hero-sources.md)
+[Qwen and Astra 6.3](#dsh-with-and-without-mcp) · [By model and task](#benchmarks) · [Session records](bench/results/flow2.json) · [Cover artwork](assets/hero-sources.md)
 
 ## Quickstart
 
@@ -200,6 +200,27 @@ Each cell counts submission and repair output only. The session totals above als
 The GPT-6 Sol full-JSON copper case used all three attempts without passing.
 
 [All nine pairs](bench/results/flow2.md) · [Every attempt](bench/results/flow2.json)
+
+### DSH with and without MCP
+
+DSH runs the agent loop. scut-comsol checks and freezes model inputs. Both Qwen models attempted the cylinder, slab and duct tasks. The text controls had zero tools. Only four scut-comsol tools were available in the MCP arm. Both excluded the legacy servers.
+
+| Model | DSH mode | Pass | Seconds | Output tokens | Total tokens | Cached input |
+|---|---|---:|---:|---:|---:|---:|
+| Qwen3.8 Flash Q8 | JSON · no tools | 0/3 | 55.708 | 1,771 | 4,358 | 0 |
+| Qwen3.8 Flash Q8 | Flow 2 · no tools | **2/3** | 32.454 | 422 | 3,942 | 0 |
+| Qwen3.8 Flash Q8 | Flow 2 · MCP | 1/3 | 59.124 | 1,198 | 15,886 | 8,601 |
+| Qwen4-35B Q8 | JSON · no tools | 0/3 | 29.882 | 2,759 | 5,382 | 0 |
+| Qwen4-35B Q8 | Flow 2 · no tools | 0/3 | 12.997 | 445 | 4,001 | 0 |
+| Qwen4-35B Q8 | Flow 2 · MCP | 0/3 | 23.519 | 1,606 | 20,025 | 12,633 |
+
+**Both models used more total tokens with MCP.** Compared with JSON, output fell 32.4% for Flash and 41.8% for Qwen4. Additional turns increased input. Compare the Flow 2 rows to hold syntax fixed. Three files passed hash verification and one passed the task checks. Text timers end before offline scoring. MCP timers include validation and retries. Each cell covers three tasks run once, including failures.
+
+### GPT-6.3 Astra follow-up
+
+Both front ends reached 3/3. Full JSON → Flow 2 reduced output from **1,845 to 654 (64.6%)** and total tokens from 146,282 to 117,835. The initial JSON run took 403.11 s including an unusually long first response. An independent JSON repeat took 66.95 s and 2,361 output tokens. Flow 2 took 21.95 s. This separate input-format comparison is excluded from the original nine pairs.
+
+[Per-case results and failures](bench/results/agent-inputs.md) · [DSH records](bench/results/dsh.json) · [Astra records](bench/results/astra63.json)
 
 ### Native build and readback
 

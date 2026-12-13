@@ -1,0 +1,1563 @@
+[
+  {
+    "task": "cylinder",
+    "arm": "flow",
+    "model": "Qwen3.8-Flash-Next-Q8_0",
+    "elapsed": 10.806,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 1.752,
+        "tools": [],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "usage": {
+          "prompt_tokens": 1147,
+          "completion_tokens": 133,
+          "total_tokens": 1280,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "end": 10.667
+      }
+    ],
+    "guide": "guided",
+    "prompt_sha256": "7fb416dcbae6f79d69e590fda38309fd9a0e08cd0f9e4f9ce44bbcb329853168",
+    "calls": [],
+    "answer": "flow 2 cylinder\nparam D=10[mm] U=0.002[m/s] rho0=998[kg/m^3] mu0=1.002[mPa*s]\nrect r1 fluid 220[mm] 41[mm] 0 0\nhole c1 dif1 fluid cylinder D 20[mm] 20[mm]\nfluid water fluid rho0 mu0\nlaminar fluid\ninlet inl1 inlet fluid.left U\noutlet out1 outlet fluid.right 0\nre D\nmesh 5\nsteady",
+    "accepted": true
+  },
+  {
+    "task": "cylinder",
+    "arm": "mcp",
+    "model": "Qwen3.8-Flash-Next-Q8_0",
+    "elapsed": 16.046,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 2.369,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 1820,
+          "completion_tokens": 185,
+          "total_tokens": 2005,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "tool_calls",
+        "end": 12.752
+      },
+      {
+        "start": 12.824,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "usage": {
+          "prompt_tokens": 2237,
+          "completion_tokens": 59,
+          "total_tokens": 2296,
+          "prompt_tokens_details": {
+            "cached_tokens": 2004
+          }
+        },
+        "finish": "stop",
+        "end": 15.855
+      }
+    ],
+    "guide": "guided",
+    "prompt_sha256": "d30aca49b292d675b9e822877c958bbada4e3ee1407d6a493c31baf5d602d898",
+    "calls": [
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 cylinder\nparam D=10[mm] U=0.002[m/s] rho0=998[kg/m^3] mu0=1.002[mPa*s]\nrect r1 fluid 220[mm] 41[mm] 0 0\nhole c1 dif1 fluid cylinder D 20[mm] 20[mm]\nfluid water fluid rho0 mu0\nlaminar fluid\ninlet inl1 inlet fluid.left U\noutlet out1 outlet fluid.right 0\nre D\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "completed",
+        "sha256": "3934814b3f3dc7b7f364442469c8acbe8b1652412b4fe4b2f0c24d549365edaf",
+        "at_s": 12.772
+      }
+    ],
+    "answer": "3934814b3f3dc7b7f364442469c8acbe8b1652412b4fe4b2f0c24d549365edaf",
+    "accepted": true
+  },
+  {
+    "task": "copper",
+    "arm": "mcp",
+    "model": "Qwen3.8-Flash-Next-Q8_0",
+    "elapsed": 15.891,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 2.35,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 1789,
+          "completion_tokens": 180,
+          "total_tokens": 1969,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "tool_calls",
+        "end": 12.965
+      },
+      {
+        "start": 13.007,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "usage": {
+          "prompt_tokens": 2164,
+          "completion_tokens": 54,
+          "total_tokens": 2218,
+          "prompt_tokens_details": {
+            "cached_tokens": 1968
+          }
+        },
+        "finish": "stop",
+        "end": 15.717
+      }
+    ],
+    "guide": "guided",
+    "prompt_sha256": "e55f40b3a2380ce1691f64889cc59f8e338dc20f51ea4856ab076a84b6786e2c",
+    "calls": [
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 copper\nparam L=0.1[m] W=0.1[m] t=0.002[m] q_hot=1000[W/m^2] T_cold=300[K] A_hot=0.01[m^2] Q_exp=10[W]\nblock plate plate L W t 0 0 0\nsolid copper plate 8960 385 400\nheat\nflux hot_bc hot plate.top q_hot Q_exp\ntemp cold_bc cold plate.bottom T_cold\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "completed",
+        "sha256": "82d64d71d5a9adfd40ad6abdbeb474adc46a574ee3b615ebc7bd1580d73958d5",
+        "at_s": 12.989
+      }
+    ],
+    "answer": "82d64d71d5a9adfd40ad6abdbeb474adc46a574ee3b615ebc7bd1580d73958d5",
+    "accepted": false
+  },
+  {
+    "task": "copper",
+    "arm": "flow",
+    "model": "Qwen3.8-Flash-Next-Q8_0",
+    "elapsed": 9.781,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 1.715,
+        "tools": [],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "usage": {
+          "prompt_tokens": 1116,
+          "completion_tokens": 104,
+          "total_tokens": 1220,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "end": 9.676
+      }
+    ],
+    "guide": "guided",
+    "prompt_sha256": "efda2a37225bc1b16f9c718218a0606aa70b7c8dd30e4430b3a0bbdbba72197c",
+    "calls": [],
+    "answer": "flow 2 copper\nparam L=0.1[m] H=0.002[m] q_hot=1000[W/m^2] T_cold=300[K]\nblock plate plate L L H 0 0 0\nsolid copper plate 8960 385 400\nheat\nflux hf1 hot plate.top q_hot 10\ntemp temp1 cold plate.bottom T_cold\nmesh 5\nsteady",
+    "accepted": false
+  },
+  {
+    "task": "duct",
+    "arm": "flow",
+    "model": "Qwen3.8-Flash-Next-Q8_0",
+    "elapsed": 11.867,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 1.833,
+        "tools": [],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "usage": {
+          "prompt_tokens": 1257,
+          "completion_tokens": 185,
+          "total_tokens": 1442,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "end": 11.761
+      }
+    ],
+    "guide": "guided",
+    "prompt_sha256": "e386b5c50279cde79ebed82b86fcc0f94cd906d6042957bf2299ee7539fbfd61",
+    "calls": [],
+    "answer": "flow 2 duct\nparam L=0.1[m] H=0.005[m] t=0.002[m] U=0.02[m/s] T_in=293.15[K] T_wall=313.15[K]\nrect rfluid fluid L H 0 0\nrect rsolid solid L t 0 -t\nfluid water fluid 998 0.001002 4180 0.6\nsolid copper solid 8960 385 400\nlaminar fluid\nheat\ncouple two_way\ninlet inl1 inlet fluid.left U\noutlet out1 outlet fluid.right 0\ntemp temp_in inlet fluid.left T_in\ntemp temp_wall heated_wall solid.bottom T_wall\nmesh 5\nsteady",
+    "accepted": true
+  },
+  {
+    "task": "duct",
+    "arm": "mcp",
+    "model": "Qwen3.8-Flash-Next-Q8_0",
+    "elapsed": 27.187,
+    "rc": 1,
+    "requests": [
+      {
+        "start": 2.415,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 1930,
+          "completion_tokens": 241,
+          "total_tokens": 2171,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "tool_calls",
+        "end": 13.73
+      },
+      {
+        "start": 13.767,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 2219,
+          "completion_tokens": 241,
+          "total_tokens": 2460,
+          "prompt_tokens_details": {
+            "cached_tokens": 2170
+          }
+        },
+        "finish": "tool_calls",
+        "end": 20.137
+      },
+      {
+        "start": 20.16,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 2529,
+          "completion_tokens": 238,
+          "total_tokens": 2767,
+          "prompt_tokens_details": {
+            "cached_tokens": 2459
+          }
+        },
+        "finish": "tool_calls",
+        "end": 26.931
+      },
+      {
+        "start": 26.951,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0"
+      }
+    ],
+    "guide": "guided",
+    "prompt_sha256": "7b3e3640c0e7afae0a0b34e46f4ef9624c50a163013501bdf155a3e3256fb579",
+    "calls": [
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 duct\nparam L=0.1[m] H=0.005[m] t=0.002[m] U=0.02[m/s] T_in=293.15[K] T_wall=313.15[K]\nrect rfluid fluid L H 0 0\nrect rsolid solid L t 0 -t\nfluid water fluid 998 0.001002 4180 0.6\nsolid copper solid 8960 385 400\nlaminar fluid\nheat\ncouple two_way\ninlet inl1 inlet fluid.left U\noutlet out1 outlet fluid.right 0\ntemp temp_in temp_in fluid.bottom T_in\ntemp temp_wall temp_wall solid.bottom T_wall\nre U\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "fluid.bottom touches solid, use an exterior face"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 duct\nparam L=0.1[m] H=0.005[m] t=0.002[m] U=0.02[m/s] T_in=293.15[K] T_wall=313.15[K]\nrect rfluid fluid L H 0 0\nrect rsolid solid L t 0 -t\nfluid water fluid 998 0.001002 4180 0.6\nsolid copper solid 8960 385 400\nlaminar fluid\nheat\ncouple two_way\ninlet inl1 inlet fluid.left U\noutlet out1 outlet fluid.right 0\ntemp temp_in temp_in fluid.top T_in\ntemp temp_wall temp_wall solid.bottom T_wall\nre U\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "该量的单位无法归一化 | m/s"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 duct\nparam L=0.1[m] H=0.005[m] t=0.002[m] U=0.02 T_in=293.15[K] T_wall=313.15[K]\nrect rfluid fluid L H 0 0\nrect rsolid solid L t 0 -t\nfluid water fluid 998 0.001002 4180 0.6\nsolid copper solid 8960 385 400\nlaminar fluid\nheat\ncouple two_way\ninlet inl1 inlet fluid.left U\noutlet out1 outlet fluid.right 0\ntemp temp_in temp_in fluid.top T_in\ntemp temp_wall temp_wall solid.bottom T_wall\nre U\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "Expected finite number[unit], got 0.02"
+      }
+    ],
+    "answer": "",
+    "accepted": false
+  },
+  {
+    "task": "cylinder",
+    "arm": "flow",
+    "model": "Qwen4-35B-A3B-Q8_0",
+    "elapsed": 4.771,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 1.688,
+        "tools": [],
+        "model": "Qwen4-35B-A3B-Q8_0",
+        "usage": {
+          "prompt_tokens": 1159,
+          "completion_tokens": 160,
+          "total_tokens": 1319,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "end": 4.679
+      }
+    ],
+    "guide": "guided",
+    "prompt_sha256": "7fb416dcbae6f79d69e590fda38309fd9a0e08cd0f9e4f9ce44bbcb329853168",
+    "calls": [],
+    "answer": "flow 2 cylinder\nparam D=10[mm] U=0.002[m/s] rho0=998[kg/m^3] mu0=1.002[mPa*s]\nrect r1 fluid 220[mm] 41[mm] 0 0\nhole c1 dif1 fluid 10[mm] 20[mm] 20[mm]\nfluid 1 fluid 998[kg/m^3] 1.002[mPa*s]\nlaminar fluid\ninlet inl1 inlet fluid.left U\noutlet out1 outlet fluid.right 0\nre 0.22[m]\nmesh 5\nsteady",
+    "accepted": false
+  },
+  {
+    "task": "cylinder",
+    "arm": "mcp",
+    "model": "Qwen4-35B-A3B-Q8_0",
+    "elapsed": 8.204,
+    "rc": 1,
+    "requests": [
+      {
+        "start": 2.327,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen4-35B-A3B-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 1758,
+          "completion_tokens": 210,
+          "total_tokens": 1968,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "tool_calls",
+        "end": 5.275
+      },
+      {
+        "start": 5.32,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen4-35B-A3B-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 2017,
+          "completion_tokens": 210,
+          "total_tokens": 2227,
+          "prompt_tokens_details": {
+            "cached_tokens": 1967
+          }
+        },
+        "finish": "tool_calls",
+        "end": 6.701
+      },
+      {
+        "start": 6.723,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen4-35B-A3B-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 2276,
+          "completion_tokens": 210,
+          "total_tokens": 2486,
+          "prompt_tokens_details": {
+            "cached_tokens": 2226
+          }
+        },
+        "finish": "tool_calls",
+        "end": 8.042
+      },
+      {
+        "start": 8.064,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen4-35B-A3B-Q8_0"
+      }
+    ],
+    "guide": "guided",
+    "prompt_sha256": "d30aca49b292d675b9e822877c958bbada4e3ee1407d6a493c31baf5d602d898",
+    "calls": [
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 cylinder\nparam D=10[mm] U=0.002[m/s] rho0=998[kg/m^3] mu0=1.002[mPa*s]\nrect r1 fluid 220[mm] 41[mm]\nhole c1 dif1 fluid left 10[mm] 20[mm] 20[mm]\nfluid fluid fluid 998[kg/m^3] 1.002[mPa*s]\nlaminar fluid\ninlet inl1 inlet fluid.left U\noutlet out1 outlet fluid.right 0[Pa]\nre D U rho0 mu0\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "line 9 (re): unknown command or wrong arity, see spec compact"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 cylinder\nparam D=10[mm] U=0.002[m/s] rho0=998[kg/m^3] mu0=1.002[mPa*s]\nrect r1 fluid 220[mm] 41[mm]\nhole c1 dif1 fluid left 10[mm] 20[mm] 20[mm]\nfluid fluid fluid 998[kg/m^3] 1.002[mPa*s]\nlaminar fluid\ninlet inl1 inlet fluid.left U\noutlet out1 outlet fluid.right 0[Pa]\nre D U rho0 mu0\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "line 9 (re): unknown command or wrong arity, see spec compact"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 cylinder\nparam D=10[mm] U=0.002[m/s] rho0=998[kg/m^3] mu0=1.002[mPa*s]\nrect r1 fluid 220[mm] 41[mm]\nhole c1 dif1 fluid left 10[mm] 20[mm] 20[mm]\nfluid fluid fluid 998[kg/m^3] 1.002[mPa*s]\nlaminar fluid\ninlet inl1 inlet fluid.left U\noutlet out1 outlet fluid.right 0[Pa]\nre D U rho0 mu0\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "line 9 (re): unknown command or wrong arity, see spec compact"
+      }
+    ],
+    "answer": "",
+    "accepted": false
+  },
+  {
+    "task": "copper",
+    "arm": "mcp",
+    "model": "Qwen4-35B-A3B-Q8_0",
+    "elapsed": 7.231,
+    "rc": 1,
+    "requests": [
+      {
+        "start": 2.374,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen4-35B-A3B-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 1727,
+          "completion_tokens": 150,
+          "total_tokens": 1877,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "tool_calls",
+        "end": 4.876
+      },
+      {
+        "start": 4.913,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen4-35B-A3B-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 1921,
+          "completion_tokens": 149,
+          "total_tokens": 2070,
+          "prompt_tokens_details": {
+            "cached_tokens": 1876
+          }
+        },
+        "finish": "tool_calls",
+        "end": 5.984
+      },
+      {
+        "start": 6.004,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen4-35B-A3B-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 2119,
+          "completion_tokens": 149,
+          "total_tokens": 2268,
+          "prompt_tokens_details": {
+            "cached_tokens": 2069
+          }
+        },
+        "finish": "tool_calls",
+        "end": 7.054
+      },
+      {
+        "start": 7.077,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen4-35B-A3B-Q8_0"
+      }
+    ],
+    "guide": "guided",
+    "prompt_sha256": "e55f40b3a2380ce1691f64889cc59f8e338dc20f51ea4856ab076a84b6786e2c",
+    "calls": [
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 copper\nparam L=0.1[m] H=0.002[m] q_hot=1000[W/m^2] T_cold=300[K]\nblock plate copper L L H\nsolid copper 1 8960 385 400\nheat ht copper\nflux hf1 hot plate.top q_hot\ntemp temp1 cold plate.bottom T_cold\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "line 4 (solid): Invalid identifier 1"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 copper\nparam L=0.1[m] H=0.002[m] q_hot=1000[W/m^2] T_cold=300[K]\nblock plate copper L L H\nsolid copper copper 8960 385 400\nheat ht copper\nflux hf1 hot plate.top q_hot\ntemp temp1 cold plate.bottom T_cold\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "line 5 (heat): unknown command or wrong arity, see spec compact"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 copper\nparam L=0.1[m] H=0.002[m] q_hot=1000[W/m^2] T_cold=300[K]\nblock plate copper L L H\nsolid copper copper 8960 385 400\nheat ht copper\nflux hf1 hot plate.top q_hot\ntemp temp1 cold plate.bottom T_cold\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "line 5 (heat): unknown command or wrong arity, see spec compact"
+      }
+    ],
+    "answer": "",
+    "accepted": false
+  },
+  {
+    "task": "copper",
+    "arm": "flow",
+    "model": "Qwen4-35B-A3B-Q8_0",
+    "elapsed": 3.721,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 1.688,
+        "tools": [],
+        "model": "Qwen4-35B-A3B-Q8_0",
+        "usage": {
+          "prompt_tokens": 1128,
+          "completion_tokens": 99,
+          "total_tokens": 1227,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "end": 3.606
+      }
+    ],
+    "guide": "guided",
+    "prompt_sha256": "efda2a37225bc1b16f9c718218a0606aa70b7c8dd30e4430b3a0bbdbba72197c",
+    "calls": [],
+    "answer": "flow 2 copper\nparam L=0.1[m] H=0.002[m] q_hot=1000[W/m^2] T_cold=300[K]\nblock plate copper L L H\nheat ht copper\nsolid copper 8960 385 400\nflux hf1 hot plate.top q_hot 10\ntemp temp1 cold plate.bottom T_cold\nmesh 5\nsteady",
+    "accepted": false
+  },
+  {
+    "task": "duct",
+    "arm": "flow",
+    "model": "Qwen4-35B-A3B-Q8_0",
+    "elapsed": 4.505,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 1.727,
+        "tools": [],
+        "model": "Qwen4-35B-A3B-Q8_0",
+        "usage": {
+          "prompt_tokens": 1269,
+          "completion_tokens": 186,
+          "total_tokens": 1455,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "end": 4.394
+      }
+    ],
+    "guide": "guided",
+    "prompt_sha256": "e386b5c50279cde79ebed82b86fcc0f94cd906d6042957bf2299ee7539fbfd61",
+    "calls": [],
+    "answer": "flow 2 duct\nparam L=0.1[m] H=0.005[m] t=0.002[m] U=0.02[m/s] T_in=293.15[K] T_wall=313.15[K]\nrect rfluid region L H 0 0\nrect rsolid plate L t 0 -t\nfluid water region 998 0.001002 4180 0.6\nsolid copper plate 8960 385 400\nlaminar region\nheat\ncouple two_way\ninlet inl1 inl region.left U\noutlet out1 out region.right 0\ntemp temp_in tin region.left T_in\ntemp temp_wall twall plate.bottom T_wall\nmesh 5\nsteady",
+    "accepted": false
+  },
+  {
+    "task": "duct",
+    "arm": "mcp",
+    "model": "Qwen4-35B-A3B-Q8_0",
+    "elapsed": 8.084,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 2.35,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen4-35B-A3B-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 1868,
+          "completion_tokens": 238,
+          "total_tokens": 2106,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "tool_calls",
+        "end": 5.512
+      },
+      {
+        "start": 5.549,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen4-35B-A3B-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 2154,
+          "completion_tokens": 237,
+          "total_tokens": 2391,
+          "prompt_tokens_details": {
+            "cached_tokens": 2105
+          }
+        },
+        "finish": "tool_calls",
+        "end": 7.15
+      },
+      {
+        "start": 7.171,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen4-35B-A3B-Q8_0",
+        "usage": {
+          "prompt_tokens": 2579,
+          "completion_tokens": 53,
+          "total_tokens": 2632,
+          "prompt_tokens_details": {
+            "cached_tokens": 2390
+          }
+        },
+        "finish": "stop",
+        "end": 7.903
+      }
+    ],
+    "guide": "guided",
+    "prompt_sha256": "7b3e3640c0e7afae0a0b34e46f4ef9624c50a163013501bdf155a3e3256fb579",
+    "calls": [
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 duct\nparam L=0.1[m] H=0.005[m] t=0.002[m] U=0.02[m/s] T_in=293.15[K] T_wall=313.15[K]\nrect rfluid fluid L H 0 0\nrect rsolid solid L t 0 -t\nfluid water fluid 998 0.001002 4180 0.6\nsolid copper solid 8960 385 400\nlaminar fluid\nheat\ncouple two_way\ninlet inl1 inlet fluid.left U\noutlet out1 outlet fluid.right 0\ntemp temp_in temp_in fluid.left T_in\ntemp temp_wall temp_wall solid.bottom T_wall\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "line 12 (temp): reuse the existing selection for this face"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 duct\nparam L=0.1[m] H=0.005[m] t=0.002[m] U=0.02[m/s] T_in=293.15[K] T_wall=313.15[K]\nrect rfluid fluid L H 0 0\nrect rsolid solid L t 0 -t\nfluid water fluid 998 0.001002 4180 0.6\nsolid copper solid 8960 385 400\nlaminar fluid\nheat\ncouple two_way\ninlet inl1 inlet fluid.left U\noutlet out1 outlet fluid.right 0\ntemp temp_in inlet fluid.left T_in\ntemp temp_wall temp_wall solid.bottom T_wall\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "completed",
+        "sha256": "33f0f57a8dad8702f01602cc82ad46a71329e0b9ee8bf5540f26bee2eda0fcdb",
+        "at_s": 7.16
+      }
+    ],
+    "answer": "33f0f57a8dad8702f01602cc82ad46a71329e0b9ee8bf5540f26bee2eda0fcdb",
+    "accepted": false
+  },
+  {
+    "task": "cylinder",
+    "arm": "json",
+    "model": "Qwen4-35B-A3B-Q8_0",
+    "elapsed": 7.549,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 1.7,
+        "tools": [],
+        "model": "Qwen4-35B-A3B-Q8_0",
+        "usage": {
+          "prompt_tokens": 848,
+          "completion_tokens": 592,
+          "total_tokens": 1440,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "end": 7.466
+      }
+    ],
+    "guide": "json",
+    "prompt_sha256": "a98b4747544af69ed53d4816d57239bccf94a1cedae14a698066e4efad2cb59c",
+    "calls": [],
+    "answer": "{\"case_id\":\"cylinder\",\"problem_type\":\"flow\",\"execution\":{\"mode\":\"build_only\",\"comsol_version\":\"6.3\"},\"parameters\":[{\"id\":\"D\",\"value\":10,\"unit\":\"mm\"},{\"id\":\"U\",\"value\":0.002,\"unit\":\"m/s\"},{\"id\":\"rho0\",\"value\":998,\"unit\":\"kg/m^3\"},{\"id\":\"mu0\",\"value\":1.002,\"unit\":\"mPa*s\"}],\"geometry\":{\"dimension\":2,\"length_unit\":\"m\",\"features\":[{\"id\":\"r1\",\"operation\":\"rectangle\",\"parameters\":{\"size\":[0.22,0.041],\"pos\":[0,0]}},{\"id\":\"c1\",\"operation\":\"circle\",\"parameters\":{\"r\":\"D/2\",\"pos\":[0.02,0.02]}},{\"id\":\"dif1\",\"operation\":\"difference\",\"depends_on\":[\"r1\"],\"inputs\":[\"c1\"],\"input_selections\":{\"input2\":[\"c1\"]}}],\"named_selections\":[{\"id\":\"fluid\",\"entity_dimension\":2,\"source_feature\":\"dif1\"},{\"id\":\"inlet\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0,\"xmax\":0,\"ymin\":0,\"ymax\":0.041}}},{\"id\":\"outlet\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0.22,\"xmax\":0.22,\"ymin\":0,\"ymax\":0.041}}},{\"id\":\"cylinder\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0.015,\"xmax\":0.025,\"ymin\":0.015,\"ymax\":0.025}}}]},\"materials\":[{\"id\":\"mat1\",\"selections\":[\"fluid\"],\"density\":\"rho0\",\"dynamic_viscosity\":\"mu0\",\"heat_capacity\":4182,\"thermal_conductivity\":0.6}],\"physics\":{\"interfaces\":[{\"id\":\"spf\",\"type\":\"spf\",\"selections\":[\"fluid\"]}],\"flow\":{\"physics\":\"spf\",\"direction_mode\":\"one_way\"}},\"conditions\":{\"boundaries\":[{\"id\":\"inl1\",\"type\":\"InletBoundary\",\"physics\":\"spf\",\"selection\":\"inlet\",\"values\":{\"BoundaryCondition\":\"Velocity\",\"U0in\":\"U\"}},{\"id\":\"out1\",\"type\":\"Outlet\",\"physics\":\"spf\",\"selection\":\"outlet\",\"values\":{\"p0\":\"0[Pa]\"}}]},\"engineering\":{\"quantities\":{\"density\":\"rho0\",\"dynamic_viscosity\":\"mu0\",\"velocity\":\"U\",\"length\":\"D\"},\"declared_dimensionless\":{\"Re\":19.96}},\"mesh\":{\"strategy\":\"physics_controlled\",\"global_size\":{\"preset\":5},\"build\":true},\"study\":{\"steps\":[{\"id\":\"stat\",\"type\":\"stationary\"}]}}",
+    "accepted": false
+  },
+  {
+    "task": "copper",
+    "arm": "json",
+    "model": "Qwen4-35B-A3B-Q8_0",
+    "elapsed": 6.825,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 1.701,
+        "tools": [],
+        "model": "Qwen4-35B-A3B-Q8_0",
+        "usage": {
+          "prompt_tokens": 817,
+          "completion_tokens": 522,
+          "total_tokens": 1339,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "end": 6.711
+      }
+    ],
+    "guide": "json",
+    "prompt_sha256": "f5c5938913ed835e911a270685880e66cdfcbd7341ce938163f5cbefd9b73c2e",
+    "calls": [],
+    "answer": "{\"case_id\":\"copper\",\"problem_type\":\"heat_transfer\",\"execution\":{\"mode\":\"build_only\",\"comsol_version\":\"6.3\"},\"parameters\":[{\"id\":\"L\",\"value\":0.1,\"unit\":\"m\"},{\"id\":\"H\",\"value\":0.002,\"unit\":\"m\"},{\"id\":\"q_hot\",\"value\":1000,\"unit\":\"W/m^2\"},{\"id\":\"T_cold\",\"value\":300,\"unit\":\"K\"}],\"geometry\":{\"dimension\":3,\"length_unit\":\"m\",\"features\":[{\"id\":\"blk1\",\"operation\":\"block\",\"parameters\":{\"size\":{\"width\":\"L\",\"depth\":\"L\",\"height\":\"H\"},\"pos\":{\"x\":0,\"y\":0,\"z\":0}}}],\"named_selections\":[{\"id\":\"plate\",\"entity_dimension\":2,\"source_feature\":\"blk1\"},{\"id\":\"hot\",\"entity_dimension\":2,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0,\"xmax\":\"L\",\"ymin\":0,\"ymax\":\"L\",\"zmin\":\"H\",\"zmax\":\"H\"}}},{\"id\":\"cold\",\"entity_dimension\":2,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0,\"xmax\":\"L\",\"ymin\":0,\"ymax\":\"L\",\"zmin\":0,\"zmax\":0}}}]},\"materials\":[{\"id\":\"copper\",\"selections\":[\"plate\"],\"density\":\"8960[kg/m^3]\",\"heat_capacity\":\"385[J/(kg*K)]\",\"thermal_conductivity\":\"400[W/(m*K)]\"}],\"physics\":{\"interfaces\":[{\"id\":\"ht\",\"type\":\"HeatTransferInSolidsAndFluids\",\"selections\":[\"plate\"]}],\"heat_transfer\":{\"physics\":\"ht\",\"fluid_domains\":[]}},\"conditions\":{\"boundaries\":[{\"id\":\"hf1\",\"type\":\"HeatFluxBoundary\",\"physics\":\"ht\",\"selection\":\"hot\",\"values\":{\"q0_input\":\"q_hot\"}},{\"id\":\"temp1\",\"type\":\"TemperatureBoundary\",\"physics\":\"ht\",\"selection\":\"cold\",\"values\":{\"T0\":\"T_cold\"}}]},\"engineering\":{\"quantities\":{\"density\":8960,\"dynamic_viscosity\":0,\"velocity\":0,\"length\":0.1},\"heat_load_checks\":[{\"id\":\"q_check\",\"boundary\":\"hot\",\"selection\":\"hot\",\"area\":0.01,\"expected_power\":10,\"uniform_flux\":true}]},\"mesh\":{\"strategy\":\"physics_controlled\",\"global_size\":{\"preset\":5},\"build\":true},\"study\":{\"steps\":[{\"id\":\"stat\",\"type\":\"stationary\"}]}}",
+    "accepted": false
+  },
+  {
+    "task": "duct",
+    "arm": "json",
+    "model": "Qwen4-35B-A3B-Q8_0",
+    "elapsed": 15.508,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 1.731,
+        "tools": [],
+        "model": "Qwen4-35B-A3B-Q8_0",
+        "usage": {
+          "prompt_tokens": 958,
+          "completion_tokens": 1645,
+          "total_tokens": 2603,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "end": 15.426
+      }
+    ],
+    "guide": "json",
+    "prompt_sha256": "50fa9a9cfa93519806ea27a32a5784582b3d7818d478bc68598cd01b5e433113",
+    "calls": [],
+    "answer": "{\n  \"case_id\": \"duct\",\n  \"problem_type\": \"conjugate_heat_transfer\",\n  \"execution\": {\n    \"mode\": \"build_only\",\n    \"comsol_version\": \"6.3\"\n  },\n  \"parameters\": [\n    {\"id\": \"L\", \"value\": 0.1, \"unit\": \"m\"},\n    {\"id\": \"H\", \"value\": 0.005, \"unit\": \"m\"},\n    {\"id\": \"t\", \"value\": 0.002, \"unit\": \"m\"},\n    {\"id\": \"U\", \"value\": 0.02, \"unit\": \"m/s\"},\n    {\"id\": \"T_in\", \"value\": 293.15, \"unit\": \"K\"},\n    {\"id\": \"T_wall\", \"value\": 313.15, \"unit\": \"K\"}\n  ],\n  \"geometry\": {\n    \"dimension\": 2,\n    \"length_unit\": \"m\",\n    \"features\": [\n      {\n        \"id\": \"rfluid\",\n        \"operation\": \"rectangle\",\n        \"parameters\": {\n          \"size\": [\n            \"L\",\n            \"H\"\n          ],\n          \"pos\": [\n            0,\n            0\n          ]\n        }\n      },\n      {\n        \"id\": \"rsolid\",\n        \"operation\": \"rectangle\",\n        \"parameters\": {\n          \"size\": [\n            \"L\",\n            \"t\"\n          ],\n          \"pos\": [\n            0,\n            \"-t\"\n          ]\n        }\n      }\n    ],\n    \"named_selections\": [\n      {\n        \"id\": \"fluid\",\n        \"entity_dimension\": 2,\n        \"source_feature\": \"rfluid\"\n      },\n      {\n        \"id\": \"solid\",\n        \"entity_dimension\": 2,\n        \"source_feature\": \"rsolid\"\n      },\n      {\n        \"id\": \"inlet\",\n        \"entity_dimension\": 1,\n        \"criteria\": {\n          \"type\": \"Box\",\n          \"properties\": {\n            \"condition\": \"inside\",\n            \"xmin\": -1e-6,\n            \"xmax\": 1e-6,\n            \"ymin\": -1e-6,\n            \"ymax\": \"H+1e-6\"\n          }\n        }\n      },\n      {\n        \"id\": \"outlet\",\n        \"entity_dimension\": 1,\n        \"criteria\": {\n          \"type\": \"Box\",\n          \"properties\": {\n            \"condition\": \"inside\",\n            \"xmin\": \"L-1e-6\",\n            \"xmax\": \"L+1e-6\",\n            \"ymin\": -1e-6,\n            \"ymax\": \"H+1e-6\"\n          }\n        }\n      },\n      {\n        \"id\": \"heated_wall\",\n        \"entity_dimension\": 1,\n        \"criteria\": {\n          \"type\": \"Box\",\n          \"properties\": {\n            \"condition\": \"inside\",\n            \"xmin\": -1e-6,\n            \"xmax\": \"L+1e-6\",\n            \"ymin\": \"-t-1e-6\",\n            \"ymax\": \"-t+1e-6\"\n          }\n        }\n      }\n    ]\n  },\n  \"materials\": [\n    {\n      \"id\": \"water\",\n      \"selections\": [\n        \"fluid\"\n      ],\n      \"density\": \"998[kg/m^3]\",\n      \"dynamic_viscosity\": \"0.001002[Pa*s]\",\n      \"heat_capacity\": \"4180[J/(kg*K)]\",\n      \"thermal_conductivity\": \"0.6[W/(m*K)]\"\n    },\n    {\n      \"id\": \"copper\",\n      \"selections\": [\n        \"solid\"\n      ],\n      \"density\": \"8960[kg/m^3]\",\n      \"heat_capacity\": \"385[J/(kg*K)]\",\n      \"thermal_conductivity\": \"400[W/(m*K)]\"\n    }\n  ],\n  \"physics\": {\n    \"interfaces\": [\n      {\n        \"id\": \"spf\",\n        \"type\": \"spf\",\n        \"selections\": [\n          \"fluid\"\n        ]\n      },\n      {\n        \"id\": \"ht\",\n        \"type\": \"ht\",\n        \"selections\": [\n          \"fluid\",\n          \"solid\"\n        ]\n      }\n    ],\n    \"flow\": {\n      \"physics\": \"spf\",\n      \"direction_mode\": \"one_way\"\n    },\n    \"heat_transfer\": {\n      \"physics\": \"ht\",\n      \"fluid_domains\": [\n        \"fluid\"\n      ]\n    }\n  },\n  \"conditions\": {\n    \"boundaries\": [\n      {\n        \"id\": \"inl1\",\n        \"type\": \"inlet\",\n        \"physics\": \"spf\",\n        \"selection\": \"inlet\",\n        \"values\": {\n          \"U\": \"U\"\n        }\n      },\n      {\n        \"id\": \"out1\",\n        \"type\": \"outlet\",\n        \"physics\": \"spf\",\n        \"selection\": \"outlet\",\n        \"values\": {\n          \"p\": \"0[Pa]\"\n        }\n      },\n      {\n        \"id\": \"temp_in\",\n        \"type\": \"TemperatureBoundary\",\n        \"physics\": \"ht\",\n        \"selection\": \"inlet\",\n        \"values\": {\n          \"T\": \"T_in\"\n        }\n      },\n      {\n        \"id\": \"temp_wall\",\n        \"type\": \"TemperatureBoundary\",\n        \"physics\": \"ht\",\n        \"selection\": \"heated_wall\",\n        \"values\": {\n          \"T\": \"T_wall\"\n        }\n      }\n    ]\n  },\n  \"couplings\": [\n    {\n      \"id\": \"nitf\",\n      \"type\": \"NonIsothermalFlow\",\n      \"source_physics\": \"spf\",\n      \"target_physics\": \"ht\",\n      \"mode\": \"two_way\",\n      \"selections\": [\n        \"fluid\"\n      ]\n    }\n  ],\n  \"engineering\": {\n    \"quantities\": {\n      \"density\": \"998[kg/m^3]\",\n      \"dynamic_viscosity\": \"0.001002[Pa*s]\",\n      \"velocity\": \"U\",\n      \"length\": \"H\"\n    },\n    \"declared_dimensionless\": {\n      \"Re\": 99.8\n    }\n  },\n  \"mesh\": {\n    \"strategy\": \"physics_controlled\",\n    \"global_size\": {\n      \"preset\": 5\n    },\n    \"build\": true\n  },\n  \"study\": {\n    \"steps\": [\n      {\n        \"id\": \"stat\",\n        \"type\": \"stationary\"\n      }\n    ]\n  }\n}",
+    "accepted": false
+  },
+  {
+    "task": "cylinder",
+    "arm": "flow",
+    "model": "Qwen3.8-Flash-Next-Q8_0",
+    "elapsed": 9.366,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 1.756,
+        "tools": [],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "usage": {
+          "prompt_tokens": 881,
+          "completion_tokens": 148,
+          "total_tokens": 1029,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "end": 9.279
+      }
+    ],
+    "guide": "pilot",
+    "prompt_sha256": "5cedc46b676cb1736ff2566a59cb494328d42534282f54aae041c70eb5a86450",
+    "calls": [],
+    "answer": "flow 2 CASE_ID=cylinder PROBLEM_TYPE=flow\nparam D=10[mm]\nparam U=0.002[m/s]\nparam rho0=998[kg/m^3]\nparam mu0=1.002[mPa*s]\nrect r1 fluid 220[mm] 41[mm] 0 0\nhole c1 dif1 fluid cylinder D 20[mm] 20[mm]\nfluid fluid fluid rho0 mu0\nlaminar fluid\ninlet inl1 fluid.left U\noutlet out1 fluid.right 0[Pa]\nre D\nmesh 5\nsteady",
+    "accepted": false
+  },
+  {
+    "task": "cylinder",
+    "arm": "mcp",
+    "model": "Qwen3.8-Flash-Next-Q8_0",
+    "elapsed": 37.306,
+    "rc": 1,
+    "requests": [
+      {
+        "start": 2.86,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 1554,
+          "completion_tokens": 191,
+          "total_tokens": 1745,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "tool_calls",
+        "end": 13.571
+      },
+      {
+        "start": 13.643,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 1790,
+          "completion_tokens": 187,
+          "total_tokens": 1977,
+          "prompt_tokens_details": {
+            "cached_tokens": 1744
+          }
+        },
+        "finish": "tool_calls",
+        "end": 19.498
+      },
+      {
+        "start": 19.532,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 2032,
+          "completion_tokens": 191,
+          "total_tokens": 2223,
+          "prompt_tokens_details": {
+            "cached_tokens": 1976
+          }
+        },
+        "finish": "tool_calls",
+        "end": 25.486
+      },
+      {
+        "start": 25.507,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 2273,
+          "completion_tokens": 187,
+          "total_tokens": 2460,
+          "prompt_tokens_details": {
+            "cached_tokens": 2222
+          }
+        },
+        "finish": "tool_calls",
+        "end": 31.016
+      },
+      {
+        "start": 31.037,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 2520,
+          "completion_tokens": 191,
+          "total_tokens": 2711,
+          "prompt_tokens_details": {
+            "cached_tokens": 2459
+          }
+        },
+        "finish": "tool_calls",
+        "end": 37.141
+      },
+      {
+        "start": 37.162,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0"
+      }
+    ],
+    "guide": "pilot",
+    "prompt_sha256": "b9bd25de9fb873ecb623ee73543d55edc359df6d30da67649e4f6f78dfde468e",
+    "calls": [
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 cylinder problem_type=flow\nparam D=10[mm] U=0.002[m/s] rho0=998[kg/m^3] mu0=1.002[mPa*s]\nrect r1 fluid 220[mm] 41[mm] 0 0\nhole c1 dif1 fluid cylinder D 20[mm] 20[mm]\nfluid mat1 fluid rho0 mu0\nlaminar fluid\ninlet inl1 fluid.left U\noutlet out1 fluid.right 0[Pa]\nre D\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "Expected flow 2 CASE_ID"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 cylinder\nparam D=10[mm] U=0.002[m/s] rho0=998[kg/m^3] mu0=1.002[mPa*s]\nrect r1 fluid 220[mm] 41[mm] 0 0\nhole c1 dif1 fluid cylinder D 20[mm] 20[mm]\nfluid mat1 fluid rho0 mu0\nlaminar fluid\ninlet inl1 fluid.left U\noutlet out1 fluid.right 0[Pa]\nre D\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "line 7 (inlet): unknown command or wrong arity, see spec compact"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 cylinder\nparam D=10[mm] U=0.002[m/s] rho0=998[kg/m^3] mu0=1.002[mPa*s]\nrect r1 fluid 220[mm] 41[mm] 0 0\nhole c1 dif1 fluid cylinder D 20[mm] 20[mm]\nfluid mat1 fluid rho0 mu0\nlaminar fluid\ninlet inl1 fluid.left 0 U\noutlet out1 fluid.right 0 0[Pa]\nre D\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "line 7 (inlet): Invalid identifier fluid.left"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 cylinder\nparam D=10[mm] U=0.002[m/s] rho0=998[kg/m^3] mu0=1.002[mPa*s]\nrect r1 fluid 220[mm] 41[mm] 0 0\nhole c1 dif1 fluid cylinder D 20[mm] 20[mm]\nfluid mat1 fluid rho0 mu0\nlaminar fluid\ninlet inl1 fluid left U\noutlet out1 fluid right 0[Pa]\nre D\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "line 7 (inlet): not enough values to unpack (expected 2, got 1)"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 cylinder\nparam D=10[mm] U=0.002[m/s] rho0=998[kg/m^3] mu0=1.002[mPa*s]\nrect r1 fluid 220[mm] 41[mm] 0 0\nhole c1 dif1 fluid cylinder D 20[mm] 20[mm]\nfluid mat1 fluid rho0 mu0\nlaminar fluid\ninlet inl1 fluid left U 0\noutlet out1 fluid right 0[Pa] 0\nre D\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "line 7 (inlet): unknown command or wrong arity, see spec compact"
+      }
+    ],
+    "answer": "",
+    "accepted": false
+  },
+  {
+    "task": "copper",
+    "arm": "mcp",
+    "model": "Qwen3.8-Flash-Next-Q8_0",
+    "elapsed": 36.57,
+    "rc": 1,
+    "requests": [
+      {
+        "start": 2.868,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 1523,
+          "completion_tokens": 171,
+          "total_tokens": 1694,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "tool_calls",
+        "end": 13.689
+      },
+      {
+        "start": 13.728,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 1745,
+          "completion_tokens": 177,
+          "total_tokens": 1922,
+          "prompt_tokens_details": {
+            "cached_tokens": 1693
+          }
+        },
+        "finish": "tool_calls",
+        "end": 19.49
+      },
+      {
+        "start": 19.517,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 1971,
+          "completion_tokens": 168,
+          "total_tokens": 2139,
+          "prompt_tokens_details": {
+            "cached_tokens": 1921
+          }
+        },
+        "finish": "tool_calls",
+        "end": 24.723
+      },
+      {
+        "start": 24.744,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 2190,
+          "completion_tokens": 183,
+          "total_tokens": 2373,
+          "prompt_tokens_details": {
+            "cached_tokens": 2138
+          }
+        },
+        "finish": "tool_calls",
+        "end": 30.532
+      },
+      {
+        "start": 30.554,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 2422,
+          "completion_tokens": 171,
+          "total_tokens": 2593,
+          "prompt_tokens_details": {
+            "cached_tokens": 2372
+          }
+        },
+        "finish": "tool_calls",
+        "end": 36.344
+      },
+      {
+        "start": 36.366,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0"
+      }
+    ],
+    "guide": "pilot",
+    "prompt_sha256": "41139ed1cbb15bcccc33b4eb174a12f539daf57b2d6d4b702022f6653232deec",
+    "calls": [
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 copper\nparam L=0.1[m], H=0.002[m], q_hot=1000[W/m^2], T_cold=300[K]\nblock plate 3 L L H 0 0 0\nsolid copper 3 8960[kg/m^3] 385[J/(kg*K)] 400[W/(m*K)]\nheat\ntemp temp1 3.top T_cold\nflux hf1 3.bottom q_hot\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "Expected finite number[unit], got 0.1[m],"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 copper\nparam L=0.1 [m], H=0.002 [m], q_hot=1000 [W/m^2], T_cold=300 [K]\nblock plate 3 L L H 0 0 0\nsolid copper 3 8960 [kg/m^3] 385 [J/(kg*K)] 400 [W/(m*K)]\nheat\ntemp temp1 3.top T_cold\nflux hf1 3.bottom q_hot\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "Expected finite number[unit], got 0.1"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 copper\nparam L=0.1m, H=0.002m, q_hot=1000W/m^2, T_cold=300K\nblock plate 3 L L H 0 0 0\nsolid copper 3 8960kg/m^3 385J/(kg*K) 400W/(m*K)\nheat\ntemp temp1 3.top T_cold\nflux hf1 3.bottom q_hot\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "Expected finite number[unit], got 0.1m,"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 copper\nparam L=0.1 [m]\nparam H=0.002 [m]\nparam q_hot=1000 [W/m^2]\nparam T_cold=300 [K]\nblock plate 3 L L H 0 0 0\nsolid copper 3 8960 [kg/m^3] 385 [J/(kg*K)] 400 [W/(m*K)]\nheat\ntemp temp1 3.top T_cold\nflux hf1 3.bottom q_hot\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "Expected finite number[unit], got 0.1"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 copper\nparam L=0.1m\nparam H=0.002m\nparam q_hot=1000W/m^2\nparam T_cold=300K\nblock plate 3 L L H 0 0 0\nsolid copper 3 8960kg/m^3 385J/(kg*K) 400W/(m*K)\nheat\ntemp temp1 3.top T_cold\nflux hf1 3.bottom q_hot\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "Expected finite number[unit], got 0.1m"
+      }
+    ],
+    "answer": "",
+    "accepted": false
+  },
+  {
+    "task": "copper",
+    "arm": "flow",
+    "model": "Qwen3.8-Flash-Next-Q8_0",
+    "elapsed": 8.338,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 2.011,
+        "tools": [],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "usage": {
+          "prompt_tokens": 850,
+          "completion_tokens": 105,
+          "total_tokens": 955,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "end": 8.167
+      }
+    ],
+    "guide": "pilot",
+    "prompt_sha256": "90c957c6f7c6c7cf10d96a90fb2678cf72ab6f334d7485e35c9eddc54aa65e06",
+    "calls": [],
+    "answer": "flow 2 copper\nparam L=0.1[m]\nparam H=0.002[m]\nparam q_hot=1000[W/m^2]\nparam T_cold=300[K]\nblock plate 1 L L H\nfluid copper 1 8960 0 385 400\nheat\ninlet hot 1.top q_hot\noutlet cold 1.bottom T_cold\nmesh 5\nsteady",
+    "accepted": false
+  },
+  {
+    "task": "duct",
+    "arm": "flow",
+    "model": "Qwen3.8-Flash-Next-Q8_0",
+    "elapsed": 10.234,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 1.711,
+        "tools": [],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "usage": {
+          "prompt_tokens": 991,
+          "completion_tokens": 204,
+          "total_tokens": 1195,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "end": 10.126
+      }
+    ],
+    "guide": "pilot",
+    "prompt_sha256": "5fc7c527c30034ab1fb187dbda7a220ca95fc7ddbe178a3501d859e97b5546e9",
+    "calls": [],
+    "answer": "flow 2 build_only\ncase_id duct\nproblem_type conjugate_heat_transfer\nparam L=0.1[m]\nparam H=0.005[m]\nparam t=0.002[m]\nparam U=0.02[m/s]\nparam T_in=293.15[K]\nparam T_wall=313.15[K]\nrect rfluid fluid L H 0 0\nrect rsolid solid L t 0 -t\nfluid water fluid 998 0.001002 4180 0.6\nsolid copper solid 8960 385 400\nlaminar fluid\nheat fluid solid\ncouple two_way\ninlet inl1 fluid.left U\noutlet out1 fluid.right 0\ntemp temp_in fluid.left T_in\ntemp temp_wall solid.bottom T_wall\nmesh 5\nsteady",
+    "accepted": false
+  },
+  {
+    "task": "duct",
+    "arm": "mcp",
+    "model": "Qwen3.8-Flash-Next-Q8_0",
+    "elapsed": 42.596,
+    "rc": 1,
+    "requests": [
+      {
+        "start": 2.681,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 1664,
+          "completion_tokens": 234,
+          "total_tokens": 1898,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "tool_calls",
+        "end": 14.386
+      },
+      {
+        "start": 14.495,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 1954,
+          "completion_tokens": 241,
+          "total_tokens": 2195,
+          "prompt_tokens_details": {
+            "cached_tokens": 1897
+          }
+        },
+        "finish": "tool_calls",
+        "end": 21.577
+      },
+      {
+        "start": 21.603,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 2246,
+          "completion_tokens": 240,
+          "total_tokens": 2486,
+          "prompt_tokens_details": {
+            "cached_tokens": 2194
+          }
+        },
+        "finish": "tool_calls",
+        "end": 28.413
+      },
+      {
+        "start": 28.435,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 2541,
+          "completion_tokens": 234,
+          "total_tokens": 2775,
+          "prompt_tokens_details": {
+            "cached_tokens": 2485
+          }
+        },
+        "finish": "tool_calls",
+        "end": 35.541
+      },
+      {
+        "start": 35.563,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "call": true,
+        "usage": {
+          "prompt_tokens": 2831,
+          "completion_tokens": 234,
+          "total_tokens": 3065,
+          "prompt_tokens_details": {
+            "cached_tokens": 2774
+          }
+        },
+        "finish": "tool_calls",
+        "end": 42.434
+      },
+      {
+        "start": 42.454,
+        "tools": [
+          "mcp__scut__eval",
+          "mcp__scut__export",
+          "mcp__scut__inspect",
+          "mcp__scut__tx"
+        ],
+        "model": "Qwen3.8-Flash-Next-Q8_0"
+      }
+    ],
+    "guide": "pilot",
+    "prompt_sha256": "224d1192d35eea444c722dba6fe5bcb0b875727a777ae77f95a80fb490aefc14",
+    "calls": [
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 duct\nparam L=0.1[m] H=0.005[m] t=0.002[m] U=0.02[m/s] T_in=293.15[K] T_wall=313.15[K]\nrect rfluid fluid L H 0 0\nrect rsolid solid L t 0 -t\nfluid water fluid 998 0.001002 4180 0.6\nsolid copper solid 8960 385 400\nlaminar fluid\nheat\ncouple two_way\ninlet inl1 fluid.left U\noutlet out1 fluid.right 0\ntemp temp_in fluid.left T_in\ntemp temp_wall solid.bottom T_wall\nre\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "line 10 (inlet): unknown command or wrong arity, see spec compact"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 duct\nparam L=0.1[m] H=0.005[m] t=0.002[m] U=0.02[m/s] T_in=293.15[K] T_wall=313.15[K]\nrect rfluid fluid L H 0 0\nrect rsolid solid L t 0 -t\nfluid water fluid 998 0.001002 4180 0.6\nsolid copper solid 8960 385 400\nlaminar fluid\nheat\ncouple two_way\ninlet inl1 fluid.left U [m/s]\noutlet out1 fluid.right 0 [Pa]\ntemp temp_in fluid.left T_in\ntemp temp_wall solid.bottom T_wall\nre\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "line 10 (inlet): Invalid identifier fluid.left"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 duct\nparam L=0.1[m] H=0.005[m] t=0.002[m] U=0.02[m/s] T_in=293.15[K] T_wall=313.15[K]\nrect rfluid fluid L H 0 0\nrect rsolid solid L t 0 -t\nfluid water fluid 998 0.001002 4180 0.6\nsolid copper solid 8960 385 400\nlaminar fluid\nheat\ncouple two_way\ninlet inl1 inlet_sel fluid.left U\noutlet out1 outlet_sel fluid.right 0\ntemp temp_in inlet_sel T_in\ntemp temp_wall wall_sel solid.bottom T_wall\nre\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "line 12 (temp): unknown command or wrong arity, see spec compact"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 duct\nparam L=0.1[m] H=0.005[m] t=0.002[m] U=0.02[m/s] T_in=293.15[K] T_wall=313.15[K]\nrect rfluid fluid L H 0 0\nrect rsolid solid L t 0 -t\nfluid water fluid 998 0.001002 4180 0.6\nsolid copper solid 8960 385 400\nlaminar fluid\nheat\ncouple two_way\ninlet inl1 fluid.left U\noutlet out1 fluid.right 0\ntemp temp_in fluid.left T_in\ntemp temp_wall solid.bottom T_wall\nre\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "line 10 (inlet): unknown command or wrong arity, see spec compact"
+      },
+      {
+        "name": "mcp__scut__eval",
+        "input": {
+          "code": "flow 2 duct\nparam L=0.1[m] H=0.005[m] t=0.002[m] U=0.02[m/s] T_in=293.15[K] T_wall=313.15[K]\nrect rfluid fluid L H 0 0\nrect rsolid solid L t 0 -t\nfluid water fluid 998 0.001002 4180 0.6\nsolid copper solid 8960 385 400\nlaminar fluid\nheat\ncouple two_way\ninlet inl1 fluid left U\noutlet out1 fluid right 0\ntemp temp_in fluid left T_in\ntemp temp_wall solid bottom T_wall\nre\nmesh 5\nsteady",
+          "revision": 0,
+          "out": "input"
+        },
+        "status": "error",
+        "error": "line 10 (inlet): not enough values to unpack (expected 2, got 1)"
+      }
+    ],
+    "answer": "",
+    "accepted": false
+  },
+  {
+    "task": "cylinder",
+    "arm": "json",
+    "model": "Qwen3.8-Flash-Next-Q8_0",
+    "elapsed": 19.999,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 1.827,
+        "tools": [],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "usage": {
+          "prompt_tokens": 836,
+          "completion_tokens": 609,
+          "total_tokens": 1445,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "end": 19.867
+      }
+    ],
+    "guide": "json",
+    "prompt_sha256": "a98b4747544af69ed53d4816d57239bccf94a1cedae14a698066e4efad2cb59c",
+    "calls": [],
+    "answer": "{\"case_id\":\"cylinder\",\"problem_type\":\"flow\",\"execution\":{\"mode\":\"build_only\",\"comsol_version\":\"6.3\"},\"parameters\":[{\"id\":\"D\",\"value\":10,\"unit\":\"mm\"},{\"id\":\"U\",\"value\":0.002,\"unit\":\"m/s\"},{\"id\":\"rho0\",\"value\":998,\"unit\":\"kg/m^3\"},{\"id\":\"mu0\",\"value\":1.002,\"unit\":\"mPa*s\"}],\"geometry\":{\"dimension\":2,\"length_unit\":\"m\",\"features\":[{\"id\":\"r1\",\"operation\":\"rectangle\",\"parameters\":{\"size\":[0.22,0.041],\"pos\":[0,0]}},{\"id\":\"c1\",\"operation\":\"circle\",\"parameters\":{\"r\":0.005,\"pos\":[0.02,0.02]}},{\"id\":\"dif1\",\"operation\":\"difference\",\"inputs\":[\"r1\"],\"input_selections\":{\"input2\":[\"c1\"]}}],\"named_selections\":[{\"id\":\"fluid\",\"entity_dimension\":2,\"source_feature\":\"dif1\"},{\"id\":\"inlet\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0,\"xmax\":0,\"ymin\":0,\"ymax\":0.041}}},{\"id\":\"outlet\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0.22,\"xmax\":0.22,\"ymin\":0,\"ymax\":0.041}}},{\"id\":\"cylinder\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0.015,\"xmax\":0.025,\"ymin\":0.015,\"ymax\":0.025}}}]},\"materials\":[{\"id\":\"water\",\"selections\":[\"fluid\"],\"density\":\"rho0\",\"dynamic_viscosity\":\"mu0\",\"heat_capacity\":\"4180[J/(kg*K)]\",\"thermal_conductivity\":\"0.6[W/(m*K)]\"}],\"physics\":{\"interfaces\":[{\"id\":\"spf\",\"type\":\"spf\",\"selections\":[\"fluid\"]}],\"flow\":{\"physics\":\"spf\",\"direction_mode\":\"one_way\"}},\"conditions\":{\"boundaries\":[{\"id\":\"inl1\",\"type\":\"InletBoundary\",\"physics\":\"spf\",\"selection\":\"inlet\",\"values\":{\"BoundaryCondition\":\"Velocity\",\"U0in\":\"U\"}},{\"id\":\"out1\",\"type\":\"Outlet\",\"physics\":\"spf\",\"selection\":\"outlet\",\"values\":{\"p0\":\"0[Pa]\"}}]},\"engineering\":{\"quantities\":{\"density\":\"rho0\",\"dynamic_viscosity\":\"mu0\",\"velocity\":\"U\",\"length\":\"D\"},\"declared_dimensionless\":{\"Re\":19.94011976047904}},\"mesh\":{\"strategy\":\"physics_controlled\",\"global_size\":{\"preset\":5},\"build\":true},\"study\":{\"steps\":[{\"id\":\"stat\",\"type\":\"stationary\"}]}}",
+    "accepted": false
+  },
+  {
+    "task": "copper",
+    "arm": "json",
+    "model": "Qwen3.8-Flash-Next-Q8_0",
+    "elapsed": 11.426,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 1.743,
+        "tools": [],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "usage": {
+          "prompt_tokens": 805,
+          "completion_tokens": 289,
+          "total_tokens": 1094,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "end": 11.354
+      }
+    ],
+    "guide": "json",
+    "prompt_sha256": "f5c5938913ed835e911a270685880e66cdfcbd7341ce938163f5cbefd9b73c2e",
+    "calls": [],
+    "answer": "{\"case_id\":\"copper\",\"problem_type\":\"heat_transfer\",\"execution\":{\"mode\":\"build_only\",\"comsol_version\":\"6.3\"},\"parameters\":[{\"id\":\"L\",\"value\":0.1,\"unit\":\"m\"},{\"id\":\"H\",\"value\":0.002,\"unit\":\"m\"},{\"id\":\"q_hot\",\"value\":1000,\"unit\":\"W/m^2\"},{\"id\":\"T_cold\",\"value\":300,\"unit\":\"K\"}],\"geometry\":{\"dimension\":\"3D\",\"length_unit\":\"m\",\"features\":[{\"id\":\"plate\",\"operation\":\"Block\",\"parameters\":{\"size\":[0.1,0.1,0.002],\"pos\":[0,0,0],\"r\":[0,0,0]}}],\"named_selections\":[{\"id\":\"copper\",\"entity_dimension\":\"3\",\"source_feature\":\"plate\"},{\"id\":\"hot\",\"entity_dimension\":\"2\",\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0,\"xmax\":0.1,\"ymin\":0,\"ymax\":0.1,\"zmin\":0.002,\"zmax\":0.002}}},{\"id\":\"cold\",\"entity_dimension\":\"2\",\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0,\"xmax\":0.1,\"ymin\":0,\"ymax\":0.1,\"zmin\":0,\"zmax\":0}}}]},",
+    "accepted": false
+  },
+  {
+    "task": "duct",
+    "arm": "json",
+    "model": "Qwen3.8-Flash-Next-Q8_0",
+    "elapsed": 24.283,
+    "rc": 0,
+    "requests": [
+      {
+        "start": 1.797,
+        "tools": [],
+        "model": "Qwen3.8-Flash-Next-Q8_0",
+        "usage": {
+          "prompt_tokens": 946,
+          "completion_tokens": 873,
+          "total_tokens": 1819,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "end": 24.168
+      }
+    ],
+    "guide": "json",
+    "prompt_sha256": "50fa9a9cfa93519806ea27a32a5784582b3d7818d478bc68598cd01b5e433113",
+    "calls": [],
+    "answer": "{\"case_id\":\"duct\",\"problem_type\":\"conjugate_heat_transfer\",\"execution\":{\"mode\":\"build_only\",\"comsol_version\":\"6.3\"},\"parameters\":[{\"id\":\"L\",\"value\":0.1,\"unit\":\"m\"},{\"id\":\"H\",\"value\":0.005,\"unit\":\"m\"},{\"id\":\"t\",\"value\":0.002,\"unit\":\"m\"},{\"id\":\"U\",\"value\":0.02,\"unit\":\"m/s\"},{\"id\":\"T_in\",\"value\":293.15,\"unit\":\"K\"},{\"id\":\"T_wall\",\"value\":313.15,\"unit\":\"K\"}],\"geometry\":{\"dimension\":2,\"length_unit\":\"m\",\"features\":[{\"id\":\"rfluid\",\"operation\":\"Rectangle\",\"parameters\":{\"size\":[0.1,0.005],\"pos\":[0,0]}},{\"id\":\"rsolid\",\"operation\":\"Rectangle\",\"parameters\":{\"size\":[0.1,0.002],\"pos\":[0,-0.002]}}],\"named_selections\":[{\"id\":\"fluid\",\"entity_dimension\":2,\"source_feature\":\"rfluid\"},{\"id\":\"solid\",\"entity_dimension\":2,\"source_feature\":\"rsolid\"},{\"id\":\"inlet\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0,\"xmax\":0,\"ymin\":-0.002,\"ymax\":0.005}}},{\"id\":\"outlet\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0.1,\"xmax\":0.1,\"ymin\":-0.002,\"ymax\":0.005}}},{\"id\":\"heated_wall\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0,\"xmax\":0.1,\"ymin\":-0.002,\"ymax\":-0.002}}}]},\"materials\":[{\"id\":\"water\",\"selections\":[\"fluid\"],\"density\":\"998 kg/m^3\",\"dynamic_viscosity\":\"0.001002 Pa*s\",\"heat_capacity\":\"4180 J/(kg*K)\",\"thermal_conductivity\":\"0.6 W/(m*K)\"},{\"id\":\"copper\",\"selections\":[\"solid\"],\"density\":\"8960 kg/m^3\",\"dynamic_viscosity\":\"0 Pa*s\",\"heat_capacity\":\"385 J/(kg*K)\",\"thermal_conductivity\":\"400 W/(m*K)\"}],\"physics\":{\"interfaces\":[{\"id\":\"spf\",\"type\":\"LaminarFlow\",\"selections\":[\"fluid\"]},{\"id\":\"ht\",\"type\":\"HeatTransferInSolidsAndFluids\",\"selections\":[\"fluid\",\"solid\"]}],\"flow\":{\"physics\":\"spf\",\"direction_mode\":\"one_way\"},\"heat_transfer\":{\"physics\":\"ht\",\"fluid_domains\":[\"fluid\"]}},\"conditions\":{\"boundaries\":[{\"id\":\"inl1\",\"type\":\"Inlet\",\"physics\":\"spf\",\"selection\":\"inlet\",\"values\":{\"velocity\":[0.02,0]}},{\"id\":\"out1\",\"type\":\"Outlet\",\"physics\":\"spf\",\"selection\":\"outlet\",\"values\":{\"pressure\":\"0 Pa\"}},{\"id\":\"temp_in\",\"type\":\"TemperatureBoundary\",\"physics\":\"ht\",\"selection\":\"inlet\",\"values\":{\"temperature\":\"293.15 K\"}},{\"id\":\"temp_wall\",\"type\":\"TemperatureBoundary\",\"physics\":\"ht\",\"selection\":\"heated_wall\",\"values\":{\"temperature\":\"313.15 K\"}}]},\"couplings\":[{\"id\":\"nitf\",\"type\":\"NonIsothermalFlow\",\"source_physics\":\"spf\",\"target_physics\":\"ht\",\"mode\":\"two_way\",\"selections\":[\"fluid\"]}],\"engineering\":{\"quantities\":{\"density\":\"kg/m^3\",\"dynamic_viscosity\":\"Pa*s\",\"velocity\":\"m/s\",\"length\":\"m\"},\"declared_dimensionless\":{\"Re\":1992.016},\"heat_load_checks\":[{\"id\":\"check_wall\",\"boundary\":\"heated_wall\",\"selection\":\"heated_wall\",\"area\":0.0002,\"expected_power\":0,\"uniform_flux\":true}]},\"mesh\":{\"strategy\":\"physics_controlled\",\"global_size\":{\"preset\":5},\"build\":true},\"study\":{\"steps\":[{\"id\":\"stat\",\"type\":\"stationary\"}]}}",
+    "accepted": false
+  }
+]

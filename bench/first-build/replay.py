@@ -38,6 +38,9 @@ if __name__ == "__main__":
     data = json.loads((paired.ROOT.parent / "results" / "flow2.json").read_bytes())
     for row in data:
         replay(row)
+    for row in json.loads((paired.ROOT.parent / "results" / "astra63.json").read_bytes()):
+        replay(row)
+    print("Astra 6.3 replay passed, including the repeat control")
     for arm in ("legacy", "compact"):
         rows = [r for r in data if r["arm"] == arm]
         trials = [a for r in rows for a in r["attempts"]]

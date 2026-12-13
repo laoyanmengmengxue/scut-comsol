@@ -1,0 +1,300 @@
+[
+  {
+    "model": "gpt-6.3-astra",
+    "arm": "legacy",
+    "elapsed_s": 403.106,
+    "first_pass": 2,
+    "final_pass": 3,
+    "session_usage": {
+      "input_tokens": 144437,
+      "cached_input_tokens": 121856,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1845,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 146282
+    },
+    "brief_usage": {
+      "input_tokens": 22055,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 120,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 22175
+    },
+    "closing_usage": {
+      "input_tokens": 25208,
+      "cached_input_tokens": 25088,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 17,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 25225
+    },
+    "attempts": [
+      {
+        "task": "cylinder",
+        "attempt": 1,
+        "result": "accepted",
+        "elapsed_s": 370.4117,
+        "offline_ms": 7.54,
+        "usage": {
+          "input_tokens": 23376,
+          "cached_input_tokens": 23296,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 693,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 24069
+        },
+        "source_tokens": 650,
+        "tool_tokens": 1375,
+        "calls": 2,
+        "source": "{\"case_id\":\"cylinder\",\"problem_type\":\"flow\",\"execution\":{\"mode\":\"build_only\",\"comsol_version\":\"6.3\"},\"parameters\":[{\"id\":\"D\",\"value\":10,\"unit\":\"mm\"},{\"id\":\"U\",\"value\":0.002,\"unit\":\"m/s\"},{\"id\":\"rho0\",\"value\":998,\"unit\":\"kg/m^3\"},{\"id\":\"mu0\",\"value\":1.002,\"unit\":\"mPa*s\"}],\"geometry\":{\"dimension\":2,\"length_unit\":\"m\",\"features\":[{\"id\":\"r1\",\"operation\":\"Rectangle\",\"parameters\":{\"size\":[0.22,0.041],\"pos\":[0,0]}},{\"id\":\"c1\",\"operation\":\"Circle\",\"parameters\":{\"r\":\"D/2\",\"pos\":[0.02,0.02]}},{\"id\":\"dif1\",\"operation\":\"Difference\",\"parameters\":{},\"depends_on\":[\"r1\",\"c1\"],\"inputs\":[\"r1\"],\"input_selections\":{\"input2\":[\"c1\"]}}],\"named_selections\":[{\"id\":\"fluid\",\"entity_dimension\":2,\"source_feature\":\"dif1\"},{\"id\":\"inlet\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":-0.000001,\"xmax\":0.000001,\"ymin\":-0.000001,\"ymax\":0.041001}}},{\"id\":\"outlet\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0.219999,\"xmax\":0.220001,\"ymin\":-0.000001,\"ymax\":0.041001}}},{\"id\":\"cylinder\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0.014999,\"xmax\":0.025001,\"ymin\":0.014999,\"ymax\":0.025001}}}]},\"materials\":[{\"id\":\"water\",\"selections\":[\"fluid\"],\"density\":\"rho0\",\"dynamic_viscosity\":\"mu0\"}],\"physics\":{\"interfaces\":[{\"id\":\"spf\",\"type\":\"LaminarFlow\",\"selections\":[\"fluid\"]}],\"flow\":{\"physics\":\"spf\",\"direction_mode\":\"one_way\"}},\"conditions\":{\"boundaries\":[{\"id\":\"inl1\",\"type\":\"InletBoundary\",\"physics\":\"spf\",\"selection\":\"inlet\",\"values\":{\"BoundaryCondition\":\"Velocity\",\"U0in\":\"U\"}},{\"id\":\"out1\",\"type\":\"Outlet\",\"physics\":\"spf\",\"selection\":\"outlet\",\"values\":{\"p0\":\"0[Pa]\"}}]},\"engineering\":{\"quantities\":{\"density\":\"rho0\",\"dynamic_viscosity\":\"mu0\",\"velocity\":\"U\",\"length\":\"D\"},\"declared_dimensionless\":{\"Re\":19.920159680638722}},\"mesh\":{\"strategy\":\"physics_controlled\",\"global_size\":{\"preset\":5},\"build\":true},\"study\":{\"steps\":[{\"id\":\"stat\",\"type\":\"stationary\"}]}}",
+        "sha256": "3b3292b01424224e5d9b50c1229ec1528a94d29cb6e7fac4c245c7ab2991e1d0"
+      },
+      {
+        "task": "copper",
+        "attempt": 1,
+        "result": "accepted",
+        "elapsed_s": 13.1024,
+        "offline_ms": 7.729,
+        "usage": {
+          "input_tokens": 24098,
+          "cached_input_tokens": 23936,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 430,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 24528
+        },
+        "source_tokens": 575,
+        "tool_tokens": 1078,
+        "calls": 2,
+        "source": "{\"case_id\":\"copper\",\"problem_type\":\"heat_transfer\",\"execution\":{\"mode\":\"build_only\",\"comsol_version\":\"6.3\"},\"parameters\":[{\"id\":\"L\",\"value\":0.1,\"unit\":\"m\"},{\"id\":\"H\",\"value\":0.002,\"unit\":\"m\"},{\"id\":\"q_hot\",\"value\":1000,\"unit\":\"W/m^2\"},{\"id\":\"T_cold\",\"value\":300,\"unit\":\"K\"}],\"geometry\":{\"dimension\":3,\"length_unit\":\"m\",\"features\":[{\"id\":\"plate\",\"operation\":\"Block\",\"parameters\":{\"size\":[\"L\",\"L\",\"H\"],\"pos\":[0,0,0]}}],\"named_selections\":[{\"id\":\"copper\",\"entity_dimension\":3,\"source_feature\":\"plate\"},{\"id\":\"hot\",\"entity_dimension\":2,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":-0.000001,\"xmax\":0.100001,\"ymin\":-0.000001,\"ymax\":0.100001,\"zmin\":0.001999,\"zmax\":0.002001}}},{\"id\":\"cold\",\"entity_dimension\":2,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":-0.000001,\"xmax\":0.100001,\"ymin\":-0.000001,\"ymax\":0.100001,\"zmin\":-0.000001,\"zmax\":0.000001}}}]},\"materials\":[{\"id\":\"copper\",\"selections\":[\"copper\"],\"density\":\"8960[kg/m^3]\",\"thermal_conductivity\":\"400[W/(m*K)]\",\"heat_capacity\":\"385[J/(kg*K)]\"}],\"physics\":{\"interfaces\":[{\"id\":\"ht\",\"type\":\"HeatTransferInSolidsAndFluids\",\"selections\":[\"copper\"]}],\"heat_transfer\":{\"physics\":\"ht\",\"fluid_domains\":[]}},\"conditions\":{\"boundaries\":[{\"id\":\"hf1\",\"type\":\"HeatFluxBoundary\",\"physics\":\"ht\",\"selection\":\"hot\",\"values\":{\"q0_input\":\"q_hot\"}},{\"id\":\"temp1\",\"type\":\"TemperatureBoundary\",\"physics\":\"ht\",\"selection\":\"cold\",\"values\":{\"T0\":\"T_cold\"}}]},\"engineering\":{\"heat_load_checks\":[{\"id\":\"heat_load\",\"boundary\":\"hf1\",\"selection\":\"hot\",\"area\":\"0.01[m^2]\",\"expected_power\":\"10[W]\",\"uniform_flux\":true}]},\"mesh\":{\"strategy\":\"physics_controlled\",\"global_size\":{\"preset\":5},\"build\":true},\"study\":{\"steps\":[{\"id\":\"stat\",\"type\":\"stationary\"}]}}",
+        "sha256": "7b1843138b9e75343716f5e8caa0a20677176ef4a809c26c734497616a15e75a"
+      },
+      {
+        "task": "duct",
+        "attempt": 1,
+        "result": "physics.flow.direction_mode: 方向模式未识别。",
+        "elapsed_s": 15.3815,
+        "offline_ms": 0.235,
+        "usage": {
+          "input_tokens": 24557,
+          "cached_input_tokens": 24448,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 548,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 25105
+        },
+        "source_tokens": 821,
+        "tool_tokens": 832,
+        "calls": 1,
+        "source": "{\"case_id\":\"duct\",\"problem_type\":\"conjugate_heat_transfer\",\"execution\":{\"mode\":\"build_only\",\"comsol_version\":\"6.3\"},\"parameters\":[{\"id\":\"L\",\"value\":0.1,\"unit\":\"m\"},{\"id\":\"H\",\"value\":0.005,\"unit\":\"m\"},{\"id\":\"t\",\"value\":0.002,\"unit\":\"m\"},{\"id\":\"U\",\"value\":0.02,\"unit\":\"m/s\"},{\"id\":\"T_in\",\"value\":293.15,\"unit\":\"K\"},{\"id\":\"T_wall\",\"value\":313.15,\"unit\":\"K\"}],\"geometry\":{\"dimension\":2,\"length_unit\":\"m\",\"features\":[{\"id\":\"rfluid\",\"operation\":\"Rectangle\",\"parameters\":{\"size\":[\"L\",\"H\"],\"pos\":[0,0]}},{\"id\":\"rsolid\",\"operation\":\"Rectangle\",\"parameters\":{\"size\":[\"L\",\"t\"],\"pos\":[0,\"-t\"]}}],\"named_selections\":[{\"id\":\"fluid\",\"entity_dimension\":2,\"source_feature\":\"rfluid\"},{\"id\":\"solid\",\"entity_dimension\":2,\"source_feature\":\"rsolid\"},{\"id\":\"inlet\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":-0.000001,\"xmax\":0.000001,\"ymin\":-0.000001,\"ymax\":0.005001}}},{\"id\":\"outlet\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0.099999,\"xmax\":0.100001,\"ymin\":-0.000001,\"ymax\":0.005001}}},{\"id\":\"heated_wall\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":-0.000001,\"xmax\":0.100001,\"ymin\":-0.002001,\"ymax\":-0.001999}}}]},\"materials\":[{\"id\":\"water\",\"selections\":[\"fluid\"],\"density\":\"998[kg/m^3]\",\"dynamic_viscosity\":\"0.001002[Pa*s]\",\"heat_capacity\":\"4180[J/(kg*K)]\",\"thermal_conductivity\":\"0.6[W/(m*K)]\"},{\"id\":\"copper\",\"selections\":[\"solid\"],\"density\":\"8960[kg/m^3]\",\"thermal_conductivity\":\"400[W/(m*K)]\",\"heat_capacity\":\"385[J/(kg*K)]\"}],\"physics\":{\"interfaces\":[{\"id\":\"spf\",\"type\":\"LaminarFlow\",\"selections\":[\"fluid\"]},{\"id\":\"ht\",\"type\":\"HeatTransferInSolidsAndFluids\",\"selections\":[\"fluid\",\"solid\"]}],\"flow\":{\"physics\":\"spf\",\"direction_mode\":\"two_way\"},\"heat_transfer\":{\"physics\":\"ht\",\"fluid_domains\":[\"fluid\"]}},\"conditions\":{\"boundaries\":[{\"id\":\"inl1\",\"type\":\"InletBoundary\",\"physics\":\"spf\",\"selection\":\"inlet\",\"values\":{\"BoundaryCondition\":\"Velocity\",\"U0in\":\"U\"}},{\"id\":\"out1\",\"type\":\"Outlet\",\"physics\":\"spf\",\"selection\":\"outlet\",\"values\":{\"p0\":\"0[Pa]\"}},{\"id\":\"temp_in\",\"type\":\"TemperatureBoundary\",\"physics\":\"ht\",\"selection\":\"inlet\",\"values\":{\"T0\":\"T_in\"}},{\"id\":\"temp_wall\",\"type\":\"TemperatureBoundary\",\"physics\":\"ht\",\"selection\":\"heated_wall\",\"values\":{\"T0\":\"T_wall\"}}]},\"couplings\":[{\"id\":\"nitf\",\"type\":\"NonIsothermalFlow\",\"source_physics\":\"spf\",\"target_physics\":\"ht\",\"mode\":\"two_way\",\"selections\":[\"fluid\"]}],\"mesh\":{\"strategy\":\"physics_controlled\",\"global_size\":{\"preset\":5},\"build\":true},\"study\":{\"steps\":[{\"id\":\"stat\",\"type\":\"stationary\"}]}}"
+      },
+      {
+        "task": "duct",
+        "attempt": 2,
+        "result": "accepted",
+        "elapsed_s": 4.2101,
+        "offline_ms": 7.564,
+        "usage": {
+          "input_tokens": 25143,
+          "cached_input_tokens": 25088,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 37,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 25180
+        },
+        "source_tokens": 821,
+        "tool_tokens": 1266,
+        "calls": 2,
+        "source": "{\"case_id\":\"duct\",\"problem_type\":\"conjugate_heat_transfer\",\"execution\":{\"mode\":\"build_only\",\"comsol_version\":\"6.3\"},\"parameters\":[{\"id\":\"L\",\"value\":0.1,\"unit\":\"m\"},{\"id\":\"H\",\"value\":0.005,\"unit\":\"m\"},{\"id\":\"t\",\"value\":0.002,\"unit\":\"m\"},{\"id\":\"U\",\"value\":0.02,\"unit\":\"m/s\"},{\"id\":\"T_in\",\"value\":293.15,\"unit\":\"K\"},{\"id\":\"T_wall\",\"value\":313.15,\"unit\":\"K\"}],\"geometry\":{\"dimension\":2,\"length_unit\":\"m\",\"features\":[{\"id\":\"rfluid\",\"operation\":\"Rectangle\",\"parameters\":{\"size\":[\"L\",\"H\"],\"pos\":[0,0]}},{\"id\":\"rsolid\",\"operation\":\"Rectangle\",\"parameters\":{\"size\":[\"L\",\"t\"],\"pos\":[0,\"-t\"]}}],\"named_selections\":[{\"id\":\"fluid\",\"entity_dimension\":2,\"source_feature\":\"rfluid\"},{\"id\":\"solid\",\"entity_dimension\":2,\"source_feature\":\"rsolid\"},{\"id\":\"inlet\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":-0.000001,\"xmax\":0.000001,\"ymin\":-0.000001,\"ymax\":0.005001}}},{\"id\":\"outlet\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0.099999,\"xmax\":0.100001,\"ymin\":-0.000001,\"ymax\":0.005001}}},{\"id\":\"heated_wall\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":-0.000001,\"xmax\":0.100001,\"ymin\":-0.002001,\"ymax\":-0.001999}}}]},\"materials\":[{\"id\":\"water\",\"selections\":[\"fluid\"],\"density\":\"998[kg/m^3]\",\"dynamic_viscosity\":\"0.001002[Pa*s]\",\"heat_capacity\":\"4180[J/(kg*K)]\",\"thermal_conductivity\":\"0.6[W/(m*K)]\"},{\"id\":\"copper\",\"selections\":[\"solid\"],\"density\":\"8960[kg/m^3]\",\"thermal_conductivity\":\"400[W/(m*K)]\",\"heat_capacity\":\"385[J/(kg*K)]\"}],\"physics\":{\"interfaces\":[{\"id\":\"spf\",\"type\":\"LaminarFlow\",\"selections\":[\"fluid\"]},{\"id\":\"ht\",\"type\":\"HeatTransferInSolidsAndFluids\",\"selections\":[\"fluid\",\"solid\"]}],\"flow\":{\"physics\":\"spf\",\"direction_mode\":\"one_way\"},\"heat_transfer\":{\"physics\":\"ht\",\"fluid_domains\":[\"fluid\"]}},\"conditions\":{\"boundaries\":[{\"id\":\"inl1\",\"type\":\"InletBoundary\",\"physics\":\"spf\",\"selection\":\"inlet\",\"values\":{\"BoundaryCondition\":\"Velocity\",\"U0in\":\"U\"}},{\"id\":\"out1\",\"type\":\"Outlet\",\"physics\":\"spf\",\"selection\":\"outlet\",\"values\":{\"p0\":\"0[Pa]\"}},{\"id\":\"temp_in\",\"type\":\"TemperatureBoundary\",\"physics\":\"ht\",\"selection\":\"inlet\",\"values\":{\"T0\":\"T_in\"}},{\"id\":\"temp_wall\",\"type\":\"TemperatureBoundary\",\"physics\":\"ht\",\"selection\":\"heated_wall\",\"values\":{\"T0\":\"T_wall\"}}]},\"couplings\":[{\"id\":\"nitf\",\"type\":\"NonIsothermalFlow\",\"source_physics\":\"spf\",\"target_physics\":\"ht\",\"mode\":\"two_way\",\"selections\":[\"fluid\"]}],\"mesh\":{\"strategy\":\"physics_controlled\",\"global_size\":{\"preset\":5},\"build\":true},\"study\":{\"steps\":[{\"id\":\"stat\",\"type\":\"stationary\"}]}}",
+        "sha256": "798c26b63a130b8fb66dc78d723b51edbc005987855cef6d66474d3b60351fba"
+      }
+    ]
+  },
+  {
+    "model": "gpt-6.3-astra",
+    "arm": "compact",
+    "elapsed_s": 21.947,
+    "first_pass": 3,
+    "final_pass": 3,
+    "session_usage": {
+      "input_tokens": 117181,
+      "cached_input_tokens": 113664,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 654,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 117835
+    },
+    "brief_usage": {
+      "input_tokens": 22055,
+      "cached_input_tokens": 20096,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 110,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 22165
+    },
+    "closing_usage": {
+      "input_tokens": 24070,
+      "cached_input_tokens": 23936,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 24090
+    },
+    "attempts": [
+      {
+        "task": "cylinder",
+        "attempt": 1,
+        "result": "accepted",
+        "elapsed_s": 8.0196,
+        "offline_ms": 9.948,
+        "usage": {
+          "input_tokens": 23460,
+          "cached_input_tokens": 22144,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 241,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 23701
+        },
+        "source_tokens": 131,
+        "tool_tokens": 309,
+        "calls": 1,
+        "source": "flow 2 cylinder\nparam D=10[mm] U=0.002[m/s] rho0=998[kg/m^3] mu0=1.002[mPa*s]\nrect r1 fluid 220[mm] 41[mm]\nhole c1 dif1 fluid cylinder D 20[mm] 20[mm]\nfluid water fluid rho0 mu0\nlaminar fluid\ninlet inl1 inlet fluid.left U\noutlet out1 outlet fluid.right 0[Pa]\nre D\nmesh 5\nsteady",
+        "sha256": "3934814b3f3dc7b7f364442469c8acbe8b1652412b4fe4b2f0c24d549365edaf"
+      },
+      {
+        "task": "copper",
+        "attempt": 1,
+        "result": "accepted",
+        "elapsed_s": 5.6869,
+        "offline_ms": 11.003,
+        "usage": {
+          "input_tokens": 23730,
+          "cached_input_tokens": 23680,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 107,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 23837
+        },
+        "source_tokens": 98,
+        "tool_tokens": 252,
+        "calls": 1,
+        "source": "flow 2 copper\nparam L=0.1[m] H=0.002[m] q_hot=1000[W/m^2] T_cold=300[K]\nblock plate copper L L H\nsolid mat1 copper 8960 385 400\nheat\nflux hf1 hot copper.top q_hot 10\ntemp temp1 cold copper.bottom T_cold\nmesh 5\nsteady",
+        "sha256": "597ec398cbfe8294725dc8ae8438414f6262de6d3c6e5ceba8b63a16488222ed"
+      },
+      {
+        "task": "duct",
+        "attempt": 1,
+        "result": "accepted",
+        "elapsed_s": 8.2399,
+        "offline_ms": 8.807,
+        "usage": {
+          "input_tokens": 23866,
+          "cached_input_tokens": 23808,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 176,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 24042
+        },
+        "source_tokens": 183,
+        "tool_tokens": 331,
+        "calls": 1,
+        "source": "flow 2 duct\nparam L=0.1[m] H=0.005[m] t=0.002[m] U=0.02[m/s] T_in=293.15[K] T_wall=313.15[K]\nrect rfluid fluid L H\nrect rsolid solid L t 0 -t\nfluid water fluid 998 0.001002 4180 0.6\nsolid copper solid 8960 385 400\nlaminar fluid\nheat\ncouple two_way\ninlet inl1 inlet fluid.left U\noutlet out1 outlet fluid.right 0[Pa]\ntemp temp_in inlet fluid.left T_in\ntemp temp_wall heated_wall solid.bottom T_wall\nmesh 5\nsteady",
+        "sha256": "34ecdda109b3bebe6f77ff8c1cef9a415242ad1792c166a44f4eb810a05dfa88"
+      }
+    ]
+  },
+  {
+    "model": "gpt-6.3-astra",
+    "arm": "legacy",
+    "elapsed_s": 66.952,
+    "first_pass": 3,
+    "final_pass": 3,
+    "session_usage": {
+      "input_tokens": 120411,
+      "cached_input_tokens": 116736,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2361,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 122772
+    },
+    "brief_usage": {
+      "input_tokens": 22056,
+      "cached_input_tokens": 20096,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 112,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 22168
+    },
+    "closing_usage": {
+      "input_tokens": 25855,
+      "cached_input_tokens": 25728,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 20,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 25875
+    },
+    "attempts": [
+      {
+        "task": "cylinder",
+        "attempt": 1,
+        "result": "accepted",
+        "elapsed_s": 18.87,
+        "offline_ms": 7.871,
+        "usage": {
+          "input_tokens": 23440,
+          "cached_input_tokens": 22144,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 686,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 24126
+        },
+        "source_tokens": 639,
+        "tool_tokens": 1342,
+        "calls": 2,
+        "source": "{\"case_id\":\"cylinder\",\"problem_type\":\"flow\",\"execution\":{\"mode\":\"build_only\",\"comsol_version\":\"6.3\"},\"parameters\":[{\"id\":\"D\",\"value\":10,\"unit\":\"mm\"},{\"id\":\"U\",\"value\":0.002,\"unit\":\"m/s\"},{\"id\":\"rho0\",\"value\":998,\"unit\":\"kg/m^3\"},{\"id\":\"mu0\",\"value\":1.002,\"unit\":\"mPa*s\"}],\"geometry\":{\"dimension\":2,\"length_unit\":\"m\",\"features\":[{\"id\":\"r1\",\"operation\":\"Rectangle\",\"parameters\":{\"size\":[0.22,0.041],\"pos\":[0,0]}},{\"id\":\"c1\",\"operation\":\"Circle\",\"parameters\":{\"r\":\"D/2\",\"pos\":[0.02,0.02]}},{\"id\":\"dif1\",\"operation\":\"Difference\",\"depends_on\":[\"r1\",\"c1\"],\"inputs\":[\"r1\"],\"input_selections\":{\"input2\":[\"c1\"]}}],\"named_selections\":[{\"id\":\"fluid\",\"entity_dimension\":2,\"source_feature\":\"dif1\"},{\"id\":\"inlet\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":-0.000001,\"xmax\":0.000001,\"ymin\":-0.000001,\"ymax\":0.041001}}},{\"id\":\"outlet\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0.219999,\"xmax\":0.220001,\"ymin\":-0.000001,\"ymax\":0.041001}}},{\"id\":\"cylinder\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0.014999,\"xmax\":0.025001,\"ymin\":0.014999,\"ymax\":0.025001}}}]},\"materials\":[{\"id\":\"water\",\"selections\":[\"fluid\"],\"density\":\"rho0\",\"dynamic_viscosity\":\"mu0\"}],\"physics\":{\"interfaces\":[{\"id\":\"spf\",\"type\":\"LaminarFlow\",\"selections\":[\"fluid\"]}],\"flow\":{\"physics\":\"spf\",\"direction_mode\":\"one_way\"}},\"conditions\":{\"boundaries\":[{\"id\":\"inl1\",\"type\":\"InletBoundary\",\"physics\":\"spf\",\"selection\":\"inlet\",\"values\":{\"BoundaryCondition\":\"Velocity\",\"U0in\":\"U\"}},{\"id\":\"out1\",\"type\":\"Outlet\",\"physics\":\"spf\",\"selection\":\"outlet\",\"values\":{\"p0\":\"0[Pa]\"}}]},\"engineering\":{\"quantities\":{\"density\":\"rho0\",\"dynamic_viscosity\":\"mu0\",\"velocity\":\"U\",\"length\":\"D\"},\"declared_dimensionless\":{\"Re\":19.92015968}},\"mesh\":{\"strategy\":\"physics_controlled\",\"global_size\":{\"preset\":5},\"build\":true},\"study\":{\"steps\":[{\"id\":\"stat\",\"type\":\"stationary\"}]}}",
+        "sha256": "6c799f389f1375001eb561b597ee4acf3b406441e974db3ad4c21a2c1e28cf77"
+      },
+      {
+        "task": "copper",
+        "attempt": 1,
+        "result": "accepted",
+        "elapsed_s": 21.4705,
+        "offline_ms": 10.96,
+        "usage": {
+          "input_tokens": 24187,
+          "cached_input_tokens": 24064,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 624,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 24811
+        },
+        "source_tokens": 573,
+        "tool_tokens": 1052,
+        "calls": 2,
+        "source": "{\"case_id\":\"copper\",\"problem_type\":\"heat_transfer\",\"execution\":{\"mode\":\"build_only\",\"comsol_version\":\"6.3\"},\"parameters\":[{\"id\":\"L\",\"value\":0.1,\"unit\":\"m\"},{\"id\":\"H\",\"value\":0.002,\"unit\":\"m\"},{\"id\":\"q_hot\",\"value\":1000,\"unit\":\"W/m^2\"},{\"id\":\"T_cold\",\"value\":300,\"unit\":\"K\"}],\"geometry\":{\"dimension\":3,\"length_unit\":\"m\",\"features\":[{\"id\":\"plate\",\"operation\":\"Block\",\"parameters\":{\"size\":[\"L\",\"L\",\"H\"],\"pos\":[0,0,0]}}],\"named_selections\":[{\"id\":\"copper\",\"entity_dimension\":3,\"source_feature\":\"plate\"},{\"id\":\"hot\",\"entity_dimension\":2,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":-0.000001,\"xmax\":0.100001,\"ymin\":-0.000001,\"ymax\":0.100001,\"zmin\":0.001999,\"zmax\":0.002001}}},{\"id\":\"cold\",\"entity_dimension\":2,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":-0.000001,\"xmax\":0.100001,\"ymin\":-0.000001,\"ymax\":0.100001,\"zmin\":-0.000001,\"zmax\":0.000001}}}]},\"materials\":[{\"id\":\"cu\",\"selections\":[\"copper\"],\"density\":\"8960[kg/m^3]\",\"heat_capacity\":\"385[J/(kg*K)]\",\"thermal_conductivity\":\"400[W/(m*K)]\"}],\"physics\":{\"interfaces\":[{\"id\":\"ht\",\"type\":\"HeatTransferInSolidsAndFluids\",\"selections\":[\"copper\"]}],\"heat_transfer\":{\"physics\":\"ht\",\"fluid_domains\":[]}},\"conditions\":{\"boundaries\":[{\"id\":\"hf1\",\"type\":\"HeatFluxBoundary\",\"physics\":\"ht\",\"selection\":\"hot\",\"values\":{\"q0_input\":\"q_hot\"}},{\"id\":\"temp1\",\"type\":\"TemperatureBoundary\",\"physics\":\"ht\",\"selection\":\"cold\",\"values\":{\"T0\":\"T_cold\"}}]},\"engineering\":{\"heat_load_checks\":[{\"id\":\"power\",\"boundary\":\"hf1\",\"selection\":\"hot\",\"area\":\"0.01[m^2]\",\"expected_power\":\"10[W]\",\"uniform_flux\":true}]},\"mesh\":{\"strategy\":\"physics_controlled\",\"global_size\":{\"preset\":5},\"build\":true},\"study\":{\"steps\":[{\"id\":\"stat\",\"type\":\"stationary\"}]}}",
+        "sha256": "8c564f036f4023e1d9daa325324c90b6495531ef938cdfe5c6dcca1b9d0dad3a"
+      },
+      {
+        "task": "duct",
+        "attempt": 1,
+        "result": "accepted",
+        "elapsed_s": 26.6112,
+        "offline_ms": 9.897,
+        "usage": {
+          "input_tokens": 24873,
+          "cached_input_tokens": 24704,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 919,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 25792
+        },
+        "source_tokens": 883,
+        "tool_tokens": 1605,
+        "calls": 2,
+        "source": "{\"case_id\":\"duct\",\"problem_type\":\"conjugate_heat_transfer\",\"execution\":{\"mode\":\"build_only\",\"comsol_version\":\"6.3\"},\"parameters\":[{\"id\":\"L\",\"value\":0.1,\"unit\":\"m\"},{\"id\":\"H\",\"value\":0.005,\"unit\":\"m\"},{\"id\":\"t\",\"value\":0.002,\"unit\":\"m\"},{\"id\":\"U\",\"value\":0.02,\"unit\":\"m/s\"},{\"id\":\"T_in\",\"value\":293.15,\"unit\":\"K\"},{\"id\":\"T_wall\",\"value\":313.15,\"unit\":\"K\"}],\"geometry\":{\"dimension\":2,\"length_unit\":\"m\",\"features\":[{\"id\":\"rfluid\",\"operation\":\"Rectangle\",\"parameters\":{\"size\":[\"L\",\"H\"],\"pos\":[0,0]}},{\"id\":\"rsolid\",\"operation\":\"Rectangle\",\"parameters\":{\"size\":[\"L\",\"t\"],\"pos\":[\"0\",\"-t\"]}}],\"named_selections\":[{\"id\":\"fluid\",\"entity_dimension\":2,\"source_feature\":\"rfluid\"},{\"id\":\"solid\",\"entity_dimension\":2,\"source_feature\":\"rsolid\"},{\"id\":\"inlet\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":-0.000001,\"xmax\":0.000001,\"ymin\":-0.000001,\"ymax\":0.005001}}},{\"id\":\"outlet\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":0.099999,\"xmax\":0.100001,\"ymin\":-0.000001,\"ymax\":0.005001}}},{\"id\":\"heated_wall\",\"entity_dimension\":1,\"criteria\":{\"type\":\"Box\",\"properties\":{\"condition\":\"inside\",\"xmin\":-0.000001,\"xmax\":0.100001,\"ymin\":-0.002001,\"ymax\":-0.001999}}}]},\"materials\":[{\"id\":\"water\",\"selections\":[\"fluid\"],\"density\":\"998[kg/m^3]\",\"dynamic_viscosity\":\"0.001002[Pa*s]\",\"heat_capacity\":\"4180[J/(kg*K)]\",\"thermal_conductivity\":\"0.6[W/(m*K)]\"},{\"id\":\"copper\",\"selections\":[\"solid\"],\"density\":\"8960[kg/m^3]\",\"heat_capacity\":\"385[J/(kg*K)]\",\"thermal_conductivity\":\"400[W/(m*K)]\"}],\"physics\":{\"interfaces\":[{\"id\":\"spf\",\"type\":\"LaminarFlow\",\"selections\":[\"fluid\"]},{\"id\":\"ht\",\"type\":\"HeatTransferInSolidsAndFluids\",\"selections\":[\"fluid\",\"solid\"]}],\"flow\":{\"physics\":\"spf\",\"direction_mode\":\"one_way\"},\"heat_transfer\":{\"physics\":\"ht\",\"fluid_domains\":[\"fluid\"]}},\"conditions\":{\"boundaries\":[{\"id\":\"inl1\",\"type\":\"InletBoundary\",\"physics\":\"spf\",\"selection\":\"inlet\",\"values\":{\"BoundaryCondition\":\"Velocity\",\"U0in\":\"U\"}},{\"id\":\"out1\",\"type\":\"Outlet\",\"physics\":\"spf\",\"selection\":\"outlet\",\"values\":{\"p0\":\"0[Pa]\"}},{\"id\":\"temp_in\",\"type\":\"TemperatureBoundary\",\"physics\":\"ht\",\"selection\":\"inlet\",\"values\":{\"T0\":\"T_in\"}},{\"id\":\"temp_wall\",\"type\":\"TemperatureBoundary\",\"physics\":\"ht\",\"selection\":\"heated_wall\",\"values\":{\"T0\":\"T_wall\"}}]},\"couplings\":[{\"id\":\"nitf\",\"type\":\"NonIsothermalFlow\",\"source_physics\":\"spf\",\"target_physics\":\"ht\",\"mode\":\"two_way\",\"selections\":[\"fluid\"]}],\"engineering\":{\"quantities\":{\"density\":\"998[kg/m^3]\",\"dynamic_viscosity\":\"0.001002[Pa*s]\",\"velocity\":\"U\",\"length\":\"H\"},\"declared_dimensionless\":{\"Re\":99.6007984}},\"mesh\":{\"strategy\":\"physics_controlled\",\"global_size\":{\"preset\":5},\"build\":true},\"study\":{\"steps\":[{\"id\":\"stat\",\"type\":\"stationary\"}]}}",
+        "sha256": "b38726c9ef755d4948d035f53559e29c24986fc4f36622a8fa9af79d41c74461"
+      }
+    ]
+  }
+]
