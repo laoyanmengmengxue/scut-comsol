@@ -1,0 +1,98 @@
+{
+  "case": {
+    "case_id": "copper",
+    "problem_type": "heat_transfer",
+    "execution": {
+      "mode": "build_only"
+    },
+    "parameters": [
+      {
+        "id": "L",
+        "value": 0.1,
+        "unit": "m"
+      },
+      {
+        "id": "H",
+        "value": 0.002,
+        "unit": "m"
+      },
+      {
+        "id": "q_hot",
+        "value": 1000,
+        "unit": "W/m^2"
+      },
+      {
+        "id": "T_cold",
+        "value": 300,
+        "unit": "K"
+      }
+    ],
+    "geometry": {
+      "dimension": 3,
+      "features": [
+        {
+          "id": "plate",
+          "operation": "Block"
+        }
+      ],
+      "named_selections": [
+        {
+          "id": "copper"
+        },
+        {
+          "id": "hot"
+        },
+        {
+          "id": "cold"
+        }
+      ]
+    },
+    "physics": {
+      "interfaces": [
+        {
+          "id": "ht",
+          "type": "HeatTransferInSolidsAndFluids"
+        }
+      ]
+    },
+    "conditions": {
+      "boundaries": [
+        {
+          "id": "hf1",
+          "physics": "ht",
+          "selection": "hot",
+          "values": {
+            "q0_input": "q_hot"
+          }
+        },
+        {
+          "id": "temp1",
+          "physics": "ht",
+          "selection": "cold",
+          "values": {
+            "T0": "T_cold"
+          }
+        }
+      ]
+    },
+    "study": {
+      "steps": [
+        {
+          "id": "stat",
+          "type": "stationary"
+        }
+      ]
+    },
+    "mesh": {
+      "strategy": "physics_controlled",
+      "build": true
+    }
+  },
+  "faces": {
+    "hot": "copper.top",
+    "cold": "copper.bottom"
+  },
+  "power_W": {
+    "hf1": 10
+  }
+}

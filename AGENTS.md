@@ -7,4 +7,6 @@ Use the requested delivery target to decide where to stop. Start with the exampl
 3. Read the return status. Resolve pending engineering checks and stale revisions before exporting. Report what the resulting artifact establishes.
 4. Export `input` for an input package and `mph` for an unsolved model. Use `solved_mph` when the user requests a solve and the native server is enabled for it.
 
+For a rejected Flow 2 draft use the returned repair ID and line with `flow 2 patch DRAFT` followed by the numbered replacement. Use `inspect(query=..., stage="repair")` for targeted guidance when a local index is configured. See [staged repairs](docs/reference/repair.md).
+
 For repository changes, run `python -m unittest discover -s tests` and the optional MCP smoke command in the contributing guide. Record measured data with a case revision and provenance before updating comparisons.

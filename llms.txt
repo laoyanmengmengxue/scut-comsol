@@ -4,6 +4,8 @@
 
 ## Integration
 
+- [Staged repairs and knowledge retrieval](docs/reference/repair.md)
+
 - [Agent guide](AGENTS.md)
 - [CLI and MCP setup](docs/agent-setup.md)
 - [Engineering controls and bounded context](docs/reference/controls.md)

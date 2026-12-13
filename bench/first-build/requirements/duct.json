@@ -1,0 +1,156 @@
+{
+  "case": {
+    "case_id": "duct",
+    "problem_type": "conjugate_heat_transfer",
+    "execution": {
+      "mode": "build_only"
+    },
+    "parameters": [
+      {
+        "id": "L",
+        "value": 0.1,
+        "unit": "m"
+      },
+      {
+        "id": "H",
+        "value": 0.005,
+        "unit": "m"
+      },
+      {
+        "id": "t",
+        "value": 0.002,
+        "unit": "m"
+      },
+      {
+        "id": "U",
+        "value": 0.02,
+        "unit": "m/s"
+      },
+      {
+        "id": "T_in",
+        "value": 293.15,
+        "unit": "K"
+      },
+      {
+        "id": "T_wall",
+        "value": 313.15,
+        "unit": "K"
+      }
+    ],
+    "geometry": {
+      "dimension": 2,
+      "features": [
+        {
+          "id": "rfluid",
+          "operation": "Rectangle"
+        },
+        {
+          "id": "rsolid",
+          "operation": "Rectangle"
+        }
+      ],
+      "named_selections": [
+        {
+          "id": "fluid"
+        },
+        {
+          "id": "solid"
+        },
+        {
+          "id": "inlet"
+        },
+        {
+          "id": "outlet"
+        },
+        {
+          "id": "heated_wall"
+        }
+      ]
+    },
+    "physics": {
+      "interfaces": [
+        {
+          "id": "spf",
+          "type": "LaminarFlow"
+        },
+        {
+          "id": "ht",
+          "type": "HeatTransferInSolidsAndFluids"
+        }
+      ]
+    },
+    "conditions": {
+      "boundaries": [
+        {
+          "id": "inl1",
+          "physics": "spf",
+          "selection": "inlet",
+          "values": {
+            "U0in": "U"
+          }
+        },
+        {
+          "id": "out1",
+          "physics": "spf",
+          "selection": "outlet",
+          "values": {
+            "p0": "0[Pa]"
+          }
+        },
+        {
+          "id": "temp_in",
+          "physics": "ht",
+          "selection": "inlet",
+          "values": {
+            "T0": "T_in"
+          }
+        },
+        {
+          "id": "temp_wall",
+          "physics": "ht",
+          "selection": "heated_wall",
+          "values": {
+            "T0": "T_wall"
+          }
+        }
+      ]
+    },
+    "study": {
+      "steps": [
+        {
+          "id": "stat",
+          "type": "stationary"
+        }
+      ]
+    },
+    "mesh": {
+      "strategy": "physics_controlled",
+      "build": true
+    },
+    "couplings": [
+      {
+        "id": "nitf",
+        "type": "NonIsothermalFlow"
+      }
+    ],
+    "materials": [
+      {
+        "id": "copper",
+        "selections": [
+          "solid"
+        ]
+      },
+      {
+        "id": "water",
+        "selections": [
+          "fluid"
+        ]
+      }
+    ]
+  },
+  "faces": {
+    "inlet": "fluid.left",
+    "outlet": "fluid.right",
+    "heated_wall": "solid.bottom"
+  }
+}

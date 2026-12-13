@@ -18,10 +18,11 @@ def tool_definitions():
     revision = {"type": "integer", "minimum": 0}
     string = {"type": "string", "minLength": 1}
     return [
-        Tool(name="eval", description="flow 2 工程指令或 flow 1，out=input 同步冻结输入。语法见 inspect(section=quick)。",
+        Tool(name="eval", description="flow 2 或 flow 1，out=input 冻结。失败可用 flow 2 patch 草稿ID 换行后写 行号 新指令。",
              inputSchema=tool_arguments({"code": string, "revision": revision, "out": {"enum":["input"]}}, ["code", "revision"])),
-        Tool(name="inspect", description="section=topics 选指令，summary 读工况，query 检索知识。",
-             inputSchema=tool_arguments({"section": string, "query": string}, [])),
+        Tool(name="inspect", description="section=quick|topics|summary|repair|stages|evidence。query 配合 stage 检索。",
+             inputSchema=tool_arguments({"section": string, "query": string, "stage": string,
+                                         "exclude_case_groups": {"type": "array", "items": string}}, [])),
         Tool(name="tx", description="建立或恢复工况检查点。rollback 会生成新的当前版本。",
              inputSchema=tool_arguments({"action": {"enum": ["checkpoint", "rollback"]}, "tag": string,
                                          "revision": revision}, ["action", "revision"])),
@@ -37,8 +38,8 @@ async def run_server(runtime):
     from mcp.server.lowlevel import Server
     from mcp.server.stdio import stdio_server
 
-    server = Server("scut-comsol", version="0.2.0",
-                    instructions="按需查看 compact 或 topics。eval(out=input) 冻结输入。")
+    server = Server("scut-comsol", version="0.3.0",
+                    instructions="按需查询知识和语法。完整模型一次 eval(out=input)。失败按 repair 局部修改。")
     lock = asyncio.Lock()
 
     @server.list_tools()
@@ -61,6 +62,8 @@ async def run_server(runtime):
             except (ValueError, OSError, RuntimeError) as error:
                 detail = error.detail if isinstance(error, WorkflowViolation) else {"message": str(error)}
                 result = {"status": "rejected", "revision": runtime.revision, "error": detail}
+                if name == "eval" and runtime.repair and arguments.get("revision") == runtime.revision:
+                    result["repair"] = runtime.repair
                 return types.CallToolResult(structuredContent=result, isError=True, content=[
                     types.TextContent(type="text", text=json.dumps(result, ensure_ascii=False))])
 
@@ -73,11 +76,17 @@ def main():
     parser.add_argument("--state-dir", type=Path, default=Path(".scut-comsol"))
     parser.add_argument("--asset-root", type=Path, default=Path.cwd())
     parser.add_argument("--knowledge-dir", type=Path, help="Optional local COMSOL flow-heat knowledge bundle.")
+    parser.add_argument("--requirements", type=Path, help="Trusted JSON constraints, fixed for this process.")
+    parser.add_argument("--holdout", action="append", default=[], help="Exclude a case group from all searches.")
     parser.add_argument("--native", choices=("off", "build", "solve"), default="off")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("mcp", help="Serve the four Agent tools over MCP stdio.")
     spec = commands.add_parser("spec", help="Show the modeling language or a single section schema.")
     spec.add_argument("section", nargs="?", default="language")
+    search = commands.add_parser("search", help="Retrieve local engineering guidance before writing code.")
+    search.add_argument("query")
+    search.add_argument("--stage")
+    search.add_argument("--exclude-case-group", action="append", default=[])
     run = commands.add_parser("run", help="Evaluate a modeling program from disk.")
     run.add_argument("program", type=Path)
     run.add_argument("--export", choices=("input", "mph", "solved_mph"))
@@ -85,7 +94,16 @@ def main():
     convert.add_argument("case", type=Path)
     convert.add_argument("--problem-type", choices=PROBLEM_TYPES)
     args = parser.parse_args()
-    runtime = Runtime(args.state_dir, args.asset_root, args.knowledge_dir, args.native)
+    try:
+        requirements = None
+        if args.requirements:
+            requirements = read_json(args.requirements.read_text(encoding="utf-8-sig"))
+            if not isinstance(requirements, dict) or not requirements:
+                raise ValueError("Expected a non-empty requirements object")
+        runtime = Runtime(args.state_dir, args.asset_root, args.knowledge_dir, args.native,
+                          requirements=requirements, exclude_case_groups=args.holdout)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
     try:
         if args.command == "mcp":
             if args.knowledge_dir:
@@ -94,6 +112,11 @@ def main():
             asyncio.run(run_server(runtime))
             return
         sys.stdout.reconfigure(encoding="utf-8")
+        if args.command == "search":
+            result = runtime.inspect(query=args.query, stage=args.stage,
+                                     exclude_case_groups=args.exclude_case_group)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return
         if args.command == "spec":
             print(json.dumps(runtime.inspect(section=args.section), ensure_ascii=False, indent=2))
             return
@@ -116,7 +139,10 @@ def main():
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except (ValueError, OSError, RuntimeError) as error:
         detail = error.detail if isinstance(error, WorkflowViolation) else {"message": str(error)}
-        parser.exit(2, json.dumps({"status": "rejected", "error": detail}, ensure_ascii=False) + "\n")
+        rejection = {"status": "rejected", "error": detail}
+        if runtime.repair:
+            rejection["location"] = {k: v for k, v in runtime.repair.items() if k != "draft"}
+        parser.exit(2, json.dumps(rejection, ensure_ascii=False) + "\n")
     finally:
         runtime.close()
 

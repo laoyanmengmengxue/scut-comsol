@@ -2,10 +2,12 @@
 
 import math
 import re
+from copy import deepcopy
 
 from comsol_workflow import dimensionless_numbers, quantity_si
 
 from .controls import ARITY, Controls
+from .stages import STAGE
 
 GUIDE = """flow 2 CASE_ID   (new COMSOL 6.3 build_only input; one command per line)
 param NAME=number[unit] ...   (separate values and units in the compiled case)
@@ -68,7 +70,7 @@ def lines(code):
     ]
 
 
-def compile_flow(code, previous=None):
+def compile_flow(code, previous=None, *, cache=None, faces=None):
     rows = lines(code)
     if not rows or len(rows[0][1]) != 3 or rows[0][1][:2] != ["flow", "2"]:
         raise ValueError("Expected flow 2 CASE_ID")
@@ -91,10 +93,34 @@ def compile_flow(code, previous=None):
                     raise ValueError(f"line {i}: duplicate or unknown parameter {key}")
                 params[identifier(key)] = {"id": key, **literal(value)}
                 seen.add(key)
+    commands = [(i, tokens) for i, tokens in base[1:] if tokens[0] != "param"]
     model = Compiler(name, params)
-    for i, (op, *args) in base[1:]:
-        if op == "param":
-            continue
+    start = 0
+    if cache is not None:
+        # A snapshot contains all compiler state *before* a stage. Never trust a
+        # prefix if any parameter, command or its order changed upstream.
+        if cache.get("identity") != (name, params):
+            cache.clear()
+        cache["identity"] = (name, params)
+        saved = cache.setdefault("snapshots", {})
+        old = cache.get("commands", [])
+        common = 0
+        for left, right in zip(old, commands):
+            if left[1] != right[1]:
+                break
+            common += 1
+        for offset in list(saved):
+            if offset > common:
+                del saved[offset]
+        start = max(saved, default=0)
+        if start:
+            model = deepcopy(saved[start])
+        cache.update(commands=commands, reused=start)
+    for offset in range(start, len(commands)):
+        i, (op, *args) = commands[offset]
+        if cache is not None and offset and STAGE.get(op) != STAGE.get(commands[offset-1][1][0]):
+            if len(saved) < 12:
+                saved[offset] = deepcopy(model)
         try:
             model.add(op, args)
         except (ValueError, KeyError, IndexError) as exc:
@@ -103,7 +129,10 @@ def compile_flow(code, previous=None):
     if params:
         source.append("param " + " ".join(f"{k}={v['value']!r}[{v['unit']}]" for k, v in params.items()))
     source.extend(" ".join(r) for _, r in base[1:] if r[0] != "param")
-    return model.finish(), "\n".join(source)
+    result = model.finish()
+    if faces is not None:
+        faces.update(model.faces)
+    return result, "\n".join(source)
 
 
 class Compiler(Controls):

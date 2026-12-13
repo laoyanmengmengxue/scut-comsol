@@ -1,0 +1,109 @@
+{
+  "case": {
+    "case_id": "cylinder",
+    "problem_type": "flow",
+    "execution": {
+      "mode": "build_only"
+    },
+    "parameters": [
+      {
+        "id": "D",
+        "value": 10,
+        "unit": "mm"
+      },
+      {
+        "id": "U",
+        "value": 0.002,
+        "unit": "m/s"
+      },
+      {
+        "id": "rho0",
+        "value": 998,
+        "unit": "kg/m^3"
+      },
+      {
+        "id": "mu0",
+        "value": 1.002,
+        "unit": "mPa*s"
+      }
+    ],
+    "geometry": {
+      "dimension": 2,
+      "features": [
+        {
+          "id": "r1",
+          "operation": "Rectangle"
+        },
+        {
+          "id": "c1",
+          "operation": "Circle"
+        },
+        {
+          "id": "dif1",
+          "operation": "Difference"
+        }
+      ],
+      "named_selections": [
+        {
+          "id": "fluid"
+        },
+        {
+          "id": "inlet"
+        },
+        {
+          "id": "outlet"
+        },
+        {
+          "id": "cylinder"
+        }
+      ]
+    },
+    "physics": {
+      "interfaces": [
+        {
+          "id": "spf",
+          "type": "LaminarFlow"
+        }
+      ]
+    },
+    "conditions": {
+      "boundaries": [
+        {
+          "id": "inl1",
+          "physics": "spf",
+          "selection": "inlet",
+          "values": {
+            "U0in": "U"
+          }
+        },
+        {
+          "id": "out1",
+          "physics": "spf",
+          "selection": "outlet",
+          "values": {
+            "p0": "0[Pa]"
+          }
+        }
+      ]
+    },
+    "study": {
+      "steps": [
+        {
+          "id": "stat",
+          "type": "stationary"
+        }
+      ]
+    },
+    "mesh": {
+      "strategy": "physics_controlled",
+      "build": true
+    }
+  },
+  "faces": {
+    "inlet": "fluid.left",
+    "outlet": "fluid.right"
+  },
+  "dimensionless": {
+    "Re": 19.920159680638722
+  }
+}

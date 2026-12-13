@@ -13,6 +13,20 @@
 
 **scut-comsol** lets an AI agent prepare a COMSOL input, change one parameter and roll back an entire case. Use the CLI for a file or MCP for a live session. A licensed COMSOL worker can build and reopen the `.mph` on request.
 
+**New in 0.3** · [Task constraints, line repairs and stage-specific retrieval](docs/reference/repair.md). After a rejected first submission, the agent can resend just the changed lines. The runtime reuses an unchanged compiler prefix and checks the complete input before delivery.
+
+### 0.3 · Direct Python API vs Flow 2
+
+GPT-6.3 Astra submitted both formats for three tasks. The cylinder and copper plate matched both static checks. The duct had different coupling properties and is [reported separately](bench/results/astra03.md).
+
+| Two matched tasks | Direct Python | Flow 2 | Saved | Reduction |
+|---|---:|---:|---:|---:|
+| Output tokens | 1,559 | 382 | 1,177 | 75.5% |
+| Total including cached input | 49,013 | 48,257 | 756 | 1.5% |
+| Time to submit | 46.82 s | 19.19 s | 27.63 s | 59.0% |
+
+One submission per case and format. No native builds or solves. The cover image and next table retain the 0.2 full-JSON baseline.
+
 ## Token savings
 
 Three models each prepared three flow and heat transfer cases. Counts include retries through acceptance or the three-attempt limit.

@@ -1,0 +1,142 @@
+[
+  {
+    "arm": "native",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "usage": {
+      "input_tokens": 120783,
+      "cached_input_tokens": 117376,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2967,
+      "reasoning_output_tokens": 33,
+      "total_tokens": 123750
+    },
+    "brief": {
+      "input_tokens": 22047,
+      "cached_input_tokens": 20096,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 107,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 22154
+    },
+    "closing": {
+      "input_tokens": 26316,
+      "cached_input_tokens": 26240,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 10,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 26326
+    },
+    "tasks": [
+      {
+        "task": "cylinder",
+        "seconds": 21.5752,
+        "usage": {
+          "input_tokens": 23289,
+          "cached_input_tokens": 22144,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 818,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 24107
+        },
+        "source": "p = model.param()\np.set(\"D\",\"10[mm]\")\np.set(\"U\",\"0.002[m/s]\")\np.set(\"rho0\",\"998[kg/m^3]\")\np.set(\"mu0\",\"1.002[mPa*s]\")\np.set(\"Re\",\"rho0*U*D/mu0\")\nmodel.component().create(\"comp1\",True)\nc = model.component(\"comp1\")\nc.geom().create(\"geom1\",2)\ng = c.geom(\"geom1\")\ng.lengthUnit(\"m\")\ng.create(\"r1\",\"Rectangle\")\ng.feature(\"r1\").set(\"size\",[\"220[mm]\",\"41[mm]\"])\ng.feature(\"r1\").set(\"pos\",[\"0\",\"0\"])\ng.create(\"c1\",\"Circle\")\ng.feature(\"c1\").set(\"r\",\"D/2\")\ng.feature(\"c1\").set(\"pos\",[\"20[mm]\",\"20[mm]\"])\ng.create(\"dif1\",\"Difference\")\ng.feature(\"dif1\").selection(\"input\").set([\"r1\"])\ng.feature(\"dif1\").selection(\"input2\").set([\"c1\"])\ng.feature(\"dif1\").set(\"selresult\",\"on\")\ng.run()\nc.selection().create(\"fluid\",\"Explicit\")\nc.selection(\"fluid\").geom(\"geom1\",2)\nc.selection(\"fluid\").set([1])\nc.selection().create(\"inlet\",\"Box\")\na = c.selection(\"inlet\")\na.set(\"entitydim\",1)\na.set(\"condition\",\"inside\")\na.set(\"xmin\",\"-1e-6\")\na.set(\"xmax\",\"1e-6\")\na.set(\"ymin\",\"-1e-6\")\na.set(\"ymax\",\"0.041001\")\nc.selection().create(\"outlet\",\"Box\")\nb = c.selection(\"outlet\")\nb.set(\"entitydim\",1)\nb.set(\"condition\",\"inside\")\nb.set(\"xmin\",\"0.219999\")\nb.set(\"xmax\",\"0.220001\")\nb.set(\"ymin\",\"-1e-6\")\nb.set(\"ymax\",\"0.041001\")\nc.selection().create(\"cylinder\",\"Box\")\nd = c.selection(\"cylinder\")\nd.set(\"entitydim\",1)\nd.set(\"condition\",\"inside\")\nd.set(\"xmin\",\"0.014999\")\nd.set(\"xmax\",\"0.025001\")\nd.set(\"ymin\",\"0.014999\")\nd.set(\"ymax\",\"0.025001\")\nc.material().create(\"water\",\"Common\")\nw = c.material(\"water\")\nw.selection().named(\"fluid\")\nw.propertyGroup(\"def\").set(\"density\",\"rho0\")\nw.propertyGroup(\"def\").set(\"dynamicviscosity\",\"mu0\")\nc.physics().create(\"spf\",\"LaminarFlow\",\"geom1\")\ns = c.physics(\"spf\")\ns.selection().named(\"fluid\")\ns.create(\"inl1\",\"Inlet\",1)\ns.feature(\"inl1\").selection().named(\"inlet\")\ns.feature(\"inl1\").set(\"BoundaryCondition\",\"Velocity\")\ns.feature(\"inl1\").set(\"U0in\",\"U\")\ns.create(\"out1\",\"Outlet\",1)\ns.feature(\"out1\").selection().named(\"outlet\")\ns.feature(\"out1\").set(\"p0\",\"0[Pa]\")\nc.mesh().create(\"mesh1\")\nc.mesh(\"mesh1\").autoMeshSize(4)\nc.mesh(\"mesh1\").run()\nmodel.study().create(\"std1\")\nmodel.study(\"std1\").create(\"stat\",\"Stationary\")"
+      },
+      {
+        "task": "copper",
+        "seconds": 25.2416,
+        "usage": {
+          "input_tokens": 24165,
+          "cached_input_tokens": 24064,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 741,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 24906
+        },
+        "source": "p = model.param()\np.set(\"L\",\"0.1[m]\")\np.set(\"H\",\"0.002[m]\")\np.set(\"q_hot\",\"1000[W/m^2]\")\np.set(\"T_cold\",\"300[K]\")\np.set(\"A_hot\",\"L*L\")\np.set(\"P_expected\",\"q_hot*A_hot\")\nmodel.component().create(\"comp1\",True)\nc = model.component(\"comp1\")\nc.geom().create(\"geom1\",3)\ng = c.geom(\"geom1\")\ng.lengthUnit(\"m\")\ng.create(\"plate\",\"Block\")\ng.feature(\"plate\").set(\"size\",[\"L\",\"L\",\"H\"])\ng.feature(\"plate\").set(\"pos\",[\"0\",\"0\",\"0\"])\ng.feature(\"plate\").set(\"selresult\",\"on\")\ng.run()\nc.selection().create(\"copper\",\"Explicit\")\nc.selection(\"copper\").geom(\"geom1\",3)\nc.selection(\"copper\").set([1])\nc.selection().create(\"hot\",\"Box\")\na = c.selection(\"hot\")\na.set(\"entitydim\",2)\na.set(\"condition\",\"inside\")\na.set(\"xmin\",\"-1e-6\")\na.set(\"xmax\",\"L+1e-6[m]\")\na.set(\"ymin\",\"-1e-6\")\na.set(\"ymax\",\"L+1e-6[m]\")\na.set(\"zmin\",\"H-1e-6[m]\")\na.set(\"zmax\",\"H+1e-6[m]\")\nc.selection().create(\"cold\",\"Box\")\nb = c.selection(\"cold\")\nb.set(\"entitydim\",2)\nb.set(\"condition\",\"inside\")\nb.set(\"xmin\",\"-1e-6\")\nb.set(\"xmax\",\"L+1e-6[m]\")\nb.set(\"ymin\",\"-1e-6\")\nb.set(\"ymax\",\"L+1e-6[m]\")\nb.set(\"zmin\",\"-1e-6\")\nb.set(\"zmax\",\"1e-6\")\nc.material().create(\"copper\",\"Common\")\nm = c.material(\"copper\")\nm.selection().named(\"copper\")\nm.propertyGroup(\"def\").set(\"thermalconductivity\",\"400[W/(m*K)]\")\nm.propertyGroup(\"def\").set(\"density\",\"8960[kg/m^3]\")\nm.propertyGroup(\"def\").set(\"heatcapacity\",\"385[J/(kg*K)]\")\nc.physics().create(\"ht\",\"HeatTransferInSolidsAndFluids\",\"geom1\")\nh = c.physics(\"ht\")\nh.selection().named(\"copper\")\nh.create(\"hf1\",\"HeatFluxBoundary\",2)\nh.feature(\"hf1\").selection().named(\"hot\")\nh.feature(\"hf1\").set(\"q0_input\",\"q_hot\")\nh.create(\"temp1\",\"TemperatureBoundary\",2)\nh.feature(\"temp1\").selection().named(\"cold\")\nh.feature(\"temp1\").set(\"T0\",\"T_cold\")\nc.mesh().create(\"mesh1\")\nc.mesh(\"mesh1\").autoMeshSize(4)\nc.mesh(\"mesh1\").run()\nmodel.study().create(\"std1\")\nmodel.study(\"std1\").create(\"stat\",\"Stationary\")"
+      },
+      {
+        "task": "duct",
+        "seconds": 31.2519,
+        "usage": {
+          "input_tokens": 24966,
+          "cached_input_tokens": 24832,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1291,
+          "reasoning_output_tokens": 33,
+          "total_tokens": 26257
+        },
+        "source": "p = model.param()\np.set(\"L\",\"0.1[m]\")\np.set(\"H\",\"0.005[m]\")\np.set(\"t\",\"0.002[m]\")\np.set(\"U\",\"0.02[m/s]\")\np.set(\"T_in\",\"293.15[K]\")\np.set(\"T_wall\",\"313.15[K]\")\nmodel.component().create(\"comp1\",True)\nc = model.component(\"comp1\")\nc.geom().create(\"geom1\",2)\ng = c.geom(\"geom1\")\ng.lengthUnit(\"m\")\ng.create(\"rfluid\",\"Rectangle\")\ng.feature(\"rfluid\").set(\"pos\",[\"0\",\"0\"])\ng.feature(\"rfluid\").set(\"size\",[\"L\",\"H\"])\ng.feature(\"rfluid\").set(\"selresult\",\"on\")\ng.create(\"rsolid\",\"Rectangle\")\ng.feature(\"rsolid\").set(\"pos\",[\"0\",\"-t\"])\ng.feature(\"rsolid\").set(\"size\",[\"L\",\"t\"])\ng.feature(\"rsolid\").set(\"selresult\",\"on\")\ng.feature(\"fin\").set(\"action\",\"union\")\ng.run()\nc.selection().create(\"fluid\",\"Union\")\nc.selection(\"fluid\").set(\"entitydim\",2)\nc.selection(\"fluid\").set(\"input\",[\"geom1_rfluid_dom\"])\nc.selection().create(\"solid\",\"Union\")\nc.selection(\"solid\").set(\"entitydim\",2)\nc.selection(\"solid\").set(\"input\",[\"geom1_rsolid_dom\"])\nc.selection().create(\"inlet\",\"Box\")\na = c.selection(\"inlet\")\na.set(\"entitydim\",1)\na.set(\"condition\",\"inside\")\na.set(\"xmin\",\"-1e-6\")\na.set(\"xmax\",\"1e-6\")\na.set(\"ymin\",\"-1e-6\")\na.set(\"ymax\",\"H+1e-6[m]\")\nc.selection().create(\"outlet\",\"Box\")\nb = c.selection(\"outlet\")\nb.set(\"entitydim\",1)\nb.set(\"condition\",\"inside\")\nb.set(\"xmin\",\"L-1e-6[m]\")\nb.set(\"xmax\",\"L+1e-6[m]\")\nb.set(\"ymin\",\"-1e-6\")\nb.set(\"ymax\",\"H+1e-6[m]\")\nc.selection().create(\"heated_wall\",\"Box\")\nd = c.selection(\"heated_wall\")\nd.set(\"entitydim\",1)\nd.set(\"condition\",\"inside\")\nd.set(\"xmin\",\"-1e-6\")\nd.set(\"xmax\",\"L+1e-6[m]\")\nd.set(\"ymin\",\"-t-1e-6[m]\")\nd.set(\"ymax\",\"-t+1e-6[m]\")\nc.material().create(\"water\",\"Common\")\nw = c.material(\"water\")\nw.selection().named(\"fluid\")\nw.propertyGroup(\"def\").set(\"density\",\"998[kg/m^3]\")\nw.propertyGroup(\"def\").set(\"dynamicviscosity\",\"0.001002[Pa*s]\")\nw.propertyGroup(\"def\").set(\"heatcapacity\",\"4180[J/(kg*K)]\")\nw.propertyGroup(\"def\").set(\"thermalconductivity\",\"0.6[W/(m*K)]\")\nw.propertyGroup(\"def\").set(\"ratioofspecificheat\",\"1\")\nc.material().create(\"copper\",\"Common\")\nm = c.material(\"copper\")\nm.selection().named(\"solid\")\nm.propertyGroup(\"def\").set(\"thermalconductivity\",\"400[W/(m*K)]\")\nm.propertyGroup(\"def\").set(\"density\",\"8960[kg/m^3]\")\nm.propertyGroup(\"def\").set(\"heatcapacity\",\"385[J/(kg*K)]\")\nc.physics().create(\"spf\",\"LaminarFlow\",\"geom1\")\ns = c.physics(\"spf\")\ns.selection().named(\"fluid\")\ns.create(\"inl1\",\"Inlet\",1)\ns.feature(\"inl1\").selection().named(\"inlet\")\ns.feature(\"inl1\").set(\"BoundaryCondition\",\"Velocity\")\ns.feature(\"inl1\").set(\"U0in\",\"U\")\ns.create(\"out1\",\"Outlet\",1)\ns.feature(\"out1\").selection().named(\"outlet\")\ns.feature(\"out1\").set(\"p0\",\"0[Pa]\")\nc.physics().create(\"ht\",\"HeatTransferInSolidsAndFluids\",\"geom1\")\nh = c.physics(\"ht\")\nh.selection().all()\nh.create(\"fluid2\",\"Fluid\",2)\nh.feature(\"fluid2\").selection().named(\"fluid\")\nh.create(\"temp_in\",\"TemperatureBoundary\",1)\nh.feature(\"temp_in\").selection().named(\"inlet\")\nh.feature(\"temp_in\").set(\"T0\",\"T_in\")\nh.create(\"temp_wall\",\"TemperatureBoundary\",1)\nh.feature(\"temp_wall\").selection().named(\"heated_wall\")\nh.feature(\"temp_wall\").set(\"T0\",\"T_wall\")\nh.create(\"of1\",\"Outflow\",1)\nh.feature(\"of1\").selection().named(\"outlet\")\nc.multiphysics().create(\"nitf\",\"NonIsothermalFlow\",2)\nn = c.multiphysics(\"nitf\")\nn.selection().named(\"fluid\")\nn.set(\"FluidFlow\",\"spf\")\nn.set(\"HeatTransfer\",\"ht\")\nc.mesh().create(\"mesh1\")\nc.mesh(\"mesh1\").autoMeshSize(4)\nc.mesh(\"mesh1\").run()\nmodel.study().create(\"std1\")\nmodel.study(\"std1\").create(\"stat\",\"Stationary\")"
+      }
+    ]
+  },
+  {
+    "arm": "flow",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "usage": {
+      "input_tokens": 118833,
+      "cached_input_tokens": 114816,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 747,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 119580
+    },
+    "brief": {
+      "input_tokens": 22047,
+      "cached_input_tokens": 20096,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 110,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 22157
+    },
+    "closing": {
+      "input_tokens": 24607,
+      "cached_input_tokens": 24448,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 10,
+      "reasoning_output_tokens": 0,
+      "total_tokens": 24617
+    },
+    "tasks": [
+      {
+        "task": "cylinder",
+        "seconds": 7.826,
+        "usage": {
+          "input_tokens": 23806,
+          "cached_input_tokens": 22144,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 205,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 24011
+        },
+        "source": "flow 2 cylinder\nparam D=10[mm] U=0.002[m/s] rho0=998[kg/m^3] mu0=1.002[mPa*s]\nrect r1 fluid 220[mm] 41[mm] 0 0\nhole c1 dif1 fluid cylinder D 20[mm] 20[mm]\nfluid water fluid rho0 mu0\nlaminar fluid\ninlet inl1 inlet fluid.left U\noutlet out1 outlet fluid.right 0[Pa]\nre D\nmesh 5\nsteady"
+      },
+      {
+        "task": "copper",
+        "seconds": 11.364,
+        "usage": {
+          "input_tokens": 24069,
+          "cached_input_tokens": 23936,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 177,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 24246
+        },
+        "source": "flow 2 copper\nparam L=0.1[m] H=0.002[m] q_hot=1000[W/m^2] T_cold=300[K]\nblock plate copper L L H 0 0 0\nsolid mat1 copper 8960 385 400\nheat\nflux hf1 hot copper.top q_hot 10\ntemp temp1 cold copper.bottom T_cold\nmesh 5\nsteady"
+      },
+      {
+        "task": "duct",
+        "seconds": 13.705,
+        "usage": {
+          "input_tokens": 24304,
+          "cached_input_tokens": 24192,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 245,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 24549
+        },
+        "source": "flow 2 duct\nparam L=0.1[m] H=0.005[m] t=0.002[m] U=0.02[m/s] T_in=293.15[K] T_wall=313.15[K]\nrect rfluid fluid L H 0 0\nrect rsolid solid L t 0 -t\nfluid water fluid 998 0.001002 4180 0.6\nsolid copper solid 8960 385 400\nlaminar fluid\nheat\ncouple two_way\ninlet inl1 inlet fluid.left U\noutlet out1 outlet fluid.right 0[Pa]\ntemp temp_in inlet fluid.left T_in\ntemp temp_wall heated_wall solid.bottom T_wall\nmesh 5\nsteady"
+      }
+    ]
+  }
+]
