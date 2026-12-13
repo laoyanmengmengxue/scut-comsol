@@ -1,6 +1,7 @@
 <h1 align="center"><img width="100%" src="assets/overview.png" alt="scut-comsol 0.2 · Flow and heat transfer for AI agents"></h1>
 
 <p align="center">
+  <a href="#token-savings">Tokens</a> ·
   <a href="#quickstart">Start</a> ·
   <a href="#demo">Demo</a> ·
   <a href="#examples">Examples</a> ·
@@ -12,7 +13,19 @@
 
 **scut-comsol** lets an AI agent prepare a COMSOL input, change one parameter and roll back an entire case. Use the CLI for a file or MCP for a live session. A licensed COMSOL worker can build and reopen the `.mph` on request.
 
-The banner reports [nine paired input tasks](#benchmarks) against full JSON. The [cold-plate streamlines](assets/hero-sources.md) come from a separate archived simulation.
+## Token savings
+
+Three models each prepared three flow and heat transfer cases. Counts include retries through acceptance or the three-attempt limit.
+
+| Tokens | Full JSON → scut-comsol | Saved (reduction) |
+|---|---:|---:|
+| **Output** | **10,248 → 2,271** | **7,977 (77.8%)** |
+| Input | 593,361 → 451,038 | 142,323 (24.0%) |
+| **Total** | **603,609 → 453,309** | **150,300 (24.9%)** |
+
+The **77.8%** reduction in the banner applies to model output. Total usage including cached input fell **24.9%**. Cache hits varied, so the counts alone cannot establish cost savings.
+
+[By model and task](#benchmarks) · [Session records](bench/results/flow2.json) · [Cover artwork](assets/hero-sources.md)
 
 ## Quickstart
 
@@ -108,24 +121,21 @@ Run `scut-comsol demo microchannels` to define eight water passages and nine rib
 | Conjugate heat transfer | [Duct](examples/duct.flow) · [Cold plate](examples/microchannels.flow) · [Counterflow](examples/counterflow.flow) | One-way or two-way coupling, four ports, segregated solver |
 | Interfaces and storage | [Phase field](examples/phasefield.flow) · [Phase change](examples/pcm.flow) | Immiscible fluids, latent heat, stop conditions |
 
-<details>
-<summary><strong>Seven inputs compared with expanded JSON</strong></summary>
+### Source tokens for seven engineering inputs
 
 Repeated geometry benefits most. One `channels` line expands into fluid passages, solid ribs, material assignments, velocity and temperature inlets, and pressure outlets. These are **source token counts** for seven additional examples, measured with the same tokenizer on both representations. Each pair produced byte-identical frozen input. No agent timing or native verification was performed for this table.
 
-| Example | Expanded JSON | Commands | Fewer source tokens |
-|---|---:|---:|---:|
-| [Cylinder bank with local size and boundary layers](examples/array.flow) | 3,178 | 144 | 95.5% |
-| [Aluminium heat sink with 9 fins](examples/fins.flow) | 1,310 | 103 | 92.1% |
-| [8 parallel microchannels on a copper base](examples/microchannels.flow) | 6,164 | 156 | 97.5% |
-| [Four-port counterflow with segregated groups](examples/counterflow.flow) | 1,371 | 259 | 81.1% |
-| [Spalart–Allmaras flow with transient BDF](examples/rans.flow) | 863 | 155 | 82.0% |
-| [Two-fluid phase field with heat transfer](examples/phasefield.flow) | 952 | 225 | 76.4% |
-| [Solid–liquid thermal storage and stop condition](examples/pcm.flow) | 682 | 144 | 78.9% |
+| Example | Expanded JSON | Commands | Saved | Reduction |
+|---|---:|---:|---:|---:|
+| [Cylinder bank with local size and boundary layers](examples/array.flow) | 3,178 | 144 | 3,034 | 95.5% |
+| [Aluminium heat sink with 9 fins](examples/fins.flow) | 1,310 | 103 | 1,207 | 92.1% |
+| [8 parallel microchannels on a copper base](examples/microchannels.flow) | 6,164 | 156 | 6,008 | 97.5% |
+| [Four-port counterflow with segregated groups](examples/counterflow.flow) | 1,371 | 259 | 1,112 | 81.1% |
+| [Spalart–Allmaras flow with transient BDF](examples/rans.flow) | 863 | 155 | 708 | 82.0% |
+| [Two-fluid phase field with heat transfer](examples/phasefield.flow) | 952 | 225 | 727 | 76.4% |
+| [Solid–liquid thermal storage and stop condition](examples/pcm.flow) | 682 | 144 | 538 | 78.9% |
 
 Use `inspect(section="quick")` for basic syntax, `topics` to find specialized instructions, and `summary` for a bounded state read. On the microchannel example the summary takes 91 tokens. The full geometry reply takes 4,299 and includes all coordinates. [Commands and limits](docs/reference/controls.md) · [Measurements](bench/results/controls.json) · [Reproduce](bench/measure_controls.py)
-
-</details>
 
 ### Choose a delivery target
 
@@ -141,23 +151,18 @@ Flow 2 creates build-only cases. See [native setup](docs/agent-setup.md#native-c
 
 ### Agent performance
 
-Three models each prepared a cylinder, a copper slab and a heated duct. Six sessions covered nine pairs. **First-pass acceptance rose from 6/9 to 9/9.** With up to three attempts, full JSON reached 8/9. The clock stopped at a checked JSON file.
+Three models each prepared a cylinder, a copper slab and a heated duct. Six sessions covered nine pairs. **First-pass acceptance rose from 6/9 to 9/9.** With up to three attempts, full JSON reached 8/9. Each pair ran once. Timings include retries and exclude COMSOL builds and solves.
 
 ![Session output tokens for three models using full JSON and scut-comsol](assets/session-tokens.png)
 
-Output fell **77.8%** including retries. Total tokens including cached input fell **24.9%**. Summed task time fell from **273.82 s to 84.88 s**. Cache hits varied and each pair ran once. These results measure input preparation only.
+### Output tokens per model
 
-<details>
-<summary><strong>Three detailed tables · tokens, time and per-task results</strong></summary>
-
-### Model output tokens
-
-| Model | Full JSON | scut-comsol 0.2 | Ratio |
-|---|---:|---:|---:|
-| GPT-6.2 Sol | 3,302 | 683 | **4.83×** |
-| GPT-6.2 Astra | 2,203 | 579 | **3.80×** |
-| GPT-6 Sol | 4,743 | 1,009 | **4.70×** |
-| **Total** | **10,248** | **2,271** | **4.51×** |
+| Model | Full JSON | scut-comsol 0.2 | Saved | Reduction | Ratio |
+|---|---:|---:|---:|---:|---:|
+| GPT-6.2 Sol | 3,302 | 683 | 2,619 | 79.3% | 4.83× |
+| GPT-6.2 Astra | 2,203 | 579 | 1,624 | 73.7% | 3.80× |
+| GPT-6 Sol | 4,743 | 1,009 | 3,734 | 78.7% | 4.70× |
+| **Total** | **10,248** | **2,271** | **7,977** | **77.8%** | **4.51×** |
 
 ### Time to prepare three inputs
 
@@ -176,9 +181,25 @@ Output fell **77.8%** including retries. Total tokens including cached input fel
 | [Copper slab](examples/slab.flow) | 17.89 s | **6.36 s** | 582 → 131 |
 | [Conjugate heat transfer](examples/duct.flow) | 29.48 s | **8.12 s** | 878 → 201 |
 
-[All nine pairs](bench/results/flow2.md) · [Every attempt](bench/results/flow2.json)
+### Task output including repairs
 
-</details>
+Each cell counts submission and repair output only. The session totals above also include the opening and closing messages.
+
+| Model | Task | Full JSON | Flow 2 | Saved | Reduction |
+|---|---|---:|---:|---:|---:|
+| GPT-6.2 Sol | Cylinder | 822 | 175 | 647 | 78.7% |
+| GPT-6.2 Sol | Copper | 1,291 | 162 | 1,129 | 87.5% |
+| GPT-6.2 Sol | Duct | 1,088 | 251 | 837 | 76.9% |
+| GPT-6.2 Astra | Cylinder | 649 | 160 | 489 | 75.3% |
+| GPT-6.2 Astra | Copper | 582 | 131 | 451 | 77.5% |
+| GPT-6.2 Astra | Duct | 878 | 201 | 677 | 77.1% |
+| GPT-6 Sol | Cylinder | 1,542 | 270 | 1,272 | 82.5% |
+| GPT-6 Sol | Copper | 1,901 | 250 | 1,651 | 86.8% |
+| GPT-6 Sol | Duct | 1,118 | 335 | 783 | 70.0% |
+
+The GPT-6 Sol full-JSON copper case used all three attempts without passing.
+
+[All nine pairs](bench/results/flow2.md) · [Every attempt](bench/results/flow2.json)
 
 ### Native build and readback
 
