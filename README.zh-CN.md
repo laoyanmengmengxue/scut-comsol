@@ -43,7 +43,7 @@ GPT-6.3 Astra 分别为三道题写了两套程序。圆柱与铜板通过双方
 
 ## 快速开始
 
-准备 Node.js 20+、Python 3.11+ 和私有仓库的 Git 访问权限，即可离线运行圆柱绕流示例。
+项目采用 [MIT 许可证](LICENSE)。安装 Node.js 20+、Python 3.11+ 和 Git 后，即可离线运行圆柱绕流示例。
 
 ```bash
 npm install -g git+https://github.com/laoyanmengmengxue/scut-comsol.git

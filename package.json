@@ -14,5 +14,5 @@
     "comsol_workflow.py", "pyproject.toml", "examples/*.flow",
     "AGENTS.md", "SKILL.md", "NOTICE.md", "README.zh-CN.md", "llms.txt", "docs/reference/*.md", "docs/agent-setup.md"
   ],
-  "license": "UNLICENSED"
+  "license": "MIT"
 }

@@ -8,6 +8,7 @@
   <a href="#benchmarks">Tests</a> ·
   <a href="#gallery">Gallery</a> ·
   <a href="#docs">Docs</a> ·
+  <a href="LICENSE">MIT License</a> ·
   <a href="README.zh-CN.md">中文</a>
 </p>
 
@@ -43,7 +44,7 @@ The **77.8%** reduction in the banner applies to model output. Total usage inclu
 
 ## Quickstart
 
-With Node.js 20+, Python 3.11+ and Git access to this private repository, try the cylinder case offline.
+With Node.js 20+, Python 3.11+ and Git installed, try the cylinder case offline.
 
 ```bash
 npm install -g git+https://github.com/laoyanmengmengxue/scut-comsol.git

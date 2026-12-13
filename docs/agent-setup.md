@@ -2,20 +2,20 @@
 
 ## npm
 
-Use Node.js 20+ and Python 3.11+. The private package bundles the compiler and Flow examples. It installs no Python packages, COMSOL software or project data. Choose one installation method.
+Use Node.js 20+ and Python 3.11+. The package bundles the compiler and Flow examples. It installs no Python packages, COMSOL software or project data. Choose one installation method.
 
 ```bash
-# With authenticated Git access
+# From GitHub with Git installed
 npm install -g git+https://github.com/laoyanmengmengxue/scut-comsol.git
 
 # Or from a checkout
 npm install -g .
 
-# Or from a private archive created with npm pack
-npm install -g ./scut-comsol-0.2.0.tgz
+# Or from an archive created with npm pack
+npm install -g ./scut-comsol-0.3.0.tgz
 ```
 
-The package is private. Use the repository URL or local package instead of a registry name. From any writable directory, run the following commands.
+The npm registry package is unpublished. Install from the GitHub URL or a local package. From any writable directory, run the following commands.
 
 ```bash
 scut-comsol --version

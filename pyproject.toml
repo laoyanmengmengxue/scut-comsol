@@ -7,6 +7,7 @@ name = "scut-comsol"
 version = "0.3.0"
 description = "An agent-first modeling workflow and MCP server for COMSOL CFD and heat transfer"
 readme = "README.md"
+license = {file = "LICENSE"}
 requires-python = ">=3.11"
 keywords = ["comsol", "cfd", "heat-transfer", "mcp", "ai-agents"]
 
