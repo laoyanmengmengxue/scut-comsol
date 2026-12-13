@@ -73,6 +73,7 @@ def assess(row):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     rows = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else RESULTS / "dsh.json").read_bytes())
     if len(sys.argv) == 1:
         keys = {(r["model"], r["arm"], r["guide"], r["task"]) for r in rows}
