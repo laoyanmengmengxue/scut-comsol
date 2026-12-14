@@ -187,6 +187,7 @@ Three models each prepared a cylinder, a copper slab and a heated duct. Six sess
 | GPT-6.2 Astra | 67.75 s | 23.21 s | **2.92×** |
 | GPT-6 Sol | 127.54 s | 27.24 s | **4.68×** |
 | **Sum of timers** | **273.82 s** | **84.88 s** | **3.23×** |
+| Claude Opus 5.5 (reported separately, examples visible) | 55.0 s | 16.9 s | **3.25×** |
 
 ### Performance by task · GPT-6.2 Astra
 
