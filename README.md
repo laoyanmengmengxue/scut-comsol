@@ -177,7 +177,8 @@ Three models each prepared a cylinder, a copper slab and a heated duct. Six sess
 | GPT-6.2 Sol | 3,302 | 683 | 2,619 | 79.3% | 4.83× |
 | GPT-6.2 Astra | 2,203 | 579 | 1,624 | 73.7% | 3.80× |
 | GPT-6 Sol | 4,743 | 1,009 | 3,734 | 78.7% | 4.70× |
-| **Total** | **10,248** | **2,271** | **7,977** | **77.8%** | **4.51×** |
+| **Token total** | **10,248** | **2,271** | **7,977** | **77.8%** | **4.51×** |
+| `Claude Opus 5.5` (final submissions, examples visible) | 8,479 chars | 900 chars | 7,579 chars | 89.4% | 9.42× |
 
 ### Time to prepare three inputs
 
@@ -187,7 +188,7 @@ Three models each prepared a cylinder, a copper slab and a heated duct. Six sess
 | GPT-6.2 Astra | 67.75 s | 23.21 s | **2.92×** |
 | GPT-6 Sol | 127.54 s | 27.24 s | **4.68×** |
 | **Sum of timers** | **273.82 s** | **84.88 s** | **3.23×** |
-| Claude Opus 5.5 (reported separately, examples visible) | 55.0 s | 16.9 s | **3.25×** |
+| `Claude Opus 5.5` (reported separately, examples visible) | 55.0 s | 16.9 s | **3.25×** |
 
 ### Performance by task · GPT-6.2 Astra
 
